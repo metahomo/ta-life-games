@@ -48,7 +48,11 @@ rollback() {
 
 K "rollout status deploy/ta-life-games-api --timeout=180s" || rollback "api rollout 시간 초과"
 K "rollout status deploy/ta-life-games-web --timeout=120s" || rollback "web rollout 시간 초과"
-sleep 3  # 옛 파드가 빠지는 동안의 엇갈림을 피한다
+# 옛 파드가 빠지는 동안(preStop 5초 + 경로 갱신)은 옛 판이 답할 수 있다 → 새 판이 보일 때까지 최대 30초 기다린 뒤 엄격하게 확인한다
+for _ in $(seq 1 15); do
+  K "exec deploy/ta-life-games-web -- wget -qO- -T 5 http://127.0.0.1:8080/api/health" 2>/dev/null | grep -q "\"version\":\"$VERSION\"" && break; sleep 2
+done
+sleep 3
 verify "$VERSION" "${MODEL_VER:--}" || rollback "배포 뒤 확인 실패"
 echo "✔ 파드 안 확인: 판 $VERSION · 모델 ${MODEL_VER:-?} · 예측 응답 정상"
 # 교체 직후 몇 초는 옛 경로가 남을 수 있다 → 도메인에서 새 판이 보일 때까지 기다려 확인한다(k8s 모드일 때)

@@ -19,7 +19,9 @@
 | **후보 탈락 ③** — select 후 학습셋+검증 세트로 다시 학습(lr) | (이 커밋) · D2′ | run 2e16d798, 미등록 | ✘ vs_champion: 시험 f1 0.903 < champion @v4 0.936 (f1_min 통과) | 0.840 → 0.903 으로 회복. 학습 문장 395(champion 405). 알고리즘은 검증 세트가 고른 lr — 시험셋을 보고 nb 로 바꾸지 않는다 |
 | **자동 되돌리기 훈련** — `DRILL=smoke-fail` | 969a1c6 · v7 | v7 → 예측 확인 실패 → 자동 undo → v6 | deploy-local.sh 가 감지·복구·재확인 | 비-200 0/28 |
 | **v7** — /data 스냅샷 · /health data_hash · 운영 주체 실습(마이그레이션 005) · manifest | 969a1c6 · 3b19ad75 | 모델 @v4 그대로 · v7 | 시험 37건 → 배포 → 파드 안 health·predict 확인 | 비-200 0/16. `/health`: data_hash 24808a19 · model_data_hash 2c900680(새 분할의 모델은 아직 없음) |
-| 현재 | 969a1c6 · 3b19ad75 | 모델 ta-life-games@v4(NB) · v7 | 운영 | manifest `manifests/releases/v7.yaml` |
+| **v11 첫 시도** — 확인 시점 결함 | b1ad585 · a8454326 | v7 → v11 → 자동 undo → v7 | 종료 대기 중인 옛 파드가 v7 로 답해 «판이 v11 이 아님» → 자동 되돌리기. deploy-local.sh 가 새 판을 최대 30초 기다리도록 수정 | 비-200 0/28 |
+| **v11** — 로그인 잠금을 DB 시계로 비교 · MIGRATE_ON_START(CI smoke 전용) | b1ad585 · a8454326 | 모델 @v4 그대로 · v11 | 시험 37건 → 릴리스 폴더로 배포(GitLab 이미지 아님) → 파드 안·도메인 확인 | 비-200 0/21 |
+| 현재 | b1ad585 · a8454326 | 모델 ta-life-games@v4(NB) · v11 | 운영 | manifest `manifests/releases/v11.yaml` |
 
 ## 배포 경로 (2026-12-22 기준)
 
