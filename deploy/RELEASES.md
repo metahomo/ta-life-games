@@ -16,6 +16,7 @@
 | (운영) 릴리스 v6 | cd13f69 · baca2583 | 모델 @v4(NB) · v6 | 운영 | 도메인 version v6 · classifier ok |
 | **후보 탈락 ①** — 검증 세트 도입 후 select → lr | 969a1c6 · D2′(24808a19: train 329 · val 66 · test 81 · recent 10) | run 06bcd7ff, 미등록 | ✘ vs_champion: 시험 f1 0.840 < champion @v4 0.936 (f1_min 0.8 은 통과) | 운영 모델 유지. 원인: 검증·최신 세트를 떼어 학습 문장이 405 → 329 로 줄었다(champion 은 그 문장들로 학습한 모델) |
 | **후보 탈락 ②** — 단어 단위(word) | 969a1c6 · D2′ | run e5f23a92, 미등록 | ✘ f1_min 0.572 < 0.8 · ✘ vs_champion | 검증 세트 select 에서도 꼴찌(val 0.493 vs lr 0.781 · nb 0.768) |
+| **후보 탈락 ③** — select 후 학습셋+검증 세트로 다시 학습(lr) | (이 커밋) · D2′ | run 2e16d798, 미등록 | ✘ vs_champion: 시험 f1 0.903 < champion @v4 0.936 (f1_min 통과) | 0.840 → 0.903 으로 회복. 학습 문장 395(champion 405). 알고리즘은 검증 세트가 고른 lr — 시험셋을 보고 nb 로 바꾸지 않는다 |
 | **자동 되돌리기 훈련** — `DRILL=smoke-fail` | 969a1c6 · v7 | v7 → 예측 확인 실패 → 자동 undo → v6 | deploy-local.sh 가 감지·복구·재확인 | 비-200 0/28 |
 | **v7** — /data 스냅샷 · /health data_hash · 운영 주체 실습(마이그레이션 005) · manifest | 969a1c6 · 3b19ad75 | 모델 @v4 그대로 · v7 | 시험 37건 → 배포 → 파드 안 health·predict 확인 | 비-200 0/16. `/health`: data_hash 24808a19 · model_data_hash 2c900680(새 분할의 모델은 아직 없음) |
 | 현재 | 969a1c6 · 3b19ad75 | 모델 ta-life-games@v4(NB) · v7 | 운영 | manifest `manifests/releases/v7.yaml` |

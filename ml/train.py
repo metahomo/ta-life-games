@@ -70,15 +70,19 @@ def main() -> None:
     mlflow.set_experiment(EXPERIMENT)
     t0 = time.time()
     with mlflow.start_run(run_name=f"{NAME}-{data['data_hash']}") as run:
-        pipe = build(PARAMS).fit(Xtr, ytr)
+        # ① 고르기 점수: 학습셋만으로 학습한 모델을 검증 세트로 잰다(검증 세트를 학습에 넣은 뒤에는 그 세트로 잴 수 없다)
+        val_f1 = float(f1_score(yva, build(PARAMS).fit(Xtr, ytr).predict(Xva), average="macro"))
+        # ② 최종 모델: 알고리즘을 고른 뒤 학습셋 + 검증 세트를 합쳐 다시 학습한다. 시험셋·최신 세트는 계속 떼어 둔다
+        t0 = time.time()
+        pipe = build(PARAMS).fit(Xtr + Xva, ytr + yva)
         train_sec = time.time() - t0
         pred = pipe.predict(Xte)
         metrics = {
             "f1": float(f1_score(yte, pred, average="macro")),  # 계약 ml.gate.metric = f1 (macro)
             "accuracy": float(accuracy_score(yte, pred)),
             "train_seconds": train_sec,
-            "n_train": len(Xtr), "n_test": len(Xte), "n_val": len(Xva), "n_recent": len(Xre),
-            "val_f1": float(f1_score(yva, pipe.predict(Xva), average="macro")),  # 고르기 기준
+            "n_train": len(Xtr) + len(Xva), "n_test": len(Xte), "n_val": len(Xva), "n_recent": len(Xre),
+            "val_f1": val_f1,  # 고르기 기준(학습셋만으로 학습한 모델)
         }
         if Xre:  # 최신 데이터 평가(보고용)
             metrics["recent_f1"] = float(f1_score(yre, pipe.predict(Xre), average="macro"))
@@ -91,7 +95,7 @@ def main() -> None:
         body = dumps(m)
         metrics["model_kb"] = len(body.encode()) / 1024
 
-        mlflow.log_params({**PARAMS, "candidate": NAME, "chosen_by": WHY, "split_seed": data["seed"]})
+        mlflow.log_params({**PARAMS, "candidate": NAME, "chosen_by": WHY, "split_seed": data["seed"], "fit_on": "train+val"})
         mlflow.log_metrics(metrics)
         mlflow.set_tags({"data_hash": data["data_hash"], "git_sha": sha, "train_sha8": data["train"]["sha8"], "test_sha8": data["test"]["sha8"],
                          "val_sha8": data["val"]["sha8"], "recent_sha8": data["recent"]["sha8"], "stage": "train"})
