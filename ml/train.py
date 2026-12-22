@@ -20,7 +20,12 @@ from model import build, dumps, export, latency_p95_ms
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "out")
 EXPERIMENT = os.environ.get("MLFLOW_EXPERIMENT", "ta-life-games")  # 계약 ml.mlflow.experiment
-PARAMS = {"ngram_min": 1, "ngram_max": 3, "min_df": 1, "sublinear_tf": True, "C": 10.0}
+# 알고리즘은 ALGO 로 고른다(lr 기본 · nb 비교). 평가 기준(시험셋·게이트)은 그대로 둔다
+ALGOS = {
+    "lr": {"algo": "lr", "ngram_min": 1, "ngram_max": 3, "min_df": 1, "sublinear_tf": True, "C": 10.0},
+    "nb": {"algo": "nb", "ngram_min": 1, "ngram_max": 3, "min_df": 1, "sublinear_tf": True, "alpha": 0.1},
+}
+PARAMS = ALGOS[os.environ.get("ALGO", "lr")]
 
 
 def load(name: str) -> tuple[list[str], list[str]]:
@@ -47,7 +52,7 @@ def main() -> None:
 
     mlflow.set_experiment(EXPERIMENT)
     t0 = time.time()
-    with mlflow.start_run(run_name=f"tfidf-lr-{data['data_hash']}") as run:
+    with mlflow.start_run(run_name=f"tfidf-{PARAMS['algo']}-{data['data_hash']}") as run:
         pipe = build(PARAMS).fit(Xtr, ytr)
         train_sec = time.time() - t0
         pred = pipe.predict(Xte)

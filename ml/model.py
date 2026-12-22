@@ -12,6 +12,7 @@ import time
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
 
 FIXTURES = ["싫어. 내가 왜 해야 돼?", "괜찮아, 내가 도와줄게.", "회의는 몇 시에 시작하나요?", "와 신난다!", "죄송해요… 제가 잘못했어요."]
@@ -21,13 +22,16 @@ def build(params: dict) -> Pipeline:
     return Pipeline([
         ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(params["ngram_min"], params["ngram_max"]),
                                   min_df=params["min_df"], sublinear_tf=params["sublinear_tf"], lowercase=True)),
-        ("clf", LogisticRegression(C=params["C"], max_iter=2000, class_weight="balanced")),
+        ("clf", MultinomialNB(alpha=params["alpha"]) if params.get("algo") == "nb"
+                else LogisticRegression(C=params["C"], max_iter=2000, class_weight="balanced")),
     ])
 
 
 def export(pipe: Pipeline, meta: dict) -> dict:
     tf: TfidfVectorizer = pipe.named_steps["tfidf"]
-    clf: LogisticRegression = pipe.named_steps["clf"]
+    clf = pipe.named_steps["clf"]
+    # 둘 다 «선형 점수 → softmax» 다: LR = coef_·intercept_, 나이브 베이즈 = feature_log_prob_·class_log_prior_
+    W, b = (clf.feature_log_prob_, clf.class_log_prior_) if isinstance(clf, MultinomialNB) else (clf.coef_, clf.intercept_)
     vocab = {k: int(v) for k, v in tf.vocabulary_.items()}
     probs = pipe.predict_proba(FIXTURES)
     return {
@@ -38,8 +42,9 @@ def export(pipe: Pipeline, meta: dict) -> dict:
                        "sublinear_tf": bool(tf.sublinear_tf), "norm": "l2"},
         "vocabulary": vocab,
         "idf": [round(float(x), 9) for x in tf.idf_],
-        "coef": [[round(float(x), 9) for x in row] for row in clf.coef_],
-        "intercept": [round(float(x), 9) for x in clf.intercept_],
+        "algo": "nb" if isinstance(clf, MultinomialNB) else "lr",
+        "coef": [[round(float(x), 9) for x in row] for row in W],
+        "intercept": [round(float(x), 9) for x in b],
         "fixtures": [{"text": t, "probs": [round(float(p), 6) for p in row]} for t, row in zip(FIXTURES, probs)],
     }
 
