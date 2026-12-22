@@ -115,7 +115,7 @@ build-api:
     PORT: "8000"
     HEALTH: /health
     # 이미지 안에서는 DB 가 없다 → 서버가 떠서 503(degraded) 이라도 «응답» 하면 통과. 실제 DB 연결은 smoke(배포 뒤)에서 본다.
-    SMOKE_ENV: -e SESSION_SECRET=smoke-only-secret-smoke-only-secret -e DB_HOST=127.0.0.1 -e DB_PORT=1
+    SMOKE_ENV: -e SESSION_SECRET=smoke-only-secret-smoke-only-secret -e DB_HOST=127.0.0.1 -e DB_PORT=1 -e MIGRATE_ON_START=0
     SMOKE_OK: "200|503"
 
 build-web:
