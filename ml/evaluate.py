@@ -30,7 +30,13 @@ def champion() -> tuple[dict | None, str | None]:
     try:
         mv = c.get_model_version_by_alias(MODEL, "champion")
     except Exception:
-        return None, None  # 첫 판: 챔피언 없음
+        # 레지스트리에 champion 이 없으면(예: CI 의 일회용 MLflow) 저장소에 커밋된 champion 파일과 비교한다.
+        # 그래야 CI 에서도 «지금 운영 모델보다 나은가» 를 본다 — 이것마저 없을 때만 첫 판으로 본다
+        f = os.path.join(ROOT, "models", "champion.json")
+        if os.path.exists(f):
+            m = json.load(open(f, encoding="utf-8"))
+            return m, m.get("model_version", "champion.json")
+        return None, None
     d = tempfile.mkdtemp()
     p = mlflow.artifacts.download_artifacts(run_id=mv.run_id, artifact_path="export/candidate.json", dst_path=d)
     return json.load(open(p, encoding="utf-8")), mv.version
@@ -57,7 +63,7 @@ def main() -> None:
     champ_f1 = f1_of(champ) if champ else None
     checks = {
         "f1_min": (f1 >= GATE["f1_min"], f"f1 {f1:.3f} ≥ {GATE['f1_min']}"),
-        "vs_champion": ((champ_f1 is None) or f1 >= champ_f1, f"챔피언 v{champ_ver} f1 {champ_f1:.3f} 이상" if champ else "챔피언 없음(첫 판)"),
+        "vs_champion": ((champ_f1 is None) or f1 >= champ_f1, f"챔피언 {champ_ver} f1 {champ_f1:.3f} 이상" if champ else "챔피언 없음(첫 판)"),
         "p95_ms": (meta["metrics"]["p95_ms"] <= GATE["p95_ms_max"], f"p95 {meta['metrics']['p95_ms']:.2f}ms ≤ {GATE['p95_ms_max']}"),
         "model_kb": (meta["metrics"]["model_kb"] <= GATE["model_kb_max"], f"모델 {meta['metrics']['model_kb']:.0f}KB"),
         "export_parity": (parity < 1e-4, f"내보내기 대조 오차 {parity:.1e}"),

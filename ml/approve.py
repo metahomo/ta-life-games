@@ -35,6 +35,9 @@ def write_model_file(c: MlflowClient, version: str) -> dict:
     with open(DEST + ".tmp", "w", encoding="utf-8") as f:
         json.dump(m, f, ensure_ascii=False, separators=(",", ":"))
     shutil.move(DEST + ".tmp", DEST)
+    # 저장소에 커밋하는 champion 사본 — CI 게이트가 이것과 비교한다(CI 의 MLflow 는 일회용이라 champion 이 없다)
+    if not os.environ.get("CI"):
+        shutil.copyfile(DEST, os.path.join(ROOT, "models", "champion.json"))
     return m
 
 

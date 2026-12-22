@@ -41,11 +41,15 @@ ct:
   image: python:3.12-slim  # ml/requirements.txt(numpy 2.5·sklearn 1.9)는 3.12 이상
   needs: []
   variables:
-    # CI 안의 일회용 MLflow(sqlite). 챔피언 비교는 camp-host 의 MLflow(5207)를 쓰는 make pipeline 쪽이 정본이다
+    # CI 안의 일회용 MLflow(sqlite) — 등록 모델 이름도 따로(-ci) 둬서 camp-host 레지스트리(5207, 정본)의 판 번호와 섞이지 않게 한다.
+    # champion 비교는 저장소에 커밋된 models/champion.json(지금 운영 모델)과 한다(evaluate.py).
     MLFLOW_TRACKING_URI: sqlite:///mlflow-ci.db
+    MLFLOW_MODEL: ta-life-games-ci
   script:
     - pip install --no-cache-dir -q -r ml/requirements.txt
-    - cd ml && python prepare.py && python choose.py && python train.py && python evaluate.py && python register.py
+    - cd ml && python prepare.py && python choose.py && python train.py
+    # 게이트 탈락은 «파이프라인 실패» 가 아니라 «후보 탈락 → 지금 champion 유지» 다(코드만 바뀐 판도 배포할 수 있어야 한다)
+    - if python evaluate.py; then python register.py; else echo "✘ 후보 탈락 — 운영 모델(models/champion.json) 유지"; fi
   artifacts:
     paths: [ml/mlflow-ci.db, ml/mlruns/, data/DATA.json, data/out/]
     expire_in: 1 week
@@ -58,10 +62,18 @@ approve:
   allow_failure: false  # 누르기 전에는 build 이하가 돌지 않는다
   variables:
     MLFLOW_TRACKING_URI: sqlite:///mlflow-ci.db
+    MLFLOW_MODEL: ta-life-games-ci
   script:
     - pip install --no-cache-dir -q -r ml/requirements.txt
-    - V=$(python -c "import json;print(json.load(open('data/out/registered.json'))['version'])")
-    - cd ml && python approve.py "$V" "$GITLAB_USER_LOGIN" "GitLab 파이프라인 $CI_PIPELINE_ID 승인"
+    # 새 후보가 게이트를 통과했으면 그것을 승인, 탈락했으면 지금 champion 을 그대로 이미지에 싣는다(승인 = 이 릴리스를 내보낸다)
+    - |
+      if [ -f data/out/registered.json ]; then
+        V=$(python -c "import json;print(json.load(open('data/out/registered.json'))['version'])")
+        (cd ml && python approve.py "$V" "$GITLAB_USER_LOGIN" "GitLab 파이프라인 $CI_PIPELINE_ID 승인")
+      else
+        cp models/champion.json models/ta-life-games.json
+        echo "✔ 새 후보 없음 — champion $(python -c "import json;print(json.load(open('models/champion.json'))['model_version'])") 유지 · 승인자 $GITLAB_USER_LOGIN"
+      fi
   artifacts:
     paths: [models/, manifests/approvals/]
     expire_in: 1 week
