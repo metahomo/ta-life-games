@@ -40,7 +40,7 @@
 ## CT 사슬 (`make pipeline`, Kubeflow 대체)
 
 prepare(중복 제거·층화 분할·시험셋 동결·해시) → train(MLflow run) → evaluate(게이트, 미달 exit 1) → promote(champion·`models/`)
-- 데이터: `data/raw/*.csv`(직접 쓴 문장) + 장면 선택지. 기록 `data/DATA.json`. 시험셋 `data/test.csv` 는 얼림.
+- 데이터: `data/raw/*.csv`(AI(Claude)가 만든 합성 문장) + 장면 선택지. 기록 `data/DATA.json`. 시험셋 `data/test.csv` 는 얼림.
 - MLflow: pm2 `p7-mlflow` 127.0.0.1:5207 (보기: `ssh -N -L 5207:127.0.0.1:5207 pioneer7@<camp-host>` → http://localhost:5207)
 - C·D·M 변화: 코드만(C) → `release.sh`·`deploy-local.sh` 만(재학습 없음, run 수 그대로) / 데이터(D)·모델(M) → `make pipeline` 먼저.
 - 참고: run 9fb0570e 의 git_sha 태그는 커밋을 고치기(__pycache__ 제외) 전 sha 다 — 코드 내용은 1f00264 와 같다.

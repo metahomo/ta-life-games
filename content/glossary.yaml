@@ -13,7 +13,7 @@ terms:
   ego.NP: "양육적 부모"
   ego.A: "어른"
   ego.FC: "자유로운 어린이"
-  ego.NC: "순응하는 어린이(긍정)"
+  ego.NC: "천진한 어린이"
   ego.AC: "순응하는 어린이"
   ego.RC: "반항하는 어린이"
   role.persecutor: "박해자"

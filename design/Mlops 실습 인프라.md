@@ -23,7 +23,7 @@
 
 ## 2. 데이터 — 학습 데이터를 파드의 `/data` 에
 
-- 원천: `data/raw/*.csv`(직접 쓴 문장, 실존 인물·개인정보 없음) + `content/scenarios/*.yaml` 의 장면 선택지.
+- 원천: `data/raw/*.csv`(AI(Claude)가 만든 합성 문장, 실존 인물·개인정보 없음) + `content/scenarios/*.yaml` 의 장면 선택지.
 - `ml/prepare.py`: 정규화 → 중복 제거(같은 문장에 다른 라벨이면 중단) → 나누기 → `data/DATA.json`(건수·라벨 분포·sha256 앞 8자·`data_hash`·seed 2612).
   - `test.csv` 고정 시험셋(라벨별 20%, 한 번 만들면 얼림) — **최종 게이트에만** 쓴다.
   - `val.csv` 검증 세트(나머지의 15%) — **모델 고르기**(`make select`)에만 쓴다.

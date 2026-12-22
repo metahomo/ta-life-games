@@ -1,7 +1,7 @@
 // 자아상태 표지 — 색·약어·모양을 함께(FR-123)
 const SYM: Record<string, [string, string]> = {
   CP: ['■', '비판적 부모'], NP: ['●', '양육적 부모'], A: ['◆', '어른'], FC: ['▲', '자유로운 어린이'],
-  NC: ['△', '순응하는 어린이(긍정)'], AC: ['▼', '순응하는 어린이'], RC: ['✕', '반항하는 어린이'],
+  NC: ['△', '천진한 어린이'], AC: ['▼', '순응하는 어린이'], RC: ['✕', '반항하는 어린이'],
 };
 export const EGO_KEYS = Object.keys(SYM);
 export const egoName = (k: string) => SYM[k]?.[1] ?? k;
