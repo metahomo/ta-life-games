@@ -36,6 +36,17 @@ export function registerReference(app: FastifyInstance, ctx: Ctx) {
     const p = ctx.classifier.predict(t);
     return { ...p, label: ctx.term(`ego.${p.ego_state}`) };
   });
+  // R2(코드 변화): 여러 문장을 한 번에 — 최대 50개, 각 1~500자. 하나라도 틀리면 몇 번째인지 알려 준다
+  app.post('/predict/batch', async (req, reply) => {
+    const texts = (req.body as any)?.texts;
+    if (!Array.isArray(texts) || texts.some((x) => typeof x !== 'string')) return reply.status(400).send({ detail: 'texts(문자열 배열)가 필요합니다', code: 'BAD_REQUEST' });
+    if (texts.length < 1 || texts.length > 50) return reply.status(422).send({ detail: '문장은 1~50개', code: 'UNPROCESSABLE' });
+    const bad = texts.findIndex((x: string) => !x.trim() || x.trim().length > 500);
+    if (bad >= 0) return reply.status(422).send({ detail: `${bad + 1}번째 문장은 1~500자여야 합니다`, code: 'UNPROCESSABLE', index: bad });
+    if (!ctx.classifier) return reply.status(503).send({ detail: '분류기가 적재되지 않았습니다', code: 'MODEL_UNAVAILABLE' });
+    const c = ctx.classifier;
+    return { model_version: c.version, results: texts.map((x: string) => { const p = c.predict(x.trim()); return { ego_state: p.ego_state, label: ctx.term(`ego.${p.ego_state}`), confidence: p.confidence }; }) };
+  });
   app.get('/glossary', async () => ({ version: ctx.glossaryCurrent, terms: ctx.terms }));
   app.get('/gates/constants', async () => GATES);
   app.get('/gates/open', async (req) => {

@@ -44,4 +44,19 @@ describe('분류기', () => {
     expect(h.classifier).toBe('ok');
     expect(h.model_version).toMatch(/^ta-life-games@v\d+/);
   });
+  it('POST /api/predict/batch 입력 검사', async () => {
+    expect((await call(t.app, null, 'POST', '/api/predict/batch', { texts: 'x' })).statusCode).toBe(400);
+    expect((await call(t.app, null, 'POST', '/api/predict/batch', { texts: [] })).statusCode).toBe(422);
+    expect((await call(t.app, null, 'POST', '/api/predict/batch', { texts: Array(51).fill('안녕') })).statusCode).toBe(422);
+    const r = await call(t.app, null, 'POST', '/api/predict/batch', { texts: ['좋아', ' '] });
+    expect(r.statusCode).toBe(422);
+    expect(r.json().index).toBe(1);
+  });
+  it.skipIf(!has)('POST /api/predict/batch 는 한 문장씩 부른 결과와 같다', async () => {
+    const texts = ['흥 마음대로 해.', '몇 시에 출발하면 될까요?', '괜찮아, 내가 도와줄게.'];
+    const r = await call(t.app, null, 'POST', '/api/predict/batch', { texts });
+    expect(r.statusCode).toBe(200);
+    const one = await Promise.all(texts.map(async (x) => (await call(t.app, null, 'POST', '/api/predict', { text: x })).json().ego_state));
+    expect(r.json().results.map((x: any) => x.ego_state)).toEqual(one);
+  });
 });
