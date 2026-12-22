@@ -20,4 +20,12 @@ K "annotate deploy/ta-life-games-api deploy/ta-life-games-web --overwrite kubern
 K "rollout status deploy/ta-life-games-api --timeout=180s"
 K "rollout status deploy/ta-life-games-web --timeout=120s"
 K "exec deploy/ta-life-games-web -- wget -qO- http://127.0.0.1:8080/api/health"; echo
-echo "✔ $VERSION 배포 끝. 도메인 전환은: abc-route k8s (되돌림: abc-route host)"
+# 교체 직후 몇 초는 옛 경로가 남을 수 있다 → 도메인에서 새 판이 보일 때까지 기다려 확인한다(k8s 모드일 때)
+if curl -s -m 5 -o /dev/null -D - http://127.0.0.1:9507/ | grep -qi '^x-abc-route: *k8s'; then
+  for i in $(seq 1 30); do
+    V=$(curl -s -m 5 https://p7.axcamp.com/api/health | sed -n 's/.*"version":"\([^"]*\)".*/\1/p')
+    [ "$V" = "$VERSION" ] && break; sleep 1
+  done
+  [ "$V" = "$VERSION" ] && echo "✔ 도메인에서 $VERSION 확인" || { echo "✘ 도메인 판이 $V 입니다(기대 $VERSION)"; exit 1; }
+fi
+echo "✔ $VERSION 배포 끝. 도메인 전환: deploy/route-k8s.sh (되돌림: abc-route host)"
