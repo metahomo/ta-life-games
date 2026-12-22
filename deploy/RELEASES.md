@@ -13,7 +13,12 @@
 | **R3 DATA** — D2 문장 84개 | 844300b · D2(2c900680) | run ac408461 → @v3 · v5 | 게이트 통과 f1 0.928 ≥ 챔피언 @v2 0.907 → 배포 | 교체 중 비-200 0/17. run 의 git_sha 태그는 `31efd76-dirty`(데이터 커밋 전에 학습) |
 | **R4 MODEL** — LR → MultinomialNB | cd13f69 · D2 | run bb1a126b → @v4 · v6 | 게이트 통과 f1 0.936 ≥ 챔피언 @v3 0.928 → 배포 | 교체 중 비-200 0/10. 차이는 시험 81문장 중 1문장 — 확신도 중앙값 0.69 → 0.87(과신 가능성, 지켜볼 것) |
 | **R5 장애 대응** — api 설정 오류(모델 파일 경로) | — | 새 파드 0/1 Ready 못 함 → `rollout undo` → v6·@v4 복귀 | readiness 가 막음(옛 파드가 계속 응답) | rollout status 시간 초과로 감지, 로그 `ENOENT …missing.json`, 비-200 0/225(도메인 60 + 로컬 중계 165), history 10 → 11 |
-| 현재 | cd13f69 · baca2583 | 모델 ta-life-games@v4(NB) · v6 | 운영 | 도메인 version v6 · classifier ok |
+| (운영) 릴리스 v6 | cd13f69 · baca2583 | 모델 @v4(NB) · v6 | 운영 | 도메인 version v6 · classifier ok |
+| **후보 탈락 ①** — 검증 세트 도입 후 select → lr | 969a1c6 · D2′(24808a19: train 329 · val 66 · test 81 · recent 10) | run 06bcd7ff, 미등록 | ✘ vs_champion: 시험 f1 0.840 < champion @v4 0.936 (f1_min 0.8 은 통과) | 운영 모델 유지. 원인: 검증·최신 세트를 떼어 학습 문장이 405 → 329 로 줄었다(champion 은 그 문장들로 학습한 모델) |
+| **후보 탈락 ②** — 단어 단위(word) | 969a1c6 · D2′ | run e5f23a92, 미등록 | ✘ f1_min 0.572 < 0.8 · ✘ vs_champion | 검증 세트 select 에서도 꼴찌(val 0.493 vs lr 0.781 · nb 0.768) |
+| **자동 되돌리기 훈련** — `DRILL=smoke-fail` | 969a1c6 · v7 | v7 → 예측 확인 실패 → 자동 undo → v6 | deploy-local.sh 가 감지·복구·재확인 | 비-200 0/28 |
+| **v7** — /data 스냅샷 · /health data_hash · 운영 주체 실습(마이그레이션 005) · manifest | 969a1c6 · 3b19ad75 | 모델 @v4 그대로 · v7 | 시험 37건 → 배포 → 파드 안 health·predict 확인 | 비-200 0/16. `/health`: data_hash 24808a19 · model_data_hash 2c900680(새 분할의 모델은 아직 없음) |
+| 현재 | 969a1c6 · 3b19ad75 | 모델 ta-life-games@v4(NB) · v7 | 운영 | manifest `manifests/releases/v7.yaml` |
 
 ## 배포 경로 (2026-12-22 기준)
 
@@ -22,6 +27,11 @@
   - `deploy/deploy-local.sh [판]` → `deploy/k8s/*.yaml` (공용 이미지 node:22-alpine·nginx-unprivileged + hostPath)
   - 이름·포트·health·Secret 은 계약과 같고 **이미지 이름만 계약과 다르다**(`pioneer7/ta-life-games-*` 는 러너가 생기면 `k8s/*.yaml`·CI 로).
 - 도메인 전환: `deploy/route-k8s.sh` (camp `abc-route k8s` 가 pm2 7.1 의 `--min-uptime` 미지원으로 실패해서 대체), 되돌림 `abc-route host`.
+## 승인 절차(2026-12-22 도입)
+
+- `make pipeline` 은 등록(alias candidate)까지만 한다. champion·`models/` 는 `make approve V=<판> BY=<승인자> NOTE=<근거>` 로만 바뀌고 `manifests/approvals/` 에 기록이 남는다.
+- @v1~@v4 는 도입 전 자동 승격이라 사람 승인 기록이 없다 — manifest 에 그대로 적었다.
+
 ## 측정 도구
 
 - `deploy/probe.sh start|stop <이름>` — 0.2초 간격 도메인 /api/health, 상태코드·판 기록, 비-200 수 요약. 도메인 경유는 요청이 느려(1~3초) 표본이 적다 → R5 는 로컬 중계(127.0.0.1:9507)로도 쟀다.
