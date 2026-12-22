@@ -98,7 +98,8 @@ approve:
     - CID=$(docker run -d $SMOKE_ENV "$IMAGE:$VERSION")
     - |
       ok=""; for i in $(seq 1 30); do
-        CODE=$(docker exec "$CID" wget -q -S -O /dev/null "http://127.0.0.1:$PORT$HEALTH" 2>&1 | awk '/HTTP\//{print $2}' | tail -1)
+        # wget 은 503 에 종료코드 1 을 낸다 → pipefail 로 스크립트가 죽지 않게 상태코드만 뽑는다(|| true)
+        CODE=$( { docker exec "$CID" wget -q -S -O /dev/null "http://127.0.0.1:$PORT$HEALTH" 2>&1 || true; } | awk '/HTTP\//{print $2}' | tail -1)
         if echo "$CODE" | grep -Eq "^($SMOKE_OK)$"; then ok=1; break; fi; sleep 1
       done
       docker logs --tail 20 "$CID"; docker rm -f "$CID" >/dev/null
