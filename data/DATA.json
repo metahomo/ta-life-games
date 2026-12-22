@@ -1,16 +1,16 @@
 {
   "train": {
-    "n": 321,
+    "n": 405,
     "labels": {
-      "A": 55,
-      "AC": 47,
-      "CP": 47,
-      "FC": 41,
-      "NC": 40,
-      "NP": 48,
-      "RC": 43
+      "A": 67,
+      "AC": 59,
+      "CP": 59,
+      "FC": 53,
+      "NC": 52,
+      "NP": 60,
+      "RC": 55
     },
-    "sha8": "ff152b16"
+    "sha8": "1eff2276"
   },
   "test": {
     "n": 81,
@@ -28,8 +28,8 @@
   },
   "duplicates_removed": 8,
   "sources": {
-    "raw": 349,
+    "raw": 433,
     "scene": 53
   },
-  "data_hash": "125eed6f"
+  "data_hash": "2c900680"
 }
