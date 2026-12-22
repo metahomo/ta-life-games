@@ -1,0 +1,68 @@
+# 릴리스 폴더 판 api — 이미지는 공용 node:22-alpine, 코드는 hostPath(읽기 전용) 릴리스 폴더 __REL__
+# 이름·포트·health·Secret 은 계약(.abc/deploy.yaml)과 같다. 이미지 이름만 계약과 다르다(러너 빌드가 막혀서) — k8s/api.yaml 이 이미지 판.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ta-life-games-api
+  labels: { app: ta-life-games-api, part-of: ta-life-games }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector:
+    matchLabels: { app: ta-life-games-api }
+  template:
+    metadata:
+      labels: { app: ta-life-games-api, part-of: ta-life-games, release: "__VERSION__" }
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext: { runAsUser: 1000, runAsGroup: 1000 }
+      volumes:
+        - name: release
+          hostPath: { path: "__REL__", type: Directory }
+      containers:
+        - name: api
+          image: node:22-alpine
+          imagePullPolicy: IfNotPresent
+          workingDir: /app/backend
+          command: ["node", "--import", "tsx", "src/server.ts"]
+          ports: [{ containerPort: 8000, name: http }]
+          volumeMounts: [{ name: release, mountPath: /app, readOnly: true }]
+          envFrom:
+            - secretRef: { name: abc-db }
+            - secretRef: { name: ta-life-games-session }
+          env:
+            - { name: NODE_ENV, value: production }
+            - { name: API_HOST, value: "0.0.0.0" }
+            - { name: API_PORT, value: "8000" }
+            - { name: APP_VERSION, value: "__VERSION__" }
+            - { name: MODEL_BASE_URL, value: "http://host.docker.internal:11434" }
+            - { name: MODEL_NAME, value: "gemma3:4b" }
+            - { name: COOKIE_SECURE, value: "1" }
+            - { name: TSX_TSCONFIG_PATH, value: /app/backend/tsconfig.json }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          lifecycle:
+            preStop: { exec: { command: ["sleep", "5"] } }
+          resources:
+            requests: { memory: 1Gi, cpu: 250m }
+            limits: { memory: 2Gi, cpu: "1" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ta-life-games-api
+  labels: { app: ta-life-games-api, part-of: ta-life-games }
+spec:
+  selector: { app: ta-life-games-api }
+  ports: [{ port: 8000, targetPort: http, name: http }]
