@@ -1,0 +1,22 @@
+# abc-ddbm:managed v1 0c338167 — DDBM 이 저장 때마다 다시 쓴다. 직접 고치려면 이 줄을 지우세요(그 뒤로는 deploy.ddbm.yaml 로 따로 씁니다).
+# .abc/deploy.yaml — DDBM 이 만든 초안이다. 무엇을·어디에(값)만 적고, 어떻게·언제(절차)는 내 .gitlab-ci.yml 이 맡는다.
+# apps 의 deployment·container·image·port(컨테이너 포트)는 `kubectl get deploy` 로 확인해 실제 값으로 맞춘다 (팀배포 실습가이드 3절).
+version: 1
+team: { id: 260, class: 43, account: pioneer7 }
+target: { kind: k8s, server: camp-host, namespace: pioneer7, domain: p7.axcamp.com }
+project:
+  type: ml
+  app: ta-life-games
+  gitlab: pioneer7/ta-life-games
+  branch: main
+apps:
+  - { name: web, dir: frontend, deployment: ta-life-games-web, container: web, image: pioneer7/ta-life-games-web, port: 8080, host_port: 9507, health: / }
+  - { name: api, dir: backend, deployment: ta-life-games-api, container: api, image: pioneer7/ta-life-games-api, port: 8000, host_port: 9527, health: /health }
+ml:
+  data: data/
+  pipeline: "make pipeline"
+  gate: { metric: f1, min: 0.8, vs_champion: true }
+  mlflow: { uri_env: MLFLOW_TRACKING_URI, host_port: 5207, experiment: ta-life-games, model: ta-life-games }
+resources: { request_memory: 1Gi, limit_memory: 2Gi, cpu: 1 }
+db: { secret: abc-db }          # 값은 Secret 에만 있다
+deploy: { mode: manual }

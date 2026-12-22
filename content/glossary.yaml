@@ -1,0 +1,32 @@
+# 용어표 — 화면·프롬프트·장면이 키로 불러 쓴다(FR-007). 번역어가 바뀌면 이 파일과 판본만 바꾼다.
+versions:
+  - label: g-2026.1
+    released_at: "2026-03-02 09:00:00"
+  - label: g-2026.2
+    released_at: "2026-09-01 09:00:00"
+current: g-2026.2
+terms:
+  game.kick_me: "나를 차 줘"
+  game.yes_but: "네, 하지만"
+  game.now_i_got_you: "이제 잡았다"
+  ego.CP: "비판적 부모"
+  ego.NP: "양육적 부모"
+  ego.A: "어른"
+  ego.FC: "자유로운 어린이"
+  ego.NC: "순응하는 어린이(긍정)"
+  ego.AC: "순응하는 어린이"
+  ego.RC: "반항하는 어린이"
+  role.persecutor: "박해자"
+  role.rescuer: "구원자"
+  role.victim: "희생자"
+  formula.con: "미끼(콘)"
+  formula.gimmick: "약점(기믹)"
+  formula.response: "반응"
+  formula.switch: "전환"
+  formula.crossup: "혼란(크로스업)"
+  formula.payoff: "결말"
+  degree.1: "1도 — 사회적으로 받아들여지는 수준"
+  degree.2: "2도 — 숨기고 싶은 결과가 남는 수준"
+  degree.3: "3도 — 되돌리기 어려운 결과(서술로만 다룸)"
+  notice.not_therapy: "이 실습은 교육용 모의 장면이며 상담·치료를 대신하지 않습니다."
+  notice.metric_limit: "이 수치는 판 안의 기록입니다. 실제 관계의 변화를 보여 준다는 근거는 아직 없습니다."

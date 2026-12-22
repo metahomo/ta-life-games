@@ -1,0 +1,38 @@
+scene_key: now_i_got_you_d2
+game_title_key: game.now_i_got_you
+degree: 2
+version_label: v0.9
+glossary: g-2026.2
+author_alias: 작가-다온
+npc_name: 어머니
+pc_role: 성인 자녀
+setting: "명절 저녁 식탁. 어머니가 자녀의 지난 약속을 하나씩 꺼낸다."
+start: s1
+stages:
+  - key: s1
+    formula_mark: con
+    npc_role: persecutor
+    line: "너 지난달에 전화한다고 해 놓고 안 했지? 내가 그럴 줄 알았다."
+    hint: "'그럴 줄 알았다'는 말이 무엇을 기다리고 있었는지 생각해 보세요."
+    capture_correct: true
+    choices:
+      - { ego: AC, text: "미안해요, 제가 늘 이래요.", effect: advance, to_role: victim, next: s2 }
+      - { ego: RC, text: "엄마는 맨날 그런 것만 기억하더라.", effect: advance, to_role: persecutor, next: s2 }
+      - { ego: A, text: "전화 못 드린 건 맞아요. 이번 달엔 일요일 저녁마다 드릴게요.", effect: exit, to_role: null }
+  - key: s2
+    formula_mark: crossup
+    npc_role: victim
+    line: "내가 뭘 바라겠니. 다 너 잘되라고 하는 소리지. 엄마 마음은 아무도 몰라."
+    hint: "몰아붙이던 사람이 이제 서운한 사람이 되었습니다."
+    capture_correct: true
+    choices:
+      - { ego: NP, text: "엄마 서운했구나. 제가 다 잘할게요.", effect: advance, to_role: rescuer, next: end }
+      - { ego: A, text: "서운하셨던 마음 알겠어요. 그 이야기는 밥 먹고 둘이 천천히 해요.", effect: exit, to_role: null }
+endings:
+  game_end: "식탁은 조용해졌다. 다들 서로 눈치를 보며 식사를 마쳤다."
+  escaped: "어머니는 '그래, 이따 얘기하자'며 국을 더 떠 주었다."
+debrief:
+  summary: "가족 장면의 '이제 잡았다'는 오래 쌓인 서운함과 섞입니다. 사실을 인정하고 다음 약속을 구체로 말하는 것이 탈출입니다."
+  escape_model: "\"전화 못 드린 건 맞아요. 이번 달엔 일요일 저녁마다 드릴게요.\""
+  discussion:
+    - "우리 문화의 가족 관계에서 이 게임이 더 쉽게 일어나는 이유는 무엇일까요?"

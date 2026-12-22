@@ -1,0 +1,59 @@
+// 공통: 상태 확인·용어표·정책·게이트 원장(M02·M12)
+import type { FastifyInstance } from 'fastify';
+import type { Ctx } from '../app.js';
+import { AppError } from '../errors.js';
+import { requirePerm, audit } from '../auth/auth.js';
+import { GATES, type GateCode } from '../shared/gates.js';
+import { latestMigration } from '../storage/migrate.js';
+import { body, intParam } from './common.js';
+
+// 상태 확인 — /health(컨테이너 readiness·계약 apps[].health) 와 /api/health 가 같은 값을 돌려준다.
+// DB 가 죽으면 503(그 파드로 손님을 보내지 않는다). 판정 모델(LLM)은 부가 기능이라 상태만 알리고 503 의 근거로 쓰지 않는다.
+export async function healthOf(ctx: Ctx) {
+  let dbOk = false, mig: string | null = null;
+  try { await ctx.db.one('SELECT 1'); dbOk = true; mig = await latestMigration(ctx.db); } catch { /* 아래에서 보고 */ }
+  const m = await ctx.llm.ping();
+  return {
+    status: dbOk ? 'ok' : 'degraded', version: ctx.cfg.appVersion, model_version: ctx.cfg.modelName,
+    db: dbOk ? 'ok' : 'down', migration: mig,
+    model: m.ok ? (m.models.includes(ctx.cfg.modelName) ? 'ok' : 'model_missing') : 'down', time: new Date().toISOString(),
+  };
+}
+
+export function registerReference(app: FastifyInstance, ctx: Ctx) {
+  const db = ctx.db;
+  app.get('/health', async (_req, reply) => { const h = await healthOf(ctx); return reply.status(h.status === 'ok' ? 200 : 503).send(h); });
+  app.get('/glossary', async () => ({ version: ctx.glossaryCurrent, terms: ctx.terms }));
+  app.get('/gates/constants', async () => GATES);
+  app.get('/gates/open', async (req) => {
+    if (!req.user) throw new AppError(401, 'AUTH_REQUIRED', '로그인이 필요합니다');
+    const t = (req.query as any).target as string | undefined;
+    const rows = await db.q(`SELECT * FROM v_gate_open ${t ? 'WHERE target_table = ?' : ''} ORDER BY occurred_at DESC LIMIT 200`, t ? [t] : []);
+    return rows.map((r) => ({ ...r, ...GATES[r.gate_code as GateCode] }));
+  });
+  app.post('/gates/:id/request-release', { preHandler: requirePerm('gate.request') }, async (req) => {
+    await db.exec('UPDATE gate_event SET release_requested_at = COALESCE(release_requested_at, NOW()) WHERE gate_event_id = ? AND released_at IS NULL', [intParam((req.params as any).id)]);
+    return { ok: true };
+  });
+  // 해제는 해제 주체 역할만 — chk_gate_releaser 와 이중 검사(FR-004)
+  app.post('/gates/:id/clear', async (req) => {
+    if (!req.user) throw new AppError(401, 'AUTH_REQUIRED', '로그인이 필요합니다');
+    const g = await db.one('SELECT * FROM gate_event WHERE gate_event_id = ?', [intParam((req.params as any).id)]);
+    if (!g || g.released_at) throw new AppError(404, 'NOT_FOUND', '열린 게이트가 없습니다');
+    const releaser = GATES[g.gate_code as GateCode].releaser;
+    if (req.user.role !== releaser) throw new AppError(403, 'FORBIDDEN', `이 게이트는 ${releaser} 만 해제할 수 있습니다`);
+    await db.exec('UPDATE gate_event SET released_at = NOW(), released_by_role = ? WHERE gate_event_id = ?', [req.user.role, g.gate_event_id]);
+    await audit(db, req, 'gate.clear', `${g.gate_code}:${g.gate_event_id}`);
+    return { ok: true };
+  });
+  app.get('/policies', async () => db.q('SELECT policy_key, policy_value FROM policy_setting ORDER BY policy_key'));
+  app.put('/policies/:key', { preHandler: requirePerm('policy.manage') }, async (req) => {
+    const key = String((req.params as any).key);
+    const v = body(req).value;
+    const val = v === null || v === '' ? null : String(v).slice(0, 64);
+    if (val != null && !Number.isFinite(Number(val))) throw new AppError(400, 'BAD_REQUEST', '정책값은 숫자 또는 빈 값');
+    await db.exec('INSERT INTO policy_setting (policy_key, policy_value) VALUES (?,?) ON DUPLICATE KEY UPDATE policy_value = VALUES(policy_value)', [key.slice(0, 64), val]);
+    await audit(db, req, 'policy.set', `${key}=${val}`);
+    return { ok: true };
+  });
+}

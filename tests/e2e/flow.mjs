@@ -1,0 +1,48 @@
+import { chromium } from 'playwright-core';
+const PW = process.env.PW, BASE = 'https://p7.axcamp.com';
+const browser = await chromium.launch({ executablePath: process.env.CHROME, headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 }, locale: 'ko-KR' });
+const page = await ctx.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(String(e))); page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+const log = (...a) => console.log(...a);
+await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+await page.screenshot({ path: 'f0_anon_dashboard.png', fullPage: true });
+await page.getByRole('button', { name: '로그인' }).first().click();
+await page.fill('#lu', 'learner5'); await page.fill('#lp', PW); await page.locator('.loginpop form button').click();
+await page.waitForSelector('.userchip');
+await page.goto(BASE + '/play', { waitUntil: 'networkidle' });
+// 1도 '이제 잡았다' 선택지 모드로
+await page.getByLabel('선택지로만 진행').check();
+await page.getByRole('button', { name: '이제 잡았다 1도 시작' }).click();
+await page.waitForURL(/\/play\/\d+/);
+await page.waitForSelector('text=시작 전에 확인해 주세요');
+await page.screenshot({ path: 'f1_notice.png' });
+for (const cb of await page.locator('.card input[type=checkbox]').all()) await cb.check();
+await page.getByRole('button', { name: '확인했고 시작합니다' }).click();
+await page.waitForSelector('.choices .choice');
+await page.getByRole('button', { name: /힌트 보기/ }).click();
+await page.waitForSelector('.coach');
+await page.keyboard.press('f');
+await page.waitForTimeout(600);
+await page.getByRole('button', { name: /드라마 삼각형/ }).click();
+await page.waitForSelector('text=지금 상대역 자리');
+await page.waitForTimeout(400);
+await page.screenshot({ path: 'f2_play.png' });
+// 키보드로 AC(희생자) 고르기 → 다음 단계
+const acNo = await page.locator('.choice', { hasText: '죄송합니다! 제가 너무 부족했습니다.' }).locator('.no').textContent();
+await page.locator('h1').click();
+await page.keyboard.press(acNo.trim());
+await page.waitForSelector('text=상대가 자리를 옮겼어요');
+await page.waitForTimeout(1200);
+await page.screenshot({ path: 'f3_play2.png' });
+// 어른자아로 탈출
+await page.locator('.choice', { hasText: '목록으로 정리해서' }).click();
+await page.waitForSelector('text=돌아보기로');
+await page.getByRole('link', { name: '돌아보기로' }).click();
+await page.waitForSelector('text=지금 느낌에 이름을 붙여');
+await page.getByRole('button', { name: '차분해요' }).click();
+await page.screenshot({ path: 'f4_review.png', fullPage: true });
+await page.getByRole('button', { name: '기록 잠그기' }).click();
+await page.waitForSelector('text=잠겼습니다');
+log('flow ok; console errors:', errs.length, errs.slice(0, 3));
+await browser.close();

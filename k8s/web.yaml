@@ -1,0 +1,46 @@
+# ta-life-games-web — 계약 apps[0]: deployment·container·image·port 8080·health /
+# Service 라벨 tunnel=on → 통로 관문(39007)이 이 Service 로 잇는다 → abc-route k8s 로 p7.axcamp.com(9507)을 넘긴다.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ta-life-games-web
+  labels: { app: ta-life-games-web, part-of: ta-life-games }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector:
+    matchLabels: { app: ta-life-games-web }
+  template:
+    metadata:
+      labels: { app: ta-life-games-web, part-of: ta-life-games }
+    spec:
+      containers:
+        - name: web
+          image: pioneer7/ta-life-games-web:v1
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8080, name: http }]
+          readinessProbe:
+            httpGet: { path: /, port: http }
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          lifecycle:
+            preStop: { exec: { command: ["sleep", "5"] } }
+          resources:
+            requests: { memory: 1Gi, cpu: 250m }
+            limits: { memory: 2Gi, cpu: "1" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ta-life-games-web
+  labels: { app: ta-life-games-web, part-of: ta-life-games, tunnel: "on" }
+spec:
+  selector: { app: ta-life-games-web }
+  ports: [{ port: 80, targetPort: http, name: http }]

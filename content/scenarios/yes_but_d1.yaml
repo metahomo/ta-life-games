@@ -1,0 +1,52 @@
+scene_key: yes_but_d1
+game_title_key: game.yes_but
+degree: 1
+version_label: v1.0
+glossary: g-2026.2
+author_alias: 작가-다온
+npc_name: 하린
+pc_role: 친구
+setting: "주말 카페. 친구 하린이 이사할 집을 못 구하겠다며 고민을 꺼낸다."
+start: s1
+stages:
+  - key: s1
+    formula_mark: con
+    npc_role: victim
+    line: "집을 도저히 못 구하겠어. 뭐 좋은 방법 없을까?"
+    variants:
+      - "이사 갈 데가 없어. 너라면 어떻게 할래?"
+    hint: "조언을 청하는 말입니다. 조언을 하면 어떻게 될지 지켜보세요."
+    capture_correct: false
+    choices:
+      - { ego: NP, text: "부동산 앱 써 봤어? 내가 쓰는 거 알려 줄게.", effect: advance, to_role: rescuer, next: s2 }
+      - { ego: A, text: "어떤 조건 때문에 어려운지 먼저 들어 볼게.", effect: hold, to_role: null }
+      - { ego: CP, text: "진작 알아봤어야지.", effect: advance, to_role: persecutor, next: s2 }
+  - key: s2
+    formula_mark: gimmick
+    npc_role: victim
+    line: "네, 그건 해 봤는데 하지만 다 너무 비싸더라고."
+    hint: "'네, 하지만'이 처음 나왔습니다. 다음 조언에도 같은 답이 올까요?"
+    capture_correct: true
+    choices:
+      - { ego: NP, text: "그럼 조금 외곽은 어때? 교통도 괜찮던데.", effect: advance, to_role: rescuer, next: s3 }
+      - { ego: A, text: "여러 방법을 이미 해 봤구나. 너는 지금 뭘 해 보고 싶어?", effect: exit, to_role: null }
+      - { ego: FC, text: "그냥 우리 집 와서 살아! 하하.", effect: hold, to_role: null }
+  - key: s3
+    formula_mark: switch
+    npc_role: persecutor
+    line: "네, 하지만 외곽은 출근이 너무 멀어. 너는 내 사정을 잘 모르는구나."
+    hint: "조언이 모두 거절되고, 조언한 사람이 '잘 모르는 사람'이 되었습니다."
+    capture_correct: true
+    choices:
+      - { ego: AC, text: "그러네… 내가 괜히 말했다.", effect: advance, to_role: victim, next: end }
+      - { ego: A, text: "맞아, 네 사정은 네가 제일 잘 알지. 정해지면 이사 도울게.", effect: exit, to_role: null }
+      - { ego: RC, text: "그럼 왜 물어본 거야?", effect: advance, to_role: persecutor, next: end }
+endings:
+  game_end: "두 사람은 말없이 커피를 마셨다. 하린은 '역시 아무도 도움이 안 돼'라고 중얼거렸다."
+  escaped: "하린은 '그러게, 내가 원하는 게 뭔지부터 생각해 볼게'라고 웃었다."
+debrief:
+  summary: "'네, 하지만'은 조언을 청한 뒤 모두 거절해, '아무도 나를 도울 수 없다'를 확인하는 흐름입니다. 조언을 더할수록 게임이 길어집니다."
+  escape_model: "\"너는 지금 뭘 해 보고 싶어?\" — 해결책을 주는 대신 선택권을 상대에게 돌려주는 어른자아 응답입니다."
+  discussion:
+    - "조언을 멈추기 어려웠던 순간이 있었나요?"
+    - "상담 장면에서 '네, 하지만'이 반복될 때 상담자는 무엇을 할 수 있을까요?"

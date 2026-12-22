@@ -1,0 +1,14 @@
+# 이미지에 넣지 않는 것 — 비밀값·로그·로컬 의존성·빌드 결과·설계 원본
+**/node_modules
+**/dist
+.env
+.env.*
+!.env.example
+logs
+data
+.git
+.claude
+.abc
+design
+tests/e2e/shots
+*.tar.gz

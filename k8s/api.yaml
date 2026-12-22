@@ -1,0 +1,56 @@
+# ta-life-games-api — 계약(.abc/deploy.yaml) apps[1]: deployment·container·image·port 8000·health /health
+# 이미지 태그는 VERSION 판(v1, v2 …). CI 의 deploy 작업(수동)이 `kubectl set image` 로 바꾼다. latest 금지.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ta-life-games-api
+  labels: { app: ta-life-games-api, part-of: ta-life-games }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }     # 새 파드가 Ready 된 뒤에 옛 파드를 내린다 = 무중단
+  selector:
+    matchLabels: { app: ta-life-games-api }
+  template:
+    metadata:
+      labels: { app: ta-life-games-api, part-of: ta-life-games }
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: pioneer7/ta-life-games-api:v1
+          imagePullPolicy: IfNotPresent                    # 러너가 지은 이미지를 노드 창고에서 그대로 쓴다
+          ports: [{ containerPort: 8000, name: http }]
+          envFrom:
+            - secretRef: { name: abc-db }                  # DB_HOST·DB_PORT·DB_USER·DB_PASSWORD·DB_NAME (값은 Secret 에만)
+            - secretRef: { name: ta-life-games-session }   # SESSION_SECRET (호스트 모드 .env 와 같은 값 → 옮겨도 로그인 유지)
+          env:
+            - { name: MODEL_BASE_URL, value: "http://host.docker.internal:11434" }   # camp-host 의 Ollama(같은 서버, FR-110)
+            - { name: MODEL_NAME, value: "gemma3:4b" }
+            - { name: COOKIE_SECURE, value: "1" }
+          readinessProbe:                                  # DB 가 붙어야 Ready → 그때부터 손님을 받는다
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:                                   # 프로세스 생존만 본다(DB 장애로 재시작 반복이 나지 않게)
+            tcpSocket: { port: http }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          lifecycle:
+            preStop: { exec: { command: ["sleep", "5"] } } # 받던 요청을 마저 처리하고 내려간다
+          resources:                                       # 계약 resources: request 1Gi · limit 2Gi · cpu 1
+            requests: { memory: 1Gi, cpu: 250m }
+            limits: { memory: 2Gi, cpu: "1" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ta-life-games-api                                  # 웹 파드 nginx 가 /api 를 여기로 보낸다
+  labels: { app: ta-life-games-api, part-of: ta-life-games }
+spec:
+  selector: { app: ta-life-games-api }
+  ports: [{ port: 8000, targetPort: http, name: http }]

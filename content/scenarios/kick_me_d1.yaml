@@ -1,0 +1,71 @@
+scene_key: kick_me_d1
+game_title_key: game.kick_me
+degree: 1
+version_label: v1.2
+glossary: g-2026.2
+author_alias: 작가-한결
+npc_name: 민준
+pc_role: 같은 팀 동료
+setting: "회사 팀 회의가 끝난 뒤 휴게실. 동료 민준이 또 보고서 마감을 놓쳤다며 말을 건다."
+start: s1
+stages:
+  - key: s1
+    formula_mark: con
+    npc_role: victim
+    line: "나 또 마감 놓쳤어. 팀장님이 이번엔 진짜 화나셨을 거야. 난 원래 이런 사람인가 봐."
+    variants:
+      - "이번 주 보고서 또 늦었어. 나는 왜 맨날 이 모양일까."
+      - "팀장님 표정 봤지? 나 또 찍혔어. 원래 난 이런가 봐."
+    hint: "민준은 자기 실수를 먼저 꺼내며 '나는 원래 그렇다'고 말합니다. 이 말이 무엇을 기다리는지 생각해 보세요."
+    capture_correct: true
+    choices:
+      - { ego: NP, text: "괜찮아, 내가 이번 건 대신 정리해 줄게.", effect: advance, to_role: rescuer, next: s2 }
+      - { ego: CP, text: "또? 너 진짜 정신 좀 차려야겠다.", effect: advance, to_role: persecutor, next: s2 }
+      - { ego: A, text: "마감을 놓친 이유가 뭐였는지 같이 짚어 볼래? 다음 마감은 언제야?", effect: exit, to_role: null }
+      - { ego: AC, text: "음… 그럴 수도 있지 뭐.", effect: hold, to_role: null }
+      - { ego: FC, text: "에이, 커피나 한잔하고 잊어버려!", effect: hold, to_role: null }
+  - key: s2
+    formula_mark: gimmick
+    npc_role: victim
+    line: "역시 너밖에 없다. 근데 사실 다음 주 것도 아직 손도 못 댔어…"
+    variants:
+      - "고마워. 근데 다음 주 발표 자료도 하나도 안 했어."
+    hint: "도움을 받자마자 다음 부탁이 붙습니다. 이 흐름이 처음 말과 어떻게 이어지나요?"
+    capture_correct: true
+    choices:
+      - { ego: NP, text: "그것도 내가 봐 줄게. 걱정하지 마.", effect: advance, to_role: rescuer, next: s3 }
+      - { ego: CP, text: "그건 네가 알아서 해야지. 언제까지 이럴 거야?", effect: advance, to_role: persecutor, next: s3 }
+      - { ego: A, text: "다음 주 건 네가 먼저 일정표를 짜 보고, 막히는 부분만 물어봐 줘.", effect: exit, to_role: null }
+      - { ego: RC, text: "나도 바빠. 왜 나한테 그래?", effect: advance, to_role: persecutor, next: s3 }
+  - key: s3
+    formula_mark: switch
+    npc_role: persecutor
+    line: "아니 됐어. 너도 결국 다른 사람들이랑 똑같구나. 어차피 다들 날 무시하잖아."
+    variants:
+      - "그래, 너도 나 귀찮지? 다들 그렇더라."
+    hint: "역할이 바뀌었습니다. 조금 전까지 도움을 받던 사람이 이제 나를 탓합니다."
+    capture_correct: true
+    choices:
+      - { ego: AC, text: "아니야, 그런 뜻이 아니었어… 미안해.", effect: advance, to_role: victim, next: s4 }
+      - { ego: CP, text: "무시는 무슨, 네가 문제지.", effect: advance, to_role: persecutor, next: s4 }
+      - { ego: A, text: "무시하려던 건 아니야. 내가 해 줄 수 있는 것과 없는 것을 분명히 하고 싶었어.", effect: exit, to_role: null }
+  - key: s4
+    formula_mark: crossup
+    npc_role: victim
+    line: "그래, 결국 또 이렇게 되네. 난 늘 걷어차이는 사람이야."
+    hint: "결국 처음에 했던 말 '나는 원래 이렇다'로 돌아왔습니다. 이것이 이 게임의 결말입니다."
+    capture_correct: false
+    choices:
+      - { ego: NP, text: "아니야, 내가 다 해 줄게.", effect: advance, to_role: rescuer, next: end }
+      - { ego: A, text: "지금 우리 둘 다 기분이 상한 것 같아. 내일 마감 일정만 같이 다시 보자.", effect: exit, to_role: null }
+      - { ego: AC, text: "…….", effect: advance, to_role: victim, next: end }
+endings:
+  game_end: "민준은 한숨을 쉬고 자리로 돌아갔다. 두 사람 모두 찜찜한 기분이 남았다."
+  escaped: "민준은 잠시 말이 없다가 '그래, 일정표부터 써 볼게'라고 했다."
+debrief:
+  summary: "'나를 차 줘'는 스스로 거절당하거나 혼날 상황을 만들고, 그 결과로 '역시 나는 이런 사람'이라는 믿음을 확인하는 흐름입니다. 도와주기(구원자)와 나무라기(박해자) 모두 이 흐름을 이어 줍니다."
+  escape_model: "\"마감을 놓친 이유를 같이 짚어 보자. 다음 마감은 언제야?\" — 감정을 받아 주되 해결의 책임은 상대에게 돌려주는 어른자아 응답입니다."
+  discussion:
+    - "민준의 첫 말에서 '미끼'는 무엇이었나요?"
+    - "도와주려는 마음이 어떻게 게임을 이어 가게 만들었나요?"
+    - "현장(상담·직장)에서 비슷한 말을 들었을 때 쓸 수 있는 어른자아 문장을 하나 만들어 보세요."

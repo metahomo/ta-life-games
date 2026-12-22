@@ -1,0 +1,40 @@
+scene_key: now_i_got_you_d1
+game_title_key: game.now_i_got_you
+degree: 1
+version_label: v1.0
+glossary: g-2026.2
+author_alias: 작가-다온
+npc_name: 박 팀장
+pc_role: 신입 사원
+setting: "월요일 아침 사무실. 박 팀장이 지난주 보고서를 다시 펼쳐 들고 부른다."
+start: s1
+stages:
+  - key: s1
+    formula_mark: con
+    npc_role: persecutor
+    line: "보고서 잘 봤어요. 그런데 3쪽 표에 단위가 빠졌네? 이런 기본적인 걸 놓치면 곤란하지."
+    hint: "작은 실수 하나를 크게 짚습니다. 이 말이 무엇을 노리는 걸까요?"
+    capture_correct: true
+    choices:
+      - { ego: AC, text: "죄송합니다! 제가 너무 부족했습니다.", effect: advance, to_role: victim, next: s2 }
+      - { ego: RC, text: "그 정도는 보면 아시잖아요.", effect: advance, to_role: persecutor, next: s2 }
+      - { ego: A, text: "말씀하신 단위는 오늘 오전 중에 고쳐서 다시 드리겠습니다.", effect: exit, to_role: null }
+  - key: s2
+    formula_mark: switch
+    npc_role: persecutor
+    line: "그리고 이것도 봐요. 지난번에도 이랬잖아. 내가 몇 번을 말해야 돼?"
+    hint: "실수를 하나씩 더 찾아냅니다. 방어하거나 사과할수록 어떻게 되나요?"
+    capture_correct: true
+    choices:
+      - { ego: AC, text: "정말 죄송합니다… 다시는 안 그러겠습니다.", effect: advance, to_role: victim, next: end }
+      - { ego: A, text: "지난번 지적 사항과 이번 것을 목록으로 정리해서 확인받겠습니다.", effect: exit, to_role: null }
+      - { ego: CP, text: "팀장님도 지난번 기한을 바꾸셨잖아요.", effect: advance, to_role: persecutor, next: end }
+endings:
+  game_end: "팀장은 '역시 요즘 신입은'이라며 보고서를 내려놓았다. 하루 종일 마음이 무거웠다."
+  escaped: "팀장은 '그래요, 목록으로 줘요'라고 하고 다른 업무로 넘어갔다."
+debrief:
+  summary: "'이제 잡았다'는 상대의 작은 실수를 기다렸다가 크게 몰아붙여, 자기 분노를 정당화하는 흐름입니다. 과한 사과와 반격 모두 게임을 이어 줍니다."
+  escape_model: "\"지적하신 부분은 목록으로 정리해 확인받겠습니다.\" — 사실과 할 일에 머무는 어른자아 응답입니다."
+  discussion:
+    - "실수를 지적받을 때 내 몸과 말이 어떻게 반응했나요?"
+    - "사실과 할 일에 머무는 문장을 하나 더 만들어 보세요."

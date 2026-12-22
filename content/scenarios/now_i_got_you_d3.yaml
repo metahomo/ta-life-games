@@ -1,0 +1,30 @@
+scene_key: now_i_got_you_d3
+game_title_key: game.now_i_got_you
+degree: 3
+version_label: v0.3
+glossary: g-2026.2
+author_alias: 작가-새봄
+npc_name: 김 과장
+pc_role: 관찰자
+setting: "3도 장면은 서술로만 다룹니다. 직장 내 갈등 조정 회의 기록이 읽힙니다."
+narration: true
+start: s1
+stages:
+  - key: s1
+    formula_mark: con
+    npc_role: persecutor
+    mode: narration
+    line: "[서술] 기록에 따르면 김 과장은 1년 동안 한 팀원의 실수를 날짜별로 모아 두었다가 인사 평가 회의에서 한꺼번에 제출했다."
+    hint: "오래 모아 둔 기록이 어떤 역할을 했나요?"
+    capture_correct: true
+    choices:
+      - { ego: A, text: "기록의 사실 여부와 그동안 피드백이 있었는지를 확인한다.", effect: exit, to_role: null }
+      - { ego: CP, text: "팀원이 잘못했으니 당연하다고 적는다.", effect: advance, to_role: persecutor, next: end }
+endings:
+  game_end: "[서술] 회의는 징계 논의로 넘어갔고 팀 분위기는 크게 무너졌다."
+  escaped: "[서술] 조정자는 그동안 피드백이 없었음을 확인하고 절차를 다시 정했다."
+debrief:
+  summary: "3도의 '이제 잡았다'는 공식 절차를 빌려 돌이키기 어려운 결과를 만듭니다. 사실과 절차를 확인하는 관찰자 역할이 중요합니다."
+  escape_model: "\"그동안 피드백이 있었는지부터 확인하겠습니다.\""
+  discussion:
+    - "공식 절차가 게임의 도구가 되지 않으려면 무엇이 필요할까요?"

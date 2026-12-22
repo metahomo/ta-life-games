@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Games People Play — UX·UI 스타일 가이드 v0.1</title>
+<style>
+:root{
+  --ink:#1f2a33; --ink-2:#4a5964; --ink-3:#7a8892;
+  --paper:#f7f4ee; --card:#ffffff; --line:#e3ddd2;
+  --teal:#1f6f6b; --teal-2:#e3f0ee;
+  --amber:#b4641d; --amber-2:#f8ecdf;
+  --rose:#a23b4b; --rose-2:#f6e3e6;
+  --slate:#3d5a80; --slate-2:#e5ebf3;
+  --ok:#2e7d4f; --ok-2:#e2f1e8;
+  --stop:#8a1c1c; --stop-2:#fbe6e4;
+  --cp:#7a4b9e; --np:#2e7d4f; --a:#1f6f6b; --fc:#b4641d; --nc:#c08a12; --ac:#3d5a80; --rc:#a23b4b;
+  --r:10px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"D2Coding","JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.65;font-size:16px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:var(--s6) var(--s5)}
+header.top{background:var(--ink);color:#fff}
+header.top .wrap{padding:var(--s6) var(--s5) var(--s5)}
+header.top h1{margin:0;font-size:30px;letter-spacing:-.3px}
+header.top p{margin:6px 0 0;color:#c9d3d9}
+nav.toc{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+nav.toc .wrap{padding:10px var(--s5);display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav.toc a{text-decoration:none;color:var(--ink-2)}
+nav.toc a:hover{color:var(--teal)}
+h2{font-size:24px;margin:var(--s7) 0 var(--s3);padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h3{font-size:18px;margin:var(--s5) 0 var(--s2)}
+.lead{color:var(--ink-2);margin-top:0}
+.grid{display:grid;gap:var(--s4)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--teal-2);color:var(--teal);font-weight:600}
+.tag.warn{background:var(--amber-2);color:var(--amber)}
+.tag.no{background:var(--rose-2);color:var(--rose)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#efeae0;font-weight:600}
+code{font-family:var(--mono);font-size:13px;background:#efeae0;padding:1px 5px;border-radius:4px}
+.note{font-size:13px;color:var(--ink-3)}
+/* swatches */
+.sw{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.sw .chip{height:64px}
+.sw .meta{padding:8px 10px;font-size:13px}
+.sw .meta b{display:block}
+/* ego badge */
+.ego{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;padding:3px 9px;border-radius:6px;border:2px solid currentColor;background:#fff}
+.ego .sym{font-family:var(--mono);font-size:12px}
+.ego.cp{color:var(--cp)}.ego.np{color:var(--np)}.ego.a{color:var(--a)}.ego.fc{color:var(--fc)}.ego.nc{color:var(--nc)}.ego.ac{color:var(--ac)}.ego.rc{color:var(--rc)}
+/* buttons */
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:10px 16px;border:2px solid transparent;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.secondary{background:#fff;color:var(--teal);border-color:var(--teal)}
+.btn.capture{background:var(--amber);color:#fff}
+.btn.stop{background:var(--stop);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* stage bar */
+.stages{display:flex;gap:4px;list-style:none;padding:0;margin:0}
+.stages li{flex:1;text-align:center;font-size:12px;padding:8px 4px;background:#ece7dd;color:var(--ink-3);position:relative}
+.stages li:first-child{border-radius:8px 0 0 8px}.stages li:last-child{border-radius:0 8px 8px 0}
+.stages li.done{background:var(--teal-2);color:var(--teal)}
+.stages li.now{background:var(--teal);color:#fff;font-weight:700}
+.stages li.now::after{content:"지금";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--teal)}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:78%;padding:10px 14px;border-radius:14px;font-size:15px}
+.bubble.npc{background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+.bubble.me{background:var(--teal);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.bubble .who{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
+.bubble.narr{align-self:center;background:transparent;color:var(--ink-3);font-style:italic;font-size:14px;max-width:90%;text-align:center}
+.judge{align-self:flex-end;font-size:12px;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+/* choices */
+.choices{display:grid;gap:8px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;min-height:44px}
+.choice:hover{border-color:var(--teal)}
+.choice .ego{flex:none}
+.choice .hidden-ego{flex:none;width:58px;text-align:center;font-family:var(--mono);color:var(--ink-3);border:2px dashed var(--line);border-radius:6px;font-size:12px;padding:3px 0}
+.freeinput{display:flex;gap:8px}
+.freeinput textarea{flex:1;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:48px;resize:vertical}
+/* coach */
+.coach{display:flex;gap:10px;background:var(--slate-2);border-left:4px solid var(--slate);border-radius:8px;padding:10px 12px;font-size:14px}
+.coach b{color:var(--slate)}
+/* screens */
+.screen{background:var(--paper);border:1px solid #cfc7b8;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #e0d8ca}
+.screen .bar{background:var(--ink);color:#fff;font-size:13px;padding:8px 14px;display:flex;justify-content:space-between}
+.screen .body{padding:var(--s4)}
+.split{display:grid;grid-template-columns:1fr 220px;gap:var(--s4)}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.side{display:flex;flex-direction:column;gap:12px}
+.stopbox{background:var(--stop-2);border:2px solid var(--stop);border-radius:12px;padding:var(--s4)}
+.stopbox h4{margin:0 0 6px;color:var(--stop)}
+.calm{background:var(--ok-2);border-radius:12px;padding:var(--s4)}
+.feel{display:flex;gap:8px;flex-wrap:wrap}
+.feel button{font:inherit;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+.feel button[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:var(--teal);border-radius:4px 4px 0 0;position:relative}
+.bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px;color:var(--ink-2)}
+.barlbl{display:flex;gap:10px;padding:4px}
+.barlbl span{flex:1;text-align:center;font-size:12px;color:var(--ink-3)}
+.do{border-left:4px solid var(--ok);padding-left:10px}
+.dont{border-left:4px solid var(--rose);padding-left:10px}
+footer{border-top:1px solid var(--line);margin-top:var(--s7)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Life Games People Play</h1>
+    <p>생활게임 실습 시뮬레이터 · UX·UI 스타일 가이드 v0.1 (기획서 v0.4 기준) · 2026-12-17</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap">
+    <a href="#cases">1 모범 사례</a><a href="#principles">2 경험 원칙</a><a href="#foundation">3 기초 요소</a>
+    <a href="#components">4 구성 요소</a><a href="#screens">5 화면 견본</a><a href="#a11y">6 접근성·문구</a><a href="#sources">출처</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="cases">
+<h2>1. 모범 사례 두 가지</h2>
+<p class="lead">이 모델과 가장 닮은 두 서비스를 골랐다. 하나는 <b>선택지형 대화 시뮬레이션</b>이고, 다른 하나는 <b>AI 가상 내담자와 사람 판정자 대비 기술 판정</b>이다. 두 서비스의 화면·로고·색은 쓰지 않고 경험 패턴만 가져온다.</p>
+
+<div class="grid g2">
+  <article class="card">
+    <span class="tag">사례 A · 선택지형 대화 시뮬레이션</span>
+    <h3>Kognito (정신건강 대화 롤플레이)</h3>
+    <table>
+      <tr><th style="width:30%">닮은 점</th><td>기관 단위 공급, 정신건강 주제, 가상 상대와 대화 선택, 코치 피드백, 끝난 뒤 요약</td></tr>
+      <tr><th>경험 흐름</th><td>사용자가 역할을 맡아 위험 부담 없는 연습 공간에서 감정에 반응하는 가상 인물과 대화한다. 다른 접근을 시도해 보며 무엇이 효과적인지 견준다.</td></tr>
+      <tr><th>화면 구성</th><td>상품 소개 자료에 대화 메뉴, 가상 교육자, 가상 학생, 가상 코치가 화면 요소로 나온다. 화면 아래 코치 위젯이 팁과 힌트를 준다.</td></tr>
+      <tr><th>끝맺음</th><td>대화가 끝나면 대시보드가 수행에 대한 피드백을 준다.</td></tr>
+      <tr><th>운영</th><td>대학이 구성원에게 무료로 열어 주는 기관 계약형이며, 한 모듈이 30~45분 걸리고 원하면 되풀이할 수 있다.</td></tr>
+    </table>
+    <h3>가져올 것</h3>
+    <ul>
+      <li class="do">한 판에 하나의 상대, 선택지는 3~5개, 다시 하기로 분기 비교</li>
+      <li class="do">대화와 분리된 <b>코치 영역</b>(힌트·포착 버튼을 담는 곳)</li>
+      <li class="do">30분 안팎의 회차, 끝난 뒤 요약 화면</li>
+    </ul>
+    <h3>바꿀 것</h3>
+    <ul>
+      <li class="dont">애니메이션 아바타는 저사양 실습실에 무겁다 → 글 중심 말풍선과 가벼운 인물 표지</li>
+      <li class="dont">'최선의 답' 한 가지를 가르치는 구조 → 어른자아만 정답이 아니게, FC 탈출 경로 병기</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <span class="tag warn">사례 B · AI 가상 내담자 + 기술 판정</span>
+    <h3>Lyssn (상담 훈련·충실도 피드백)</h3>
+    <table>
+      <tr><th style="width:30%">닮은 점</th><td>자유 응답을 AI가 판정, 사람 판정자와의 일치 근거, 기관(아동복지·지역 정신건강) 공급, 지도감독 연계</td></tr>
+      <tr><th>경험 흐름</th><td>CBTp 훈련 도구는 가상 내담자 장면에 학습자가 말로 응답하고, 기계학습 모델이 개별 기술을 판정한다.</td></tr>
+      <tr><th>판정 근거</th><td>훈련된 판정자 사이의 일치도(ICC)를 먼저 세우고, 모델이 그 수준에 이르거나 넘도록 학습시켰다.</td></tr>
+      <tr><th>지도감독 연결</th><td>현장 연구에서 지도감독자가 AI 충실도 피드백을 가지고 치료자와 감독 회기를 연다.</td></tr>
+      <tr><th>피드백의 효과</th><td>별도 무작위 연구(CARE)에서 연습에 피드백을 더한 집단만 내담자 중심 기술이 늘었고, 연습만 한 집단은 늘지 않았다.</td></tr>
+    </table>
+    <h3>가져올 것</h3>
+    <ul>
+      <li class="do">판정 옆에 <b>근거 한 줄과 대안 대사</b>를 함께 보임</li>
+      <li class="do">판정자 간 일치도 → 모델 일치율 순서를 화면의 '판정 정보'에 공개</li>
+      <li class="do">기술(여기서는 포착·탈출) 단위로 쪼갠 피드백</li>
+    </ul>
+    <h3>바꿀 것</h3>
+    <ul>
+      <li class="dont">충실도 점수가 기관 품질 관리·평가에 쓰이는 구조 → 본 도구는 지표를 평가·서열에 쓰지 않음(기획서 9.5)</li>
+      <li class="dont">클라우드 녹음·공유 → 로컬 보관, 동의한 문장만 내보냄</li>
+    </ul>
+  </article>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="principles">
+<h2>2. 경험 원칙</h2>
+<div class="grid g3">
+  <div class="card"><b>① 그 순간에 알아차리기</b><p class="note">포착 버튼과 단계 막대는 대화 중 늘 보인다. 해설은 끝난 뒤에만.</p></div>
+  <div class="card"><b>② 판정은 참고, 근거는 늘</b><p class="note">자아상태 판정에는 근거 한 줄과 확신도가 따라붙는다. 낮은 확신도는 두 해석을 보이고 학습자가 고른다.</p></div>
+  <div class="card"><b>③ 멈출 수 있음이 먼저</b><p class="note">정지 버튼은 모든 대화 화면의 같은 자리에 있다. 애매하면 시스템이 먼저 멈춘다.</p></div>
+  <div class="card"><b>④ 좋고 나쁜 자아상태는 없다</b><p class="note">자아상태 색은 위계를 뜻하지 않는다. 빨강·초록을 '틀림·맞음'으로 쓰지 않는다.</p></div>
+  <div class="card"><b>⑤ 거울이지 성적표가 아니다</b><p class="note">수치는 본인에게만, 같은 판정 버전끼리만 견준다. 순위·백분위를 보이지 않는다.</p></div>
+  <div class="card"><b>⑥ 화면 밖으로 이어지기</b><p class="note">끝맺음은 탈출 대사 본보기와 실제 관계 적용 과제로 닫는다.</p></div>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="foundation">
+<h2>3. 기초 요소</h2>
+
+<h3>3.1 바탕색</h3>
+<div class="grid g4">
+  <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>먹색 #1F2A33</b>본문, 머리 막대</div></div>
+  <div class="sw"><div class="chip" style="background:var(--paper)"></div><div class="meta"><b>한지색 #F7F4EE</b>바탕. 긴 회차의 눈 피로를 줄임</div></div>
+  <div class="sw"><div class="chip" style="background:var(--teal)"></div><div class="meta"><b>청록 #1F6F6B</b>주 동작, 학습자 말풍선</div></div>
+  <div class="sw"><div class="chip" style="background:var(--amber)"></div><div class="meta"><b>호박 #B4641D</b>포착 버튼, 초점 테두리</div></div>
+  <div class="sw"><div class="chip" style="background:var(--slate)"></div><div class="meta"><b>남청 #3D5A80</b>코치·힌트</div></div>
+  <div class="sw"><div class="chip" style="background:var(--ok)"></div><div class="meta"><b>숲색 #2E7D4F</b>진정 단계, 탈출</div></div>
+  <div class="sw"><div class="chip" style="background:var(--stop)"></div><div class="meta"><b>정지 #8A1C1C</b>위기 정지 전용. 다른 곳에 쓰지 않음</div></div>
+  <div class="sw"><div class="chip" style="background:var(--line)"></div><div class="meta"><b>선 #E3DDD2</b>테두리, 구분선</div></div>
+</div>
+
+<h3>3.2 자아상태 표지 — 색 + 약어 + 모양</h3>
+<p class="note">색만으로 구분하지 않는다. 약어와 기호를 늘 함께 쓴다. 모든 표지는 흰 바탕에서 명도 대비 4.5:1 이상.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+  <span class="ego cp"><span class="sym">■</span>CP 비판적 어버이자아</span>
+  <span class="ego np"><span class="sym">●</span>NP 양육적 어버이자아</span>
+  <span class="ego a"><span class="sym">◆</span>A 어른자아</span>
+  <span class="ego fc"><span class="sym">▲</span>FC 자유로운 어린이자아</span>
+  <span class="ego nc"><span class="sym">△</span>NC 천진한 어린이자아</span>
+  <span class="ego ac"><span class="sym">▼</span>AC 적응한 어린이자아</span>
+  <span class="ego rc"><span class="sym">✕</span>RC 반항적 어린이자아</span>
+</div>
+
+<h3>3.3 글꼴과 크기</h3>
+<table>
+  <tr><th>쓰임</th><th>크기·굵기</th><th>예</th></tr>
+  <tr><td>화면 제목</td><td>24px / 700</td><td style="font-size:24px;font-weight:700">나를 차 줘 게임 · 1도</td></tr>
+  <tr><td>절 제목</td><td>18px / 700</td><td style="font-size:18px;font-weight:700">끝난 뒤 해설</td></tr>
+  <tr><td>대사·본문</td><td>16px / 400, 줄 간격 1.65</td><td>마감이 언제였고, 지금 남은 일은 뭐예요?</td></tr>
+  <tr><td>보조·근거</td><td>13px / 400</td><td style="font-size:13px;color:var(--ink-3)">근거: 사실을 묻고 다음 할 일로 옮김</td></tr>
+  <tr><td>글꼴</td><td colspan="2">Pretendard → Noto Sans KR → 시스템 글꼴. 사용자가 글자 크기를 125%·150%로 키울 수 있음</td></tr>
+</table>
+
+<h3>3.4 간격·모서리·누름 영역</h3>
+<p class="note">간격 4·8·12·16·24·32·48px. 모서리 10px(카드), 14px(말풍선). 누를 수 있는 모든 요소는 44×44px 이상.</p>
+</section>
+
+<!-- 4 -->
+<section id="components">
+<h2>4. 구성 요소</h2>
+
+<div class="grid g2">
+  <div class="card">
+    <h3>4.1 단계 막대 (게임 공식)</h3>
+    <ol class="stages" aria-label="게임 단계">
+      <li class="done">콘</li><li class="done">기믹</li><li class="now" aria-current="step">반응</li><li>스위치</li><li>크로스업</li><li>결말</li>
+    </ol>
+    <p class="note">힌트 모드에서만 단계 이름을 보인다. 포착 연습 모드에서는 지나온 칸만 채우고 이름은 끝난 뒤 공개.</p>
+  </div>
+
+  <div class="card">
+    <h3>4.2 버튼</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary">응답 보내기</button>
+      <button class="btn secondary">다시 하기</button>
+      <button class="btn capture">⚑ 지금 게임이다</button>
+      <button class="btn ghost">힌트 보기</button>
+      <button class="btn stop">■ 멈추기</button>
+    </div>
+    <p class="note">정지(■)는 대화 화면 오른쪽 위 고정. 포착(⚑)은 코치 영역 맨 위.</p>
+  </div>
+
+  <div class="card">
+    <h3>4.3 대화 말풍선과 판정 표지</h3>
+    <div class="chat">
+      <div class="bubble npc"><span class="who">민지 (직장 동료)</span>또 마감을 놓쳤어요. 저 같은 사람은 원래 안 되나 봐요.</div>
+      <div class="bubble me"><span class="who">나</span>마감이 언제였고, 지금 남은 일은 뭐예요?</div>
+      <div class="judge"><span class="ego a"><span class="sym">◆</span>A</span> 확신 높음 · 근거: 사실을 묻고 다음 할 일로 옮김 <a href="#" aria-label="판정 정보">ⓘ</a></div>
+      <div class="bubble narr">두 사람은 다음 할 일을 함께 정한다.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>4.4 낮은 확신도 판정</h3>
+    <div class="chat">
+      <div class="bubble me"><span class="who">나</span>그건 좀 아니지 않아요? 다음엔 꼭 미리 말해 줘요.</div>
+      <div class="coach" role="status"><span>?</span><div><b>두 가지로 읽혀요.</b> <span class="ego cp"><span class="sym">■</span>CP</span> 꾸짖음 또는 <span class="ego a"><span class="sym">◆</span>A</span> 요청. 어느 쪽 뜻이었나요?
+        <div style="margin-top:6px;display:flex;gap:6px"><button class="btn ghost">꾸짖으려 했다</button><button class="btn ghost">부탁하려 했다</button></div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>4.5 자아상태 선택지 — 숨김/보임</h3>
+    <div style="display:flex;gap:8px;margin-bottom:10px" role="group" aria-label="표시 모드">
+      <button class="btn secondary" id="mHide" aria-pressed="true">숨김 모드</button>
+      <button class="btn ghost" id="mShow" aria-pressed="false">보임 모드</button>
+    </div>
+    <div class="choices" id="choices"></div>
+    <p class="note">선택지 순서는 회차마다 섞인다. 숨김 모드에서는 고른 뒤 자아상태가 드러나며 "좋고 나쁜 자아상태는 없다" 문구가 함께 뜬다.</p>
+    <div class="coach" id="reveal" hidden></div>
+  </div>
+
+  <div class="card">
+    <h3>4.6 자유 입력</h3>
+    <div class="freeinput"><label for="fi" class="note" style="position:absolute;left:-9999px">직접 대사 쓰기</label>
+      <textarea id="fi" placeholder="지문에 없는 말을 직접 써 보세요"></textarea>
+      <button class="btn primary">보내기</button></div>
+    <p class="note">보내기 전 위기 신호 검사 → 판정 → 상대역 응답. 판정 실패 시 선택지로 되돌아감.</p>
+  </div>
+
+  <div class="card">
+    <h3>4.7 드라마 삼각형 (스위치 표시)</h3>
+    <svg viewBox="0 0 300 190" width="100%" role="img" aria-label="드라마 삼각형: 상대가 희생자에서 박해자로 자리를 옮김">
+      <polygon points="150,20 30,170 270,170" fill="none" stroke="#cfc7b8" stroke-width="2"/>
+      <g font-size="13" font-family="sans-serif" text-anchor="middle">
+        <rect x="100" y="6" width="100" height="28" rx="6" fill="#fff" stroke="#a23b4b" stroke-width="2"/><text x="150" y="25" fill="#a23b4b">▲ 박해자</text>
+        <rect x="0" y="156" width="96" height="28" rx="6" fill="#fff" stroke="#2e7d4f" stroke-width="2"/><text x="48" y="175" fill="#2e7d4f">● 구원자</text>
+        <rect x="216" y="156" width="84" height="28" rx="6" fill="#fff" stroke="#3d5a80" stroke-width="2"/><text x="258" y="175" fill="#3d5a80">■ 희생자</text>
+      </g>
+      <path d="M250 150 Q230 80 175 38" fill="none" stroke="#b4641d" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+      <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b4641d"/></marker></defs>
+      <text x="252" y="105" font-size="12" fill="#b4641d">민지 이동</text>
+    </svg>
+    <p class="note">자리마다 모양(▲●■)과 글자를 함께. 움직임 줄이기 설정이면 화살표만 정지 화면으로.</p>
+  </div>
+
+  <div class="card">
+    <h3>4.8 코치 영역</h3>
+    <div class="side">
+      <button class="btn capture">⚑ 지금 게임이다</button>
+      <div class="coach"><span>✎</span><div><b>힌트</b> 상대가 자기를 깎아내릴 때, 무엇을 부르고 있을까요?</div></div>
+      <div class="note">힌트 사용은 로그에 남지만 점수를 깎지 않는다.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="screens">
+<h2>5. 화면 견본</h2>
+
+<h3>5.1 첫 화면 — 고지와 사전 안내</h3>
+<div class="screen"><div class="bar"><span>Life Games People Play</span><span>v0.4 · 판정 모델 기록됨</span></div>
+<div class="body">
+  <div class="card">
+    <b>시작하기 전에</b>
+    <ul>
+      <li>이 실습은 교육용입니다. 상담·치료·위험 평가를 대신하지 않습니다.</li>
+      <li>위기 신호를 감지하면 실습을 멈추고 도움 정보를 보여 드리지만, 모든 위기를 잡지는 못합니다.</li>
+      <li>지금 많이 힘들거나 외상 치료 중이라면 2도·3도 장면은 잠가 두기를 권합니다. 안내를 읽고 직접 풀 수 있습니다.</li>
+      <li>기록은 이 컴퓨터에만 남습니다. 끝날 때 잠그거나 지울 수 있습니다.</li>
+    </ul>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox"> 읽고 이해했습니다</label>
+    <div style="margin-top:12px;display:flex;gap:8px"><button class="btn primary">1도부터 시작</button><button class="btn ghost">잠긴 장면 안내 보기</button></div>
+  </div>
+</div></div>
+
+<h3>5.2 한 판 진행</h3>
+<div class="screen"><div class="bar"><span>나를 차 줘 게임 · 1도 · 받는 쪽</span><span><button class="btn stop" style="min-height:32px;padding:4px 10px">■ 멈추기</button></span></div>
+<div class="body">
+  <ol class="stages" aria-label="게임 단계" style="margin:14px 0 18px"><li class="done">●</li><li class="now" aria-current="step">●</li><li>●</li><li>●</li><li>●</li><li>●</li></ol>
+  <div class="split">
+    <div>
+      <div class="chat">
+        <div class="bubble npc"><span class="who">민지 (직장 동료 · 해요체)</span>또 마감을 놓쳤어요. 저 같은 사람은 원래 안 되나 봐요.</div>
+        <div class="bubble me"><span class="who">나</span>괜찮아요, 제가 대신 정리해 드릴게요.</div>
+        <div class="judge"><span class="ego np"><span class="sym">●</span>NP</span> 선택지 · 단계가 한 칸 나아감</div>
+        <div class="bubble npc"><span class="who">민지</span>역시… 다들 저를 못 미더워하시죠.</div>
+      </div>
+      <div class="choices" style="margin-top:14px">
+        <button class="choice"><span class="hidden-ego">?</span>제가 그런 뜻으로 한 말은 아니에요.</button>
+        <button class="choice"><span class="hidden-ego">?</span>지금 남은 일 중에 민지 씨가 맡고 싶은 게 뭐예요?</button>
+        <button class="choice"><span class="hidden-ego">?</span>저도 마음이 좀 무거워지네요. 같이 숨 좀 돌려요.</button>
+      </div>
+      <div class="freeinput" style="margin-top:10px"><textarea placeholder="직접 써 보기"></textarea><button class="btn primary">보내기</button></div>
+    </div>
+    <aside class="side" aria-label="코치 영역">
+      <button class="btn capture">⚑ 지금 게임이다</button>
+      <div class="coach"><span>✎</span><div><b>힌트</b> 방금 내 응답은 상대의 어떤 자리를 채워 주었나요?</div></div>
+      <button class="btn ghost">힌트 끄기</button>
+    </aside>
+  </div>
+</div></div>
+
+<h3>5.3 위기 정지 화면</h3>
+<div class="screen"><div class="bar"><span>실습을 멈췄습니다</span><span></span></div>
+<div class="body">
+  <div class="stopbox" role="alertdialog" aria-labelledby="st">
+    <h4 id="st">잠시 멈출게요</h4>
+    <p>방금 쓰신 말에서 걱정되는 신호가 보였습니다. 실습보다 지금의 당신이 먼저입니다.</p>
+    <ul>
+      <li>지금 바로 이야기할 수 있는 곳: <b>[위기 지원 기관 이름 · 연락처 — 자문단 확정 전 자리표시]</b></li>
+      <li>주변에 믿을 만한 사람에게 연락해 보세요.</li>
+    </ul>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary">도움 정보 더 보기</button><button class="btn ghost">오늘은 여기까지</button></div>
+    <p class="note" style="margin-top:10px">감지가 잘못되었다고 느끼면 잠시 뒤 이어 할 수 있습니다. 수업 중이면 교수자와 먼저 이야기해 주세요. 쓰신 내용은 교수자에게 보이지 않습니다.</p>
+  </div>
+</div></div>
+
+<h3>5.4 끝난 뒤 — 마음 가라앉히기와 해설</h3>
+<div class="screen"><div class="bar"><span>나를 차 줘 게임 · 2도 · 끝</span><span>회차 7</span></div>
+<div class="body">
+  <div class="calm">
+    <b>먼저, 지금 느낌에 이름을 붙여 볼까요?</b>
+    <div class="feel" role="group" aria-label="지금 느낌" style="margin:8px 0">
+      <button aria-pressed="false">차분함</button><button aria-pressed="true">답답함</button><button aria-pressed="false">서운함</button><button aria-pressed="false">짜증</button><button aria-pressed="false">많이 힘듦</button>
+    </div>
+    <p class="note">천천히 숨을 세 번 쉬어 보세요. 이 장면은 가상이고, 당신의 선택은 연습이었습니다.</p>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><b>어디서 끌려 들어갔나</b><p>콘(자기 깎아내리기)에 <span class="ego np"><span class="sym">●</span>NP</span> 구원으로 응답한 순간 게임이 시작되었다. 스위치에서 상대가 희생자 → 박해자로 옮겼다.</p></div>
+    <div class="card"><b>빠져나올 수 있던 말</b><p>"지금 남은 일 중에 민지 씨가 맡고 싶은 게 뭐예요?" <span class="ego a"><span class="sym">◆</span>A</span><br>"저도 마음이 무거워지네요. 같이 숨 좀 돌려요." <span class="ego fc"><span class="sym">▲</span>FC</span></p></div>
+    <div class="card"><b>돌아보기 (한두 줄)</b><textarea style="width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px" placeholder="어디서 끌렸고, 그때 무엇을 느꼈나요?"></textarea></div>
+    <div class="card"><b>이번 주 해 볼 것 (선택)</b><p>누군가 자기를 깎아내릴 때, 사실을 묻는 말 한마디를 해 보고 반응을 적어 오세요.</p><button class="btn secondary">과제로 담기</button></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <b>나의 추이 (판정 버전 j-2026.12 끼리만)</b>
+    <div class="bars" aria-hidden="true"><div style="height:30%"><span>30%</span></div><div style="height:45%"><span>45%</span></div><div style="height:40%"><span>40%</span></div><div style="height:60%"><span>60%</span></div></div>
+    <div class="barlbl"><span>4회</span><span>5회</span><span>6회</span><span>7회</span></div>
+    <p class="note">포착 성공률(허용 범위 안). 이 수치는 연습 피드백이며 실제 관계의 알아차림과 같다고 보지 않습니다. 본인에게만 보입니다.</p>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary">다시 하기</button><button class="btn ghost">기록 잠그기</button><button class="btn ghost">이번 기록 지우기</button></div>
+</div></div>
+
+<h3>5.5 교수자 화면 — 수업 집단 통계</h3>
+<div class="screen"><div class="bar"><span>교수자 · 상담실습 II (24명)</span><span>개인 수치 없음</span></div>
+<div class="body">
+  <table>
+    <tr><th>게임 · 도</th><th>완주 인원</th><th>평균 포착 성공률</th><th>탈출로 끝난 판</th><th>많이 멈춘 장면</th></tr>
+    <tr><td>나를 차 줘 · 1도</td><td>22</td><td>48%</td><td>55%</td><td>s2_np (스위치 직전)</td></tr>
+    <tr><td>나를 차 줘 · 2도</td><td>15</td><td>36%</td><td>41%</td><td>—</td></tr>
+  </table>
+  <p class="note">10명 미만 집단은 표시하지 않습니다. 개인 기록은 학습자가 직접 보여 줄 때만 볼 수 있습니다. 판정은 참고값이며, 토론 시간에 자유 입력을 함께 읽어 보기를 권합니다.</p>
+  <button class="btn secondary">토론 질문 묶음 열기</button>
+</div></div>
+</section>
+
+<!-- 6 -->
+<section id="a11y">
+<h2>6. 접근성과 문구 규칙</h2>
+<div class="grid g2">
+  <div class="card">
+    <h3>접근성</h3>
+    <ul>
+      <li>본문·표지 명도 대비 4.5:1 이상, 큰 글자 3:1 이상</li>
+      <li>색만으로 뜻을 전하지 않음: 자아상태 기호, 삼각형 모양, 정지 ■</li>
+      <li>키보드만으로 완주: Tab 이동, 1~5 숫자로 선택지, F로 포착, Esc로 멈추기</li>
+      <li>화면 낭독기: 단계 막대 <code>aria-current</code>, 정지 화면 <code>alertdialog</code>, 판정은 <code>status</code></li>
+      <li>움직임 줄이기 설정 존중, 글자 크기 150%까지 깨짐 없음</li>
+      <li>저사양: 그림 없이도 완주, 판정 지연 시 선택지 모드 안내</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>문구</h3>
+    <table>
+      <tr><th>쓰는 말</th><th>쓰지 않는 말</th></tr>
+      <tr><td>이렇게 읽혀요 / 이런 근거로</td><td>틀렸습니다 / 정답</td></tr>
+      <tr><td>게임으로 이어졌어요</td><td>실패했습니다</td></tr>
+      <tr><td>빠져나올 수 있던 말</td><td>모범 답안</td></tr>
+      <tr><td>연습 피드백</td><td>점수, 등급, 순위</td></tr>
+      <tr><td>상대가 자리를 옮겼어요</td><td>상대가 조종했어요</td></tr>
+    </table>
+    <p class="note">번역어는 glossary.yaml을 따른다. 확정 전(사전 확인) 항목은 화면에서도 같은 키로 불러 쓴다.</p>
+  </div>
+</div>
+</section>
+
+<section id="sources">
+<h2>출처</h2>
+<ul class="note">
+  <li>Kognito Conversation Platform 소개(가상 인물·연습 공간·코치 피드백): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5344154">PMC5344154</a></li>
+  <li>Kognito 상품 소개 자료(대화 메뉴·가상 코치 화면 요소): <a href="https://www.house.mn.gov/comm/docs/04ba3090-b221-49db-978e-a0665110ff14.pdf">Minnesota House 자료</a></li>
+  <li>Kognito 코치 위젯: <a href="https://kognito.com/blog/kognito-on-pcmag-com">Kognito on PCMag</a> · 결과 대시보드: <a href="https://hitconsultant.net/?p=34907">HIT Consultant</a></li>
+  <li>Kognito 기관 운영 예(소요 시간·반복): <a href="https://www.colorado.edu/health/promotion/kognito">CU Boulder</a></li>
+  <li>Lyssn CBTp 훈련 도구(가상 내담자·ICC·ML 판정): <a href="https://ifp.nyu.edu/2025/journal-article-abstracts/pst0000548/">초록</a> · <a href="https://www.lyssn.io/resources/insights/lyssns-2025-impact-in-behavioral-health-and-human-services/">Lyssn 2025</a></li>
+  <li>LyssnCBT 지도감독 연계: <a href="https://ctv.veeva.com/study/ai-based-fidelity-feedback-to-enhance-cbt">임상시험 등록 정보</a></li>
+  <li>CARE 무작위 연구(연습+피드백): <a href="https://arxiv.org/abs/2505.02428">arXiv 2505.02428</a></li>
+</ul>
+</section>
+</main>
+
+<footer><div class="wrap note">Life Games People Play는 번(Berne)의 원저 및 위 두 서비스와 무관한 독립 교육 도구 기획이다. 화면 견본의 수치·이름은 모두 가상이다.</div></footer>
+
+<script>
+(function(){
+  var data=[
+    {ego:'cp',sym:'■',ab:'CP',t:'그러니까 미리미리 하라고 했잖아요.'},
+    {ego:'np',sym:'●',ab:'NP',t:'괜찮아요, 제가 대신 정리해 드릴게요.'},
+    {ego:'a',sym:'◆',ab:'A',t:'마감이 언제였고, 지금 남은 일은 뭐예요?'},
+    {ego:'fc',sym:'▲',ab:'FC',t:'저도 같이 마음이 급해지네요. 일단 숨 좀 돌려요.'},
+    {ego:'ac',sym:'▼',ab:'AC',t:'제가 더 챙겼어야 했는데 죄송해요.'}
+  ];
+  for(var i=data.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=data[i];data[i]=data[j];data[j]=t;}
+  var box=document.getElementById('choices'),rv=document.getElementById('reveal'),hide=true;
+  function draw(){
+    box.innerHTML='';
+    data.forEach(function(d,k){
+      var b=document.createElement('button');b.className='choice';
+      b.innerHTML=(hide?'<span class="hidden-ego">'+(k+1)+'</span>':'<span class="ego '+d.ego+'"><span class="sym">'+d.sym+'</span>'+d.ab+'</span>')+'<span>'+d.t+'</span>';
+      b.onclick=function(){rv.hidden=false;rv.innerHTML='<span>◎</span><div>고른 응답은 <span class="ego '+d.ego+'"><span class="sym">'+d.sym+'</span>'+d.ab+'</span> 쪽으로 읽혀요. <b>좋고 나쁜 자아상태는 없어요.</b> 이 장면에 맞았는지를 끝난 뒤 함께 봐요.</div>';};
+      box.appendChild(b);
+    });
+  }
+  var mh=document.getElementById('mHide'),ms=document.getElementById('mShow');
+  mh.onclick=function(){hide=true;mh.className='btn secondary';ms.className='btn ghost';mh.setAttribute('aria-pressed','true');ms.setAttribute('aria-pressed','false');rv.hidden=true;draw();};
+  ms.onclick=function(){hide=false;ms.className='btn secondary';mh.className='btn ghost';ms.setAttribute('aria-pressed','true');mh.setAttribute('aria-pressed','false');rv.hidden=true;draw();};
+  document.querySelectorAll('.feel button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.feel button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');};});
+  draw();
+})();
+</script>
+</body>
+</html>

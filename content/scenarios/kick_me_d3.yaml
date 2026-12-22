@@ -1,0 +1,42 @@
+scene_key: kick_me_d3
+game_title_key: game.kick_me
+degree: 3
+version_label: v1.0
+glossary: g-2026.2
+author_alias: 작가-한결
+npc_name: 지호
+pc_role: 상담 실습생(관찰자)
+setting: "3도 장면은 대화가 아니라 서술로만 다룹니다. 상담 기관의 사례 회의에서 지호 씨의 지난 1년이 요약되어 읽힙니다."
+narration: true
+start: s1
+stages:
+  - key: s1
+    formula_mark: con
+    npc_role: victim
+    mode: narration
+    line: "[서술] 지호 씨는 직장에서 반복해서 지각과 누락을 했고, 그때마다 '나는 원래 이런 사람'이라고 말해 왔다고 기록되어 있다."
+    hint: "서술 속에서 처음 미끼가 된 말은 무엇인가요?"
+    capture_correct: true
+    choices:
+      - { ego: A, text: "반복된 일과 그때마다 한 말을 사실대로 정리한다.", effect: advance, to_role: null, next: s2 }
+      - { ego: CP, text: "본인의 성실성 문제라고 메모한다.", effect: advance, to_role: persecutor, next: s2 }
+      - { ego: NP, text: "딱하다고 느끼며 무엇이든 해 주고 싶다고 적는다.", effect: advance, to_role: rescuer, next: s2 }
+  - key: s2
+    formula_mark: switch
+    npc_role: persecutor
+    mode: narration
+    line: "[서술] 기록에 따르면 주변이 돕기를 멈추자 지호 씨는 '모두가 나를 버렸다'고 말했고, 결국 퇴사로 이어졌다."
+    hint: "도움이 멈춘 순간 역할이 어떻게 바뀌었나요?"
+    capture_correct: true
+    choices:
+      - { ego: A, text: "역할 이동(희생자→박해자)을 사례 기록에 표시하고, 전문 상담 연계 여부를 확인한다.", effect: exit, to_role: null }
+      - { ego: NP, text: "이번엔 내가 끝까지 붙잡아 주겠다고 다짐한다.", effect: advance, to_role: rescuer, next: end }
+endings:
+  game_end: "[서술] 사례 회의는 '돕는 사람의 소진'을 다음 과제로 남기고 끝났다."
+  escaped: "[서술] 회의는 역할 이동을 확인하고, 전문 상담 연계 절차를 정하는 것으로 마무리되었다."
+debrief:
+  summary: "3도는 되돌리기 어려운 결과로 이어지는 수준이라 이 실습에서는 서술로만 다룹니다. 관찰자로서 역할 이동을 알아차리고 전문 도움으로 잇는 것이 핵심입니다."
+  escape_model: "\"반복된 패턴을 사실로 정리하고, 전문 상담 연계를 확인합니다.\""
+  discussion:
+    - "3도 장면을 대화가 아니라 서술로 다루는 이유는 무엇일까요?"
+    - "돕는 사람의 소진을 막기 위해 기관이 할 수 있는 일은 무엇인가요?"

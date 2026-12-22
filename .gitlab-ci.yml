@@ -1,0 +1,110 @@
+# ta-life-games — CI/CD (R1 기준선: 코드 변화 경로)
+# «무엇을·어디에» 는 .abc/deploy.yaml(계약)이 정본이다. 이 파일은 «어떻게·언제» 만 맡는다.
+#   test  → 타입 검사·API 시험(시험 DB 는 CI 안의 mariadb 서비스)·프런트 빌드
+#   build → 러너가 이미지 두 개를 짓고(pioneer7/ta-life-games-{api,web}:<VERSION> + :<짧은 sha>) 컨테이너 smoke
+#   deploy → 계약 deploy.mode=manual — 사람이 GitLab 화면에서 ▶ 를 눌러야 돈다. rollout status 로 결과 확인
+#   smoke → 배포된 파드에서 /health 확인
+# 필요한 GitLab 변수(한 번만): KUBECONFIG (File) = camp-host 에서 `abc-ci-kubeconfig` 출력
+# 모델 학습(CT: data/ → train → 게이트 f1≥0.8·챔피언 비교 → MLflow)은 다음 단계에서 이 앞에 붙인다.
+
+stages: [test, build, deploy, smoke]
+
+variables:
+  NS: pioneer7
+  API_IMAGE: pioneer7/ta-life-games-api
+  WEB_IMAGE: pioneer7/ta-life-games-web
+
+test:
+  stage: test
+  image: node:22-alpine
+  services:
+    - name: mariadb:11
+      alias: db
+  variables:
+    MARIADB_ROOT_PASSWORD: ci-only-root          # CI 안에서만 사는 일회용 시험 DB 값(팀 DB 와 무관)
+    MARIADB_DATABASE: ABC43pioneer7_test
+    TEST_DB_HOST: db
+    TEST_DB_PORT: "3306"
+    TEST_DB_USER: root
+    TEST_DB_PASSWORD: ci-only-root
+    TEST_DB_NAME: ABC43pioneer7_test
+  script:
+    - npm ci --no-audit --no-fund
+    - npm run typecheck
+    - npm test
+    - npm run build
+
+.build: &build
+  stage: build
+  image: docker:cli
+  needs: [test]
+  before_script:
+    - VERSION=$(cat VERSION)
+    # 같은 판 이름이 다른 코드를 가리키면 안 된다(IfNotPresent 때문에 옛 이미지가 계속 뜬다) → VERSION 을 올리라고 멈춘다
+    - |
+      OLD=$(docker image inspect "$IMAGE:$VERSION" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' 2>/dev/null || true)
+      if [ -n "$OLD" ] && [ "$OLD" != "$CI_COMMIT_SHA" ] && [ "$ALLOW_SAME_VERSION" != "1" ]; then
+        echo "✘ $IMAGE:$VERSION 은 이미 다른 커밋($OLD)으로 지어져 있습니다. VERSION 을 올리고 다시 push 하세요."; exit 1
+      fi
+  script:
+    - docker build -f "$DOCKERFILE" --build-arg APP_VERSION="$VERSION"
+        --label org.opencontainers.image.revision="$CI_COMMIT_SHA"
+        -t "$IMAGE:$VERSION" -t "$IMAGE:$CI_COMMIT_SHORT_SHA" .
+    # smoke: 컨테이너를 띄워 안에서 health 주소에 응답하는지 본다
+    - CID=$(docker run -d $SMOKE_ENV "$IMAGE:$VERSION")
+    - |
+      ok=""; for i in $(seq 1 30); do
+        CODE=$(docker exec "$CID" wget -q -S -O /dev/null "http://127.0.0.1:$PORT$HEALTH" 2>&1 | awk '/HTTP\//{print $2}' | tail -1)
+        if echo "$CODE" | grep -Eq "^($SMOKE_OK)$"; then ok=1; break; fi; sleep 1
+      done
+      docker logs --tail 20 "$CID"; docker rm -f "$CID" >/dev/null
+      [ -n "$ok" ] || { echo "✘ smoke 실패: $HEALTH 응답 $CODE"; exit 1; }
+      echo "✔ smoke $IMAGE:$VERSION $HEALTH → $CODE"
+    - docker images "$IMAGE" --format '{{.Repository}}:{{.Tag}} {{.ID}} {{.Size}}' | head -5
+
+build-api:
+  <<: *build
+  variables:
+    IMAGE: $API_IMAGE
+    DOCKERFILE: backend/Dockerfile
+    PORT: "8000"
+    HEALTH: /health
+    # 이미지 안에서는 DB 가 없다 → 서버가 떠서 503(degraded) 이라도 «응답» 하면 통과. 실제 DB 연결은 smoke(배포 뒤)에서 본다.
+    SMOKE_ENV: -e SESSION_SECRET=smoke-only-secret-smoke-only-secret -e DB_HOST=127.0.0.1 -e DB_PORT=1
+    SMOKE_OK: "200|503"
+
+build-web:
+  <<: *build
+  variables:
+    IMAGE: $WEB_IMAGE
+    DOCKERFILE: frontend/Dockerfile
+    PORT: "8080"
+    HEALTH: /
+    SMOKE_ENV: --add-host ta-life-games-api:127.0.0.1
+    SMOKE_OK: "200"
+
+deploy:
+  stage: deploy
+  image: alpine/k8s:1.31.4
+  needs: [build-api, build-web]
+  when: manual            # 계약 deploy.mode: manual — 승인(▶) 뒤에만 배포
+  allow_failure: false
+  environment: { name: production, url: "https://p7.axcamp.com" }
+  script:
+    - VERSION=$(cat VERSION)
+    - sed -i "s#\(pioneer7/ta-life-games-[a-z]*\):[A-Za-z0-9._-]*#\1:$VERSION#" k8s/api.yaml k8s/web.yaml
+    - grep -n "image:" k8s/*.yaml
+    - kubectl -n "$NS" apply -f k8s/api.yaml -f k8s/web.yaml
+    - kubectl -n "$NS" annotate deploy/ta-life-games-api deploy/ta-life-games-web --overwrite kubernetes.io/change-cause="$VERSION $CI_COMMIT_SHORT_SHA"
+    - kubectl -n "$NS" rollout status deploy/ta-life-games-api --timeout=180s
+    - kubectl -n "$NS" rollout status deploy/ta-life-games-web --timeout=120s
+
+smoke:
+  stage: smoke
+  image: alpine/k8s:1.31.4
+  needs: [deploy]
+  script:
+    - kubectl -n "$NS" get deploy,svc,pods -l part-of=ta-life-games -o wide
+    # 웹 파드 nginx → api Service 경로까지 본다(실제 손님 경로와 같다)
+    - kubectl -n "$NS" exec deploy/ta-life-games-web -- wget -qO- http://127.0.0.1:8080/api/health
+    - kubectl -n "$NS" exec deploy/ta-life-games-web -- wget -qO- http://ta-life-games-api:8000/health | grep -q '"status":"ok"'

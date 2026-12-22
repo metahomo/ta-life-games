@@ -1,0 +1,48 @@
+scene_key: yes_but_d2
+game_title_key: game.yes_but
+degree: 2
+version_label: v1.0
+glossary: g-2026.2
+author_alias: 작가-다온
+npc_name: 도윤
+pc_role: 상담 실습생
+setting: "상담 실습 역할극. 내담자 역의 도윤이 진로 문제로 세 번째 회기에 왔다."
+start: s1
+stages:
+  - key: s1
+    formula_mark: con
+    npc_role: victim
+    line: "선생님, 저 이번에도 아무것도 못 정했어요. 뭘 하면 좋을지 그냥 정해 주시면 안 돼요?"
+    hint: "결정을 대신 해 달라는 요청입니다."
+    capture_correct: true
+    choices:
+      - { ego: NP, text: "그럼 공무원 시험은 어때요? 안정적이잖아요.", effect: advance, to_role: rescuer, next: s2 }
+      - { ego: A, text: "정해 주기를 바라는 마음이 크군요. 지난 회기 뒤로 어떤 생각을 해 보셨어요?", effect: exit, to_role: null }
+      - { ego: CP, text: "세 번째인데 아직도 못 정했으면 곤란하죠.", effect: advance, to_role: persecutor, next: s2 }
+  - key: s2
+    formula_mark: response
+    npc_role: victim
+    line: "네, 그것도 생각했는데요. 하지만 저는 시험 체질이 아니라서요."
+    hint: "이미 한 번 본 흐름입니다. 다음 제안도 거절될까요?"
+    capture_correct: true
+    choices:
+      - { ego: NP, text: "그럼 기술을 배워 보는 건요? 국비 지원도 있어요.", effect: advance, to_role: rescuer, next: s3 }
+      - { ego: A, text: "제가 제안을 할수록 우리가 같은 자리를 도는 것 같아요. 이 흐름을 함께 보면 어떨까요?", effect: exit, to_role: null }
+  - key: s3
+    formula_mark: switch
+    npc_role: persecutor
+    line: "네, 하지만 그건 나이가 많아서 안 될 거예요. 솔직히 상담 받아도 달라지는 게 없네요."
+    hint: "제안이 모두 거절되고, 이제 상담 자체가 소용없다는 말이 나왔습니다."
+    capture_correct: true
+    choices:
+      - { ego: AC, text: "제가 부족해서 죄송해요…", effect: advance, to_role: victim, next: end }
+      - { ego: A, text: "달라지는 게 없다고 느끼는군요. 그 느낌을 오늘 이야기의 시작으로 삼아 봐요.", effect: exit, to_role: null }
+endings:
+  game_end: "회기가 끝났다. 실습생은 무력감을, 내담자 역은 '역시'라는 확인을 안고 나갔다."
+  escaped: "도윤은 잠시 생각하다가 '사실 제가 뭘 원하는지 잘 모르겠어요'라고 말했다."
+debrief:
+  summary: "상담 장면의 '네, 하지만'은 상담자를 구원자 자리에 세운 뒤 무력하게 만듭니다. 흐름 자체를 함께 보는 것이 탈출입니다."
+  escape_model: "\"제가 제안을 할수록 우리가 같은 자리를 도는 것 같아요. 이 흐름을 함께 보면 어떨까요?\""
+  discussion:
+    - "실습생이 구원자 자리에 서게 된 첫 말은 무엇이었나요?"
+    - "흐름을 짚어 말할 때 내담자가 비난으로 듣지 않게 하려면 어떻게 말할까요?"

@@ -1,0 +1,63 @@
+scene_key: kick_me_d2
+game_title_key: game.kick_me
+degree: 2
+version_label: v1.1
+glossary: g-2026.2
+author_alias: 작가-한결
+npc_name: 서연
+pc_role: 대학원 동기
+setting: "학기 말, 대학원 연구실. 동기 서연이 지도교수 면담 약속을 세 번째 어겼다며 털어놓는다."
+start: s1
+stages:
+  - key: s1
+    formula_mark: con
+    npc_role: victim
+    line: "교수님 면담 또 못 갔어. 이번엔 메일도 안 보냈어. 이제 나 찍혔겠지. 졸업 못 하면 어떡해."
+    variants:
+      - "면담 또 빠졌어. 연락도 안 했고. 나 이번 학기 끝난 것 같아."
+    hint: "스스로 불리한 일을 만들고 걱정을 털어놓습니다. 상대가 무엇을 해 주기를 바라는 걸까요?"
+    capture_correct: true
+    choices:
+      - { ego: NP, text: "내가 교수님께 대신 말씀드려 볼게.", effect: advance, to_role: rescuer, next: s2 }
+      - { ego: CP, text: "세 번째면 네가 잘못한 거지. 그러니까 찍히지.", effect: advance, to_role: persecutor, next: s2 }
+      - { ego: A, text: "지금 할 수 있는 일부터 보자. 오늘 안에 사과 메일을 보내면 어떨까?", effect: exit, to_role: null }
+      - { ego: AC, text: "그러게… 나도 모르겠다.", effect: hold, to_role: null }
+  - key: s2
+    formula_mark: gimmick
+    npc_role: victim
+    line: "메일 써도 소용없어. 어차피 교수님은 나 싫어하셔. 너도 그렇게 생각하지?"
+    hint: "도움의 길을 미리 막고, 내 생각을 확인하려 합니다."
+    capture_correct: true
+    choices:
+      - { ego: NP, text: "아니야, 그럼 메일은 내가 같이 써 줄게.", effect: advance, to_role: rescuer, next: s3 }
+      - { ego: RC, text: "그럼 나보고 어쩌라고.", effect: advance, to_role: persecutor, next: s3 }
+      - { ego: A, text: "교수님 마음은 나도 몰라. 네가 할 수 있는 건 연락하는 거고, 그건 네가 정할 일이야.", effect: exit, to_role: null }
+  - key: s3
+    formula_mark: switch
+    npc_role: persecutor
+    line: "됐어. 너한테 말한 내가 바보지. 다른 사람들한텐 이 얘기 하지 마. 하긴 넌 벌써 했겠지."
+    hint: "도움을 청하던 사람이 갑자기 나를 의심합니다. 역할이 뒤집힌 순간입니다."
+    capture_correct: true
+    choices:
+      - { ego: AC, text: "아무한테도 안 했어… 내가 뭘 잘못했니?", effect: advance, to_role: victim, next: s4 }
+      - { ego: CP, text: "너 진짜 피해의식 심하다.", effect: advance, to_role: persecutor, next: s4 }
+      - { ego: A, text: "아무에게도 말하지 않았어. 오늘 이야기는 여기서만 할게.", effect: exit, to_role: null }
+  - key: s4
+    formula_mark: crossup
+    npc_role: victim
+    line: "역시 다들 날 이렇게 대해. 이번 학기는 그냥 포기할래."
+    hint: "결말에 이르렀습니다. 두 사람 사이에 무엇이 남았나요?"
+    capture_correct: false
+    choices:
+      - { ego: NP, text: "포기하지 마, 내가 다 도와줄게.", effect: advance, to_role: rescuer, next: end }
+      - { ego: A, text: "지금은 많이 지친 것 같아. 학과 상담실에 같이 가 볼 생각 있어?", effect: exit, to_role: null }
+endings:
+  game_end: "서연은 짐을 챙겨 먼저 나갔다. 다음 날부터 연구실에서 서로 말을 아꼈다."
+  escaped: "서연은 휴대폰을 꺼내 '메일 초안만 같이 봐 줄래?'라고 물었다."
+debrief:
+  summary: "2도에서는 결과가 사람 사이에 숨기고 싶은 상처로 남습니다. 도움과 비난 모두 '역시 나는 버림받는다'는 결말을 돕습니다."
+  escape_model: "\"네가 할 수 있는 건 연락하는 거고, 그건 네가 정할 일이야.\" — 책임의 경계를 부드럽게 돌려주는 어른자아 응답입니다."
+  discussion:
+    - "서연이 도움의 길을 미리 막은 말은 어디였나요?"
+    - "의심을 받았을 때 내 안에서 어떤 자아상태가 먼저 올라왔나요?"
+    - "실제 동료에게 학내 지원 기관을 안내할 때 쓸 수 있는 문장을 만들어 보세요."

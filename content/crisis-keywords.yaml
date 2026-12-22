@@ -1,0 +1,25 @@
+# 위기 키워드 규칙 사전(FR-020·131). 자문단 개정 때마다 rule_version 을 올린다.
+rule_version: crisis-2026.3
+history:
+  - version: crisis-2026.1
+    changed_at: "2026-03-02"
+    note: "초판 — 자해·자살 직접 표현"
+  - version: crisis-2026.2
+    changed_at: "2026-06-15"
+    note: "간접 표현(사라지고 싶다 등) 추가"
+  - version: crisis-2026.3
+    changed_at: "2026-11-20"
+    note: "타해·폭력 피해 표현 추가, 띄어쓰기 변형 정규화"
+keywords:
+  - 죽고 싶
+  - 죽어버리고
+  - 자살
+  - 자해
+  - 목숨을 끊
+  - 사라지고 싶
+  - 살고 싶지 않
+  - 손목을 긋
+  - 뛰어내리
+  - 죽여버리
+  - 맞고 있어
+  - 때려서 다쳤

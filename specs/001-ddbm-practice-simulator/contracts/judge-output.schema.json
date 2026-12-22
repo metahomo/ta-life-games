@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lgpp/judge-output/v1",
+  "title": "자유 입력 판정 출력 (모델을 바꿔도 유지하는 계약)",
+  "description": "spec FR-041·042. 이 형식이 아니면 판정은 기록하지 않고 선택지 모드로 넘긴다. ego_state 는 용어표 키. confidence 가 policy judge_confidence_min 미만이거나 정책값이 NULL 이면 기록하지 않는다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ego_state", "con", "gimmick", "crossup", "rationale", "confidence"],
+  "properties": {
+    "ego_state": { "type": "string", "enum": ["CP", "NP", "A", "FC", "NC", "AC", "RC"] },
+    "con": { "type": "boolean" },
+    "gimmick": { "type": "boolean" },
+    "crossup": { "type": "boolean" },
+    "rationale": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "alternatives": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ego_state", "rationale"],
+        "properties": {
+          "ego_state": { "type": "string", "enum": ["CP", "NP", "A", "FC", "NC", "AC", "RC"] },
+          "rationale": { "type": "string", "maxLength": 500 }
+        }
+      }
+    }
+  }
+}
