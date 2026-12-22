@@ -20,7 +20,7 @@ train:
 evaluate:
 	cd ml && $(PY) evaluate.py
 select:
-	cd ml && $(PY) select.py
+	cd ml && $(PY) choose.py
 register:
 	cd ml && $(PY) register.py
 approve:

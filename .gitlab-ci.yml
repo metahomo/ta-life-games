@@ -45,7 +45,7 @@ ct:
     MLFLOW_TRACKING_URI: sqlite:///mlflow-ci.db
   script:
     - pip install --no-cache-dir -q -r ml/requirements.txt
-    - cd ml && python prepare.py && python select.py && python train.py && python evaluate.py && python register.py
+    - cd ml && python prepare.py && python choose.py && python train.py && python evaluate.py && python register.py
   artifacts:
     paths: [ml/mlflow-ci.db, ml/mlruns/, data/DATA.json, data/out/]
     expire_in: 1 week
