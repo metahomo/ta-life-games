@@ -1,0 +1,35 @@
+{
+  "train": {
+    "n": 321,
+    "labels": {
+      "A": 55,
+      "AC": 47,
+      "CP": 47,
+      "FC": 41,
+      "NC": 40,
+      "NP": 48,
+      "RC": 43
+    },
+    "sha8": "ff152b16"
+  },
+  "test": {
+    "n": 81,
+    "labels": {
+      "A": 14,
+      "AC": 12,
+      "CP": 12,
+      "FC": 10,
+      "NC": 10,
+      "NP": 12,
+      "RC": 11
+    },
+    "sha8": "a13d948b",
+    "frozen": false
+  },
+  "duplicates_removed": 8,
+  "sources": {
+    "raw": 349,
+    "scene": 53
+  },
+  "data_hash": "125eed6f"
+}

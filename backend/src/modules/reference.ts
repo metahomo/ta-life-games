@@ -13,16 +13,29 @@ export async function healthOf(ctx: Ctx) {
   let dbOk = false, mig: string | null = null;
   try { await ctx.db.one('SELECT 1'); dbOk = true; mig = await latestMigration(ctx.db); } catch { /* 아래에서 보고 */ }
   const m = await ctx.llm.ping();
+  // 분류기(재학습 모델)는 핵심 — 운영에서 없으면 degraded. 판정 LLM 은 부가 기능이라 상태만 알린다
+  const clfOk = !!ctx.classifier || ctx.cfg.test;
   return {
-    status: dbOk ? 'ok' : 'degraded', version: ctx.cfg.appVersion, model_version: ctx.cfg.modelName,
+    status: dbOk && clfOk ? 'ok' : 'degraded', version: ctx.cfg.appVersion,
+    model_version: ctx.classifier?.version ?? null, classifier: ctx.classifier ? 'ok' : 'missing',
     db: dbOk ? 'ok' : 'down', migration: mig,
-    model: m.ok ? (m.models.includes(ctx.cfg.modelName) ? 'ok' : 'model_missing') : 'down', time: new Date().toISOString(),
+    judge_model: ctx.cfg.modelName, model: m.ok ? (m.models.includes(ctx.cfg.modelName) ? 'ok' : 'model_missing') : 'down', time: new Date().toISOString(),
   };
 }
 
 export function registerReference(app: FastifyInstance, ctx: Ctx) {
   const db = ctx.db;
   app.get('/health', async (_req, reply) => { const h = await healthOf(ctx); return reply.status(h.status === 'ok' ? 200 : 503).send(h); });
+  // 자아상태 분류(최소 ML 심장) — 로그인 없이 쓸 수 있는 순수 예측. 입력은 저장하지 않는다
+  app.post('/predict', async (req, reply) => {
+    const text = (req.body as any)?.text;
+    if (typeof text !== 'string') return reply.status(400).send({ detail: 'text(문자열)가 필요합니다', code: 'BAD_REQUEST' });
+    const t = text.trim();
+    if (!t || t.length > 500) return reply.status(422).send({ detail: '문장은 1~500자', code: 'UNPROCESSABLE' });
+    if (!ctx.classifier) return reply.status(503).send({ detail: '분류기가 적재되지 않았습니다', code: 'MODEL_UNAVAILABLE' });
+    const p = ctx.classifier.predict(t);
+    return { ...p, label: ctx.term(`ego.${p.ego_state}`) };
+  });
   app.get('/glossary', async () => ({ version: ctx.glossaryCurrent, terms: ctx.terms }));
   app.get('/gates/constants', async () => GATES);
   app.get('/gates/open', async (req) => {

@@ -48,6 +48,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     },
     modelBaseUrl: sameHostOnly(env.MODEL_BASE_URL || 'http://127.0.0.1:11434'),
     modelName: env.MODEL_NAME || 'gemma3:4b',
+    // 자아상태 분류기(재학습 모델) — make pipeline 의 promote 가 쓰는 파일. 릴리스 폴더·이미지에 함께 굽는다
+    classifierFile: path.resolve(ROOT, env.CLASSIFIER_FILE || 'models/ta-life-games.json'),
     sessionSecret: env.SESSION_SECRET || (test ? 'test-secret-test-secret-test-secret!!' : ''),
     cookieSecure: env.COOKIE_SECURE === '1',
     contentDir: path.resolve(ROOT, env.CONTENT_DIR || 'content'),

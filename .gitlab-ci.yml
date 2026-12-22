@@ -5,9 +5,9 @@
 #   deploy → 계약 deploy.mode=manual — 사람이 GitLab 화면에서 ▶ 를 눌러야 돈다. rollout status 로 결과 확인
 #   smoke → 배포된 파드에서 /health 확인
 # 필요한 GitLab 변수(한 번만): KUBECONFIG (File) = camp-host 에서 `abc-ci-kubeconfig` 출력
-# 모델 학습(CT: data/ → train → 게이트 f1≥0.8·챔피언 비교 → MLflow)은 다음 단계에서 이 앞에 붙인다.
+#   ct    → make pipeline 과 같은 사슬(prepare → train → evaluate 게이트 → promote) → models/ 를 이미지에 굽는다
 
-stages: [test, build, deploy, smoke]
+stages: [test, ct, build, deploy, smoke]
 
 variables:
   NS: pioneer7
@@ -34,10 +34,24 @@ test:
     - npm test
     - npm run build
 
+ct:
+  stage: ct
+  image: python:3.11-slim
+  needs: []
+  variables:
+    # CI 안의 일회용 MLflow(sqlite). 챔피언 비교는 camp-host 의 MLflow(5207)를 쓰는 make pipeline 쪽이 정본이다
+    MLFLOW_TRACKING_URI: sqlite:///mlflow-ci.db
+  script:
+    - pip install --no-cache-dir -q -r ml/requirements.txt
+    - cd ml && python prepare.py && python train.py && python evaluate.py && python promote.py
+  artifacts:
+    paths: [models/, data/DATA.json, data/out/gate.json]
+    expire_in: 1 week
+
 .build: &build
   stage: build
   image: docker:cli
-  needs: [test]
+  needs: [test, ct]
   before_script:
     - VERSION=$(cat VERSION)
     # 같은 판 이름이 다른 코드를 가리키면 안 된다(IfNotPresent 때문에 옛 이미지가 계속 뜬다) → VERSION 을 올리라고 멈춘다

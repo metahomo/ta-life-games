@@ -17,6 +17,8 @@ RUN_TEST=1; [ "${1:-}" = "--no-test" ] && RUN_TEST=0
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 [ -n "$VERSION" ] || { echo "VERSION 이 비어 있습니다"; exit 1; }
+MODEL_FILE="$ROOT/models/ta-life-games.json"
+[ -f "$MODEL_FILE" ] || { echo "✘ 모델 파일이 없습니다: make pipeline 을 먼저 (게이트 통과 → 승격)"; exit 1; }
 if [ -e "$DEST" ]; then
   echo "✘ $DEST 가 이미 있습니다. 한 판은 한 번만 만든다 — VERSION 을 올리고 다시 하세요."; exit 1
 fi
@@ -40,6 +42,9 @@ cp -R content "$STAGE/content"
 cp specs/001-ddbm-practice-simulator/contracts/judge-output.schema.json "$STAGE/specs/001-ddbm-practice-simulator/contracts/"
 cp -R frontend/dist "$STAGE/frontend/dist"
 cp frontend/nginx.conf "$STAGE/frontend/nginx.conf"
+# 모델은 릴리스에 굽는다 — 다시 학습하지 않는다(코드만 바뀐 판은 같은 모델). 학습은 make pipeline 이 따로 한다
+mkdir -p "$STAGE/models" && cp "$MODEL_FILE" "$STAGE/models/"
+MODEL_VER="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("model_version","?"))' "$MODEL_FILE")"
 
 echo "▶ 리눅스(arm64·musl)용 운영 의존성"
 (cd "$STAGE" && npm ci -w backend --omit=dev --os=linux --cpu=arm64 --libc=musl --no-audit --no-fund --loglevel=error)
@@ -47,11 +52,11 @@ echo "▶ 리눅스(arm64·musl)용 운영 의존성"
 
 SHA="$(git rev-parse --short HEAD 2>/dev/null || echo none)"
 DIRTY="$(git status --porcelain 2>/dev/null | grep -qv '^??' && echo yes || echo no)"
-HASH="$(cd "$STAGE" && find backend/src db content frontend/dist -type f | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256 | cut -c1-8)"
+HASH="$(cd "$STAGE" && find backend/src db content frontend/dist models -type f | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256 | cut -c1-8)"
 cat > "$STAGE/RELEASE.json" <<EOF
-{ "version": "$VERSION", "git_sha": "$SHA", "dirty": "$DIRTY", "content_hash": "$HASH", "built_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)" }
+{ "version": "$VERSION", "git_sha": "$SHA", "dirty": "$DIRTY", "content_hash": "$HASH", "model_version": "$MODEL_VER", "built_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)" }
 EOF
 
 chmod -R a-w "$STAGE"; chmod u+w "$STAGE"   # 판 폴더는 읽기 전용(이름 바꾸기 위해 최상위만 잠깐 쓰기)
 mv "$STAGE" "$DEST"; chmod a-w "$DEST"; trap - EXIT
-echo "✔ 릴리스 $VERSION → $DEST  ($(du -sh "$DEST" | cut -f1), git $SHA, 내용 해시 $HASH)"
+echo "✔ 릴리스 $VERSION → $DEST  ($(du -sh "$DEST" | cut -f1), git $SHA, 내용 해시 $HASH, 모델 $MODEL_VER)"

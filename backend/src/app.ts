@@ -19,12 +19,19 @@ import { registerStats } from './modules/stats.js';
 import { registerDashboard } from './modules/dashboard.js';
 import { registerUsers } from './modules/users.js';
 import { registerReference, healthOf } from './modules/reference.js';
+import { loadEgoClassifier, type EgoClassifier } from './ml/egoClassifier.js';
 
 export interface Ctx {
   cfg: Config; db: Db; llm: Llm; scenes: Map<string, Scene>; crisis: CrisisRules;
   prompts: { judge: string; counterpart: string; crisis: string };
   judge: ReturnType<typeof loadJudgeSchema>;
   terms: Record<string, string>; glossaryCurrent: string; term: (k: string) => string;
+  classifier: EgoClassifier | null;
+}
+
+// 분류기 파일이 없거나 대조에 실패하면 null — /health 가 알린다(운영에서는 503 → 파드가 손님을 받지 않는다)
+function tryLoadClassifier(file: string): EgoClassifier | null {
+  try { return loadEgoClassifier(file); } catch (e) { console.error(`[classifier] ${String((e as Error).message ?? e)}`); return null; }
 }
 
 export function buildCtx(cfg: Config = loadConfig(), over: Partial<Ctx> = {}): Ctx {
@@ -36,6 +43,7 @@ export function buildCtx(cfg: Config = loadConfig(), over: Partial<Ctx> = {}): C
     prompts: { judge: p('judge.txt'), counterpart: p('counterpart.txt'), crisis: p('crisis.txt') },
     judge: loadJudgeSchema(ROOT), terms: g.terms, glossaryCurrent: g.current,
     term: (k) => g.terms[k] ?? k,
+    classifier: over.classifier !== undefined ? over.classifier : tryLoadClassifier(cfg.classifierFile),
   };
   return Object.assign(ctx, over);
 }
