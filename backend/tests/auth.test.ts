@@ -58,6 +58,14 @@ describe('인증', () => {
       }
     }
   });
+  it('운영 주체도 실습한다: play 권한과 실습용 학습자 별칭이 생긴다(마이그레이션 005·FR-003 개정)', async () => {
+    const op = await login(t.app, 'operator');
+    const me = (await call(t.app, op, 'GET', '/api/auth/me')).json().user;
+    expect(me.perms).toEqual(expect.arrayContaining(['play', 'review.self']));
+    expect(me.learner_id).not.toBeNull();
+    expect((await call(t.app, op, 'GET', '/api/scenarios')).statusCode).toBe(200);
+    expect((await call(t.app, op, 'GET', '/api/me/learner')).statusCode).toBe(200);
+  });
   it('operator 만 역할을 바꾼다. 바꾼 역할은 다음 요청부터 반영', async () => {
     const op = await login(t.app, 'operator');
     const ins = await login(t.app, 'instructor2');

@@ -33,7 +33,18 @@ export async function permsOf(db: Db, role: string): Promise<string[]> {
 async function loadUser(db: Db, id: number): Promise<SessionUser | null> {
   const u = await db.one('SELECT user_id, username, display_name, role, learner_id, active FROM app_user WHERE user_id = ?', [id]);
   if (!u || !u.active) return null;
-  return { id: u.user_id, username: u.username, display_name: u.display_name, role: u.role, learner_id: u.learner_id, perms: await permsOf(db, u.role) };
+  const perms = await permsOf(db, u.role);
+  let learnerId: number | null = u.learner_id;
+  // 실습 권한이 있는데 학습자 별칭이 없는 계정(예: 운영 주체) — 실습 기록이 묶일 별칭을 처음 한 번 만든다(마이그레이션 005 와 같은 규칙)
+  if (learnerId === null && perms.includes('play')) {
+    const ip = (await db.one('SELECT MIN(install_profile_id) i FROM install_profile'))?.i;
+    if (ip) {
+      const lid = (await db.exec('INSERT INTO learner (install_profile_id, local_alias) VALUES (?,?)', [ip, `운영실습-${u.user_id}`])).insertId;
+      await db.exec('UPDATE app_user SET learner_id = ? WHERE user_id = ? AND learner_id IS NULL', [lid, u.user_id]);
+      learnerId = (await db.one('SELECT learner_id FROM app_user WHERE user_id = ?', [u.user_id])).learner_id;
+    }
+  }
+  return { id: u.user_id, username: u.username, display_name: u.display_name, role: u.role, learner_id: learnerId, perms };
 }
 
 export function registerAuth(app: FastifyInstance, db: Db, opts: { secure: boolean }) {
