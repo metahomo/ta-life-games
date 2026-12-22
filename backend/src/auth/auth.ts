@@ -65,8 +65,9 @@ export function registerAuth(app: FastifyInstance, db: Db, opts: { secure: boole
   app.post('/auth/login', async (req, reply) => {
     const { username, password } = (req.body ?? {}) as { username?: string; password?: string };
     if (!username || !password) throw new AppError(400, 'BAD_REQUEST', '아이디와 비밀번호를 입력하세요');
-    const u = await db.one('SELECT * FROM app_user WHERE username = ?', [String(username).trim()]);
-    if (u?.locked_until && new Date(u.locked_until.replace(' ', 'T') + '+09:00') > new Date())
+    // 잠금 여부는 DB 시계끼리 비교한다(locked_until 도 DB 의 NOW() 로 썼다) — DB 시간대(KST·UTC)와 무관
+    const u = await db.one('SELECT *, (locked_until IS NOT NULL AND locked_until > NOW()) AS is_locked FROM app_user WHERE username = ?', [String(username).trim()]);
+    if (u && Number(u.is_locked) === 1)
       throw new AppError(429, 'AUTH_LOCKED', `로그인을 ${LOCK_FAILS}번 틀려 잠시 잠겼습니다. ${LOCK_MIN}분 뒤 다시 시도하세요`);
     if (!u || !u.active || !verifyPassword(String(password), u.password_hash)) {
       if (u) await db.exec(`UPDATE app_user SET failed_count = failed_count + 1,

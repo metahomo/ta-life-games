@@ -38,7 +38,7 @@ test:
 
 ct:
   stage: ct
-  image: python:3.11-slim
+  image: python:3.12-slim  # ml/requirements.txt(numpy 2.5·sklearn 1.9)는 3.12 이상
   needs: []
   variables:
     # CI 안의 일회용 MLflow(sqlite). 챔피언 비교는 camp-host 의 MLflow(5207)를 쓰는 make pipeline 쪽이 정본이다
@@ -52,7 +52,7 @@ ct:
 
 approve:
   stage: approve
-  image: python:3.11-slim
+  image: python:3.12-slim  # ml/requirements.txt(numpy 2.5·sklearn 1.9)는 3.12 이상
   needs: [ct]
   when: manual          # 운영 승인 = 사람이 누른다. 누른 사람이 승인자로 기록된다
   allow_failure: false  # 누르기 전에는 build 이하가 돌지 않는다
