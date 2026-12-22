@@ -7,7 +7,7 @@ import fs from 'node:fs';
 interface ModelFile {
   format: string; model: string; model_version?: string; run_id: string; data_hash: string; git_sha: string; f1?: number;
   classes: string[];
-  vectorizer: { analyzer: 'char_wb'; ngram_range: [number, number]; lowercase: boolean; sublinear_tf: boolean; norm: 'l2' };
+  vectorizer: { analyzer: 'char_wb' | 'word'; ngram_range: [number, number]; lowercase: boolean; sublinear_tf: boolean; norm: 'l2' };
   vocabulary: Record<string, number>; idf: number[]; coef: number[][]; intercept: number[];
   fixtures: { text: string; probs: number[] }[];
 }
@@ -28,11 +28,20 @@ function charWb(text: string, lo: number, hi: number): string[] {
   return out;
 }
 
+// sklearn analyzer='word' 기본값: 두 글자 이상 낱말(token_pattern (?u)\b\w\w+\b) → 낱말 n-gram 을 공백으로 잇는다
+function words(text: string, lo: number, hi: number): string[] {
+  const t = text.match(/[\p{L}\p{N}_]{2,}/gu) ?? [];
+  const out: string[] = [];
+  for (let n = lo; n <= hi; n++) for (let i = 0; i + n <= t.length; i++) out.push(t.slice(i, i + n).join(' '));
+  return out;
+}
+
 function makePredict(m: ModelFile) {
   const [lo, hi] = m.vectorizer.ngram_range;
+  const grams = m.vectorizer.analyzer === 'word' ? words : charWb;
   return (text: string): number[] => {
     const tf = new Map<number, number>();
-    for (const g of charWb(m.vectorizer.lowercase ? text.toLowerCase() : text, lo, hi)) {
+    for (const g of grams(m.vectorizer.lowercase ? text.toLowerCase() : text, lo, hi)) {
       const i = m.vocabulary[g];
       if (i !== undefined) tf.set(i, (tf.get(i) ?? 0) + 1);
     }

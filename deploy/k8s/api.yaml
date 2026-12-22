@@ -22,6 +22,9 @@ spec:
       volumes:
         - name: release
           hostPath: { path: "__REL__", type: Directory }
+        # 학습 데이터 스냅샷(RoadMap 요건 2: 코드와 함께 파드에 볼륨으로, 위치 /data). 판 폴더 안에 있어 판과 함께 바뀌고 함께 되돌아간다
+        - name: data
+          hostPath: { path: "__REL__/data", type: Directory }
       containers:
         - name: api
           image: node:22-alpine
@@ -29,7 +32,9 @@ spec:
           workingDir: /app/backend
           command: ["node", "--import", "tsx", "src/server.ts"]
           ports: [{ containerPort: 8000, name: http }]
-          volumeMounts: [{ name: release, mountPath: /app, readOnly: true }]
+          volumeMounts:
+            - { name: release, mountPath: /app, readOnly: true }
+            - { name: data, mountPath: /data, readOnly: true }
           envFrom:
             - secretRef: { name: abc-db }
             - secretRef: { name: ta-life-games-session }
@@ -42,6 +47,7 @@ spec:
             - { name: MODEL_NAME, value: "gemma3:4b" }
             - { name: COOKIE_SECURE, value: "1" }
             - { name: TSX_TSCONFIG_PATH, value: /app/backend/tsconfig.json }
+            - { name: DATA_DIR, value: /data }
           readinessProbe:
             httpGet: { path: /health, port: http }
             initialDelaySeconds: 3

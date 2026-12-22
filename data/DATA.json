@@ -1,16 +1,29 @@
 {
   "train": {
-    "n": 405,
+    "n": 329,
     "labels": {
-      "A": 67,
-      "AC": 59,
-      "CP": 59,
-      "FC": 53,
-      "NC": 52,
-      "NP": 60,
-      "RC": 55
+      "A": 59,
+      "AC": 50,
+      "CP": 44,
+      "FC": 45,
+      "NC": 41,
+      "NP": 49,
+      "RC": 41
     },
-    "sha8": "1eff2276"
+    "sha8": "b47edfa4"
+  },
+  "val": {
+    "n": 66,
+    "labels": {
+      "A": 8,
+      "AC": 8,
+      "CP": 13,
+      "FC": 8,
+      "NC": 8,
+      "NP": 10,
+      "RC": 11
+    },
+    "sha8": "a3d9f9f6"
   },
   "test": {
     "n": 81,
@@ -26,10 +39,28 @@
     "sha8": "a13d948b",
     "frozen": true
   },
+  "recent": {
+    "n": 10,
+    "labels": {
+      "AC": 1,
+      "CP": 2,
+      "NC": 3,
+      "NP": 1,
+      "RC": 3
+    },
+    "sha8": "9012527f",
+    "source": "raw/ego_utterances_d2.csv"
+  },
+  "seed": 2612,
+  "ratios": {
+    "test": 0.2,
+    "val": 0.15,
+    "recent": 0.2
+  },
   "duplicates_removed": 8,
   "sources": {
     "raw": 433,
     "scene": 53
   },
-  "data_hash": "2c900680"
+  "data_hash": "24808a19"
 }

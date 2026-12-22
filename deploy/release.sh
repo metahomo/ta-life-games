@@ -44,6 +44,8 @@ cp -R frontend/dist "$STAGE/frontend/dist"
 cp frontend/nginx.conf "$STAGE/frontend/nginx.conf"
 # 모델은 릴리스에 굽는다 — 다시 학습하지 않는다(코드만 바뀐 판은 같은 모델). 학습은 make pipeline 이 따로 한다
 mkdir -p "$STAGE/models" && cp "$MODEL_FILE" "$STAGE/models/"
+# 학습 데이터 스냅샷 → 파드의 /data (RoadMap 요건 2). 나눈 결과와 해시 기록만(원천 raw 는 넣지 않는다)
+mkdir -p "$STAGE/data" && cp data/DATA.json data/train.csv data/val.csv data/test.csv data/recent.csv "$STAGE/data/"
 MODEL_VER="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("model_version","?"))' "$MODEL_FILE")"
 
 echo "▶ 리눅스(arm64·musl)용 운영 의존성"
@@ -52,10 +54,14 @@ echo "▶ 리눅스(arm64·musl)용 운영 의존성"
 
 SHA="$(git rev-parse --short HEAD 2>/dev/null || echo none)"
 DIRTY="$(git status --porcelain 2>/dev/null | grep -qv '^??' && echo yes || echo no)"
-HASH="$(cd "$STAGE" && find backend/src db content frontend/dist models -type f | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256 | cut -c1-8)"
+HASH="$(cd "$STAGE" && find backend/src db content frontend/dist models data -type f | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256 | cut -c1-8)"
 cat > "$STAGE/RELEASE.json" <<EOF
 { "version": "$VERSION", "git_sha": "$SHA", "dirty": "$DIRTY", "content_hash": "$HASH", "model_version": "$MODEL_VER", "built_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)" }
 EOF
+
+# 릴리스 manifest(설계 MD FR-08): 코드·데이터·모델·평가·승인을 한 장으로 — 판 폴더와 저장소 manifests/releases/ 에 같은 내용
+python3 -I "$ROOT/deploy/manifest.py" "$STAGE" "$ROOT/manifests/releases/$VERSION.yaml"
+cp "$ROOT/manifests/releases/$VERSION.yaml" "$STAGE/MANIFEST.yaml"
 
 chmod -R a-w "$STAGE"; chmod u+w "$STAGE"   # 판 폴더는 읽기 전용(이름 바꾸기 위해 최상위만 잠깐 쓰기)
 mv "$STAGE" "$DEST"; chmod a-w "$DEST"; trap - EXIT

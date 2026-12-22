@@ -1,0 +1,26 @@
+# 릴리스 manifest — deploy/manifest.py 가 판 폴더에서 읽어 만든다(손으로 고치지 않는다)
+release: "v6"
+built_at: "2026-12-22T01:51:40Z"
+code_commit: "cd13f69"
+content_hash: "baca2583"
+model_version: "ta-life-games@v4"
+mlflow_run_id: "bb1a126b2aa94f8cb5a15c38c87fd1fe"
+training_commit: "0ac0f79"
+model_data_hash: "2c900680"
+data_snapshot_hash: null
+split_seed: 2612
+algorithm:
+  algo: "nb"
+  analyzer: null
+  C: null
+  alpha: 0.1
+  candidate: null
+evaluation:
+  f1_test_macro: 0.9363
+  report: "runs:/bb1a126b2aa94f8cb5a15c38c87fd1fe"
+  gate: "pass"
+approval:
+  by: null
+  at: null
+  note: "승인 절차 도입 전 자동 승격(promote.py, 2026-12-22 이전) — 사람 승인 기록 없음"
+  record: null

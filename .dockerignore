@@ -6,6 +6,12 @@
 !.env.example
 logs
 data
+# 학습 데이터 스냅샷만은 넣는다(→ 이미지 /data). raw·out 은 빼고 나눈 결과와 해시 기록만
+!data/DATA.json
+!data/train.csv
+!data/val.csv
+!data/test.csv
+!data/recent.csv
 .git
 .claude
 .abc

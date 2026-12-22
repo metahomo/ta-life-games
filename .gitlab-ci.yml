@@ -5,9 +5,11 @@
 #   deploy → 계약 deploy.mode=manual — 사람이 GitLab 화면에서 ▶ 를 눌러야 돈다. rollout status 로 결과 확인
 #   smoke → 배포된 파드에서 /health 확인
 # 필요한 GitLab 변수(한 번만): KUBECONFIG (File) = camp-host 에서 `abc-ci-kubeconfig` 출력
-#   ct    → make pipeline 과 같은 사슬(prepare → train → evaluate 게이트 → promote) → models/ 를 이미지에 굽는다
+#   ct      → make pipeline 과 같은 사슬(prepare → select → train → evaluate 게이트 → register candidate). 게이트 탈락이면 여기서 멈춘다
+#   approve → 사람이 ▶(manual) — 등록된 후보를 champion 으로 올리고 models/ 와 승인 기록(manifests/approvals)을 만든다. 등록 ≠ 승인
+#   build 는 approve 가 끝난 뒤에만 돈다(승인된 모델만 이미지에 굽는다). 이 경로는 GitLab 이 막혀 아직 돌려 보지 못했다
 
-stages: [test, ct, build, deploy, smoke]
+stages: [test, ct, approve, build, deploy, smoke]
 
 variables:
   NS: pioneer7
@@ -43,15 +45,31 @@ ct:
     MLFLOW_TRACKING_URI: sqlite:///mlflow-ci.db
   script:
     - pip install --no-cache-dir -q -r ml/requirements.txt
-    - cd ml && python prepare.py && python train.py && python evaluate.py && python promote.py
+    - cd ml && python prepare.py && python select.py && python train.py && python evaluate.py && python register.py
   artifacts:
-    paths: [models/, data/DATA.json, data/out/gate.json]
+    paths: [ml/mlflow-ci.db, ml/mlruns/, data/DATA.json, data/out/]
+    expire_in: 1 week
+
+approve:
+  stage: approve
+  image: python:3.11-slim
+  needs: [ct]
+  when: manual          # 운영 승인 = 사람이 누른다. 누른 사람이 승인자로 기록된다
+  allow_failure: false  # 누르기 전에는 build 이하가 돌지 않는다
+  variables:
+    MLFLOW_TRACKING_URI: sqlite:///mlflow-ci.db
+  script:
+    - pip install --no-cache-dir -q -r ml/requirements.txt
+    - V=$(python -c "import json;print(json.load(open('data/out/registered.json'))['version'])")
+    - cd ml && python approve.py "$V" "$GITLAB_USER_LOGIN" "GitLab 파이프라인 $CI_PIPELINE_ID 승인"
+  artifacts:
+    paths: [models/, manifests/approvals/]
     expire_in: 1 week
 
 .build: &build
   stage: build
   image: docker:cli
-  needs: [test, ct]
+  needs: [test, approve]
   before_script:
     - VERSION=$(cat VERSION)
     # 같은 판 이름이 다른 코드를 가리키면 안 된다(IfNotPresent 때문에 옛 이미지가 계속 뜬다) → VERSION 을 올리라고 멈춘다

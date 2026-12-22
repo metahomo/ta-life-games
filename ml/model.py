@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 
 import numpy as np
@@ -20,7 +21,7 @@ FIXTURES = ["싫어. 내가 왜 해야 돼?", "괜찮아, 내가 도와줄게.",
 
 def build(params: dict) -> Pipeline:
     return Pipeline([
-        ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(params["ngram_min"], params["ngram_max"]),
+        ("tfidf", TfidfVectorizer(analyzer=params.get("analyzer", "char_wb"), ngram_range=(params["ngram_min"], params["ngram_max"]),
                                   min_df=params["min_df"], sublinear_tf=params["sublinear_tf"], lowercase=True)),
         ("clf", MultinomialNB(alpha=params["alpha"]) if params.get("algo") == "nb"
                 else LogisticRegression(C=params["C"], max_iter=2000, class_weight="balanced")),
@@ -38,7 +39,7 @@ def export(pipe: Pipeline, meta: dict) -> dict:
         "format": "ta-life-games/tfidf-lr/v1",
         **meta,
         "classes": [str(c) for c in clf.classes_],
-        "vectorizer": {"analyzer": "char_wb", "ngram_range": list(tf.ngram_range), "lowercase": True,
+        "vectorizer": {"analyzer": tf.analyzer, "ngram_range": list(tf.ngram_range), "lowercase": True,
                        "sublinear_tf": bool(tf.sublinear_tf), "norm": "l2"},
         "vocabulary": vocab,
         "idf": [round(float(x), 9) for x in tf.idf_],
@@ -65,13 +66,22 @@ def _char_wb(text: str, lo: int, hi: int) -> list[str]:
     return out
 
 
+_TOKEN = re.compile(r"(?u)\b\w\w+\b")  # sklearn 기본 token_pattern(두 글자 이상 단어)
+
+
+def _word(text: str, lo: int, hi: int) -> list[str]:
+    toks = _TOKEN.findall(text)
+    return [" ".join(toks[i:i + n]) for n in range(lo, hi + 1) for i in range(len(toks) - n + 1)]
+
+
 def predict_json(m: dict, texts: list[str]) -> np.ndarray:
     v, idf, coef, b = m["vocabulary"], np.array(m["idf"]), np.array(m["coef"]), np.array(m["intercept"])
     lo, hi = m["vectorizer"]["ngram_range"]
+    grams = _word if m["vectorizer"].get("analyzer", "char_wb") == "word" else _char_wb
     res = []
     for t in texts:
         x = np.zeros(len(idf))
-        for g in _char_wb(t.lower(), lo, hi):
+        for g in grams(t.lower(), lo, hi):
             i = v.get(g)
             if i is not None:
                 x[i] += 1

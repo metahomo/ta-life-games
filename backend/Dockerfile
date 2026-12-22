@@ -16,8 +16,10 @@ COPY specs/001-ddbm-practice-simulator/contracts/judge-output.schema.json specs/
 COPY VERSION ./
 # 재학습 모델(챔피언) — CI 의 ct 작업이 make pipeline 으로 만든 파일. 이미지에 굽는다(파드 기동 때 받지 않는다)
 COPY models models
+# 학습 데이터 스냅샷 → /data (RoadMap 요건 2). 이 모델이 어떤 데이터에서 왔는지 파드 안에서 대조한다(/health 의 data_hash)
+COPY data/DATA.json data/train.csv data/val.csv data/test.csv data/recent.csv /data/
 ARG APP_VERSION=dev
-ENV NODE_ENV=production API_HOST=0.0.0.0 API_PORT=8000 APP_VERSION=$APP_VERSION
+ENV NODE_ENV=production API_HOST=0.0.0.0 API_PORT=8000 APP_VERSION=$APP_VERSION DATA_DIR=/data
 USER 1000
 WORKDIR /app/backend
 EXPOSE 8000

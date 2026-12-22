@@ -14,3 +14,4 @@ design/.abc-backup/
 models/
 __pycache__/
 *.pyc
+design/CICDCT_MLOps_*.md

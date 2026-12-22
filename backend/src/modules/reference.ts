@@ -18,6 +18,8 @@ export async function healthOf(ctx: Ctx) {
   return {
     status: dbOk && clfOk ? 'ok' : 'degraded', version: ctx.cfg.appVersion,
     model_version: ctx.classifier?.version ?? null, classifier: ctx.classifier ? 'ok' : 'missing',
+    // /data 에 붙은 학습 데이터 스냅샷과, 지금 모델이 학습한 데이터(다르면 «새 데이터가 들어왔지만 모델은 아직 승인 전» 이라는 뜻)
+    data_hash: ctx.dataSnapshot?.data_hash ?? null, model_data_hash: ctx.classifier?.info.data_hash ?? null,
     db: dbOk ? 'ok' : 'down', migration: mig,
     judge_model: ctx.cfg.modelName, model: m.ok ? (m.models.includes(ctx.cfg.modelName) ? 'ok' : 'model_missing') : 'down', time: new Date().toISOString(),
   };

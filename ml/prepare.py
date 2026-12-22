@@ -1,7 +1,13 @@
 """② 데이터 준비 — 직접 쓴 문장(data/raw) + 장면 선택지(content/scenarios) → 중복 제거 → 분할 → 해시 기록.
 
 산출물은 파일이 아니라 기록이다: data/DATA.json 에 건수·라벨 분포·중복 제거 수·sha256 앞 8자를 남긴다.
-시험셋(data/test.csv)은 한 번 만들면 얼린다 — 이미 있으면 다시 나누지 않고, 새 문장은 학습셋에만 들어간다(D2).
+시험셋(data/test.csv)은 한 번 만들면 얼린다 — 이미 있으면 다시 나누지 않는다.
+
+나머지 문장의 배정(설계 MD 도면 D: 학습/검증/고정 시험 분리 · 최신 평가 세트):
+  - recent.csv : 가장 최근 원천 파일(data/raw 이름순 마지막)의 문장 중 20% — 최신 데이터 평가(보고용, 게이트 아님)
+  - val.csv    : 나머지의 15% — 모델 고르기(make select)는 이것만 본다. 시험셋은 최종 게이트에만 쓴다
+  - train.csv  : 나머지
+배정은 «SEED + 문장» 의 sha256 으로 정한다 → 데이터가 늘어도 이미 배정된 문장은 자리를 바꾸지 않는다.
 """
 from __future__ import annotations
 
@@ -21,6 +27,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 LABELS = ["CP", "NP", "A", "FC", "NC", "AC", "RC"]  # 판정 출력 계약(judge-output.schema.json)의 ego_state
 TEST_RATIO = 0.2
+VAL_RATIO = 0.15
+RECENT_RATIO = 0.2
 SEED = 2612
 
 
@@ -36,6 +44,11 @@ def sha8(path: str) -> str:
 def read_csv(path: str) -> list[dict]:
     with open(path, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def bucket(text: str, salt: str) -> float:
+    """문장마다 고정된 0~1 값(SEED·용도별) — 무작위가 아니라 재현되는 배정."""
+    return int(hashlib.sha256(f"{SEED}:{salt}:{text}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
 
 
 def write_csv(path: str, rows: list[dict]) -> None:
@@ -85,20 +98,32 @@ def main() -> None:
         write_csv(test_path, test)
         frozen = False
     test_texts = {r["text"] for r in test}
-    train = sorted([r for r in rows if r["text"] not in test_texts], key=lambda r: (r["label"], r["text"]))
-    write_csv(train_path, train)
+    rest = [r for r in rows if r["text"] not in test_texts]
+    raws = sorted(glob.glob(os.path.join(DATA, "raw", "*.csv")))
+    newest = "raw/" + os.path.basename(raws[-1]) if len(raws) > 1 else None  # 원천이 하나뿐이면 최신 세트 없음
+    key = lambda r: (r["label"], r["text"])
+    recent = sorted([r for r in rest if r["source"] == newest and bucket(r["text"], "recent") < RECENT_RATIO], key=key)
+    rt = {r["text"] for r in recent}
+    val = sorted([r for r in rest if r["text"] not in rt and bucket(r["text"], "val") < VAL_RATIO], key=key)
+    vt = {r["text"] for r in val}
+    train = sorted([r for r in rest if r["text"] not in rt and r["text"] not in vt], key=key)
+    parts = {"train": train, "val": val, "test": test, "recent": recent}
+    for k, v in parts.items():
+        if k != "test":
+            write_csv(os.path.join(DATA, f"{k}.csv"), v)
 
-    rec = {
-        "train": {"n": len(train), "labels": dict(Counter(r["label"] for r in train)), "sha8": sha8(train_path)},
-        "test": {"n": len(test), "labels": dict(Counter(r["label"] for r in test)), "sha8": sha8(test_path), "frozen": frozen},
-        "duplicates_removed": dups,
-        "sources": dict(Counter(r["source"].split("/")[0] for r in rows)),
-    }
-    rec["data_hash"] = hashlib.sha256((rec["train"]["sha8"] + rec["test"]["sha8"]).encode()).hexdigest()[:8]
+    rec = {k: {"n": len(v), "labels": dict(Counter(r["label"] for r in v)), "sha8": sha8(os.path.join(DATA, f"{k}.csv"))} for k, v in parts.items()}
+    rec["test"]["frozen"] = frozen
+    rec["recent"]["source"] = newest
+    rec["seed"] = SEED
+    rec["ratios"] = {"test": TEST_RATIO, "val": VAL_RATIO, "recent": RECENT_RATIO}
+    rec["duplicates_removed"] = dups
+    rec["sources"] = dict(Counter(r["source"].split("/")[0] for r in rows))
+    rec["data_hash"] = hashlib.sha256("".join(rec[k]["sha8"] for k in parts).encode()).hexdigest()[:8]
     with open(os.path.join(DATA, "DATA.json"), "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"✔ 데이터 {rec['data_hash']}  학습 {len(train)} · 시험 {len(test)}{'(얼림)' if frozen else '(새로 나눔)'} · 중복 제거 {dups}")
+    print(f"✔ 데이터 {rec['data_hash']}  학습 {len(train)} · 검증 {len(val)} · 시험 {len(test)}{'(얼림)' if frozen else '(새로 나눔)'} · 최신 {len(recent)}({newest}) · 중복 제거 {dups} · seed {SEED}")
     print("  학습 라벨:", rec["train"]["labels"])
 
 

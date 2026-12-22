@@ -53,6 +53,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     sessionSecret: env.SESSION_SECRET || (test ? 'test-secret-test-secret-test-secret!!' : ''),
     cookieSecure: env.COOKIE_SECURE === '1',
     contentDir: path.resolve(ROOT, env.CONTENT_DIR || 'content'),
+    // 학습 데이터 스냅샷 폴더 — 운영 파드에서는 /data (RoadMap 요건 2), 개발에서는 저장소 data/
     dataDir: path.resolve(ROOT, env.DATA_DIR || 'data'),
     migrationsDir: path.join(ROOT, 'db/migrations'),
   };

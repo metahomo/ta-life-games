@@ -63,7 +63,8 @@ def main() -> None:
         "export_parity": (parity < 1e-4, f"내보내기 대조 오차 {parity:.1e}"),
     }
     ok = all(v[0] for v in checks.values())
-    res = {"pass": ok, "run_id": meta["run_id"], "f1": f1, "champion_version": champ_ver, "champion_f1": champ_f1,
+    res = {"pass": ok, "run_id": meta["run_id"], "candidate": meta.get("candidate"), "f1": f1,
+           "report_only": {k: meta["metrics"].get(k) for k in ("val_f1", "recent_f1")}, "champion_version": champ_ver, "champion_f1": champ_f1,
            "checks": {k: {"pass": v[0], "detail": v[1]} for k, v in checks.items()}}
     with open(os.path.join(OUT, "gate.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2)
@@ -73,7 +74,7 @@ def main() -> None:
             mlflow.log_metric("champion_f1", champ_f1)
     for k, (p, d) in checks.items():
         print(f"  {'✔' if p else '✘'} {k}: {d}")
-    print("✔ 게이트 통과" if ok else "✘ 게이트 탈락 — 승격·배포하지 않는다")
+    print("✔ 게이트 통과" if ok else "✘ 게이트 탈락 — 등록·배포하지 않는다(운영 모델 유지)")
     sys.exit(0 if ok else 1)
 
 

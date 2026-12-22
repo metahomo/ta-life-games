@@ -27,6 +27,15 @@ export interface Ctx {
   judge: ReturnType<typeof loadJudgeSchema>;
   terms: Record<string, string>; glossaryCurrent: string; term: (k: string) => string;
   classifier: EgoClassifier | null;
+  // 학습 데이터 스냅샷(파드의 /data, 읽기 전용) — 모델이 어떤 데이터에서 왔는지 운영에서 대조한다. 없으면 null
+  dataSnapshot: { data_hash: string; counts: Record<string, number> } | null;
+}
+
+function readDataSnapshot(dir: string): Ctx['dataSnapshot'] {
+  try {
+    const d = JSON.parse(fs.readFileSync(path.join(dir, 'DATA.json'), 'utf8'));
+    return { data_hash: d.data_hash, counts: Object.fromEntries(['train', 'val', 'test', 'recent'].filter((k) => d[k]).map((k) => [k, d[k].n])) };
+  } catch { return null; }
 }
 
 // 분류기 파일이 없거나 대조에 실패하면 null — /health 가 알린다(운영에서는 503 → 파드가 손님을 받지 않는다)
@@ -44,6 +53,7 @@ export function buildCtx(cfg: Config = loadConfig(), over: Partial<Ctx> = {}): C
     judge: loadJudgeSchema(ROOT), terms: g.terms, glossaryCurrent: g.current,
     term: (k) => g.terms[k] ?? k,
     classifier: over.classifier !== undefined ? over.classifier : tryLoadClassifier(cfg.classifierFile),
+    dataSnapshot: readDataSnapshot(cfg.dataDir),
   };
   return Object.assign(ctx, over);
 }
