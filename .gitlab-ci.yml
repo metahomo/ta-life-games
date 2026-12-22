@@ -99,7 +99,8 @@ approve:
     - |
       ok=""; for i in $(seq 1 30); do
         # wget 은 503 에 종료코드 1 을 낸다 → pipefail 로 스크립트가 죽지 않게 상태코드만 뽑는다(|| true)
-        CODE=$( { docker exec "$CID" wget -q -S -O /dev/null "http://127.0.0.1:$PORT$HEALTH" 2>&1 || true; } | awk '/HTTP\//{print $2}' | tail -1)
+        # busybox wget 은 오류 때 «wget: server returned error: HTTP/1.1 503 …» 줄을 더 찍는다 → 칸 번호가 아니라 HTTP/x.y 뒤 세 자리를 읽는다
+        CODE=$( { docker exec "$CID" wget -q -S -O /dev/null "http://127.0.0.1:$PORT$HEALTH" 2>&1 || true; } | sed -n 's#.*HTTP/[0-9.]* \([0-9][0-9][0-9]\).*#\1#p' | tail -1)
         if echo "$CODE" | grep -Eq "^($SMOKE_OK)$"; then ok=1; break; fi; sleep 1
       done
       docker logs --tail 20 "$CID"; docker rm -f "$CID" >/dev/null
