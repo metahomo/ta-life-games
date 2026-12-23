@@ -6,7 +6,7 @@ metadata:
   name: ta-life-games-api
   labels: { app: ta-life-games-api, part-of: ta-life-games }
 spec:
-  replicas: 1
+  replicas: 2                                              # 하나가 죽어도 다른 하나가 받는다
   revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate
@@ -54,3 +54,14 @@ metadata:
 spec:
   selector: { app: ta-life-games-api }
   ports: [{ port: 8000, targetPort: http, name: http }]
+---
+# 노드 비우기 같은 «계획된 중단» 때도 한 번에 하나만 내린다. 갑작스러운 죽음은 막지 못한다 — 그것은 replicas 2 가 맡는다
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: ta-life-games-api
+  labels: { app: ta-life-games-api, part-of: ta-life-games }
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: { app: ta-life-games-api }

@@ -5,7 +5,7 @@ metadata:
   name: ta-life-games-web
   labels: { app: ta-life-games-web, part-of: ta-life-games }
 spec:
-  replicas: 1
+  replicas: 2
   revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate

@@ -6,7 +6,7 @@ metadata:
   name: ta-life-games-api
   labels: { app: ta-life-games-api, part-of: ta-life-games }
 spec:
-  replicas: 1
+  replicas: 2
   revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate

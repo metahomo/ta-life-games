@@ -1,6 +1,7 @@
 // T011·T012·T013 — DDL 원문·멱등·트리거·제약
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { ROOT, loadConfig } from '../src/config.js';
 import { migrate } from '../src/storage/migrate.js';
@@ -27,6 +28,19 @@ describe('스키마', () => {
     expect(await count()).toEqual(before);
     expect(Number(before.vw)).toBe(4);
     expect(Number(before.tg)).toBe(6);
+  });
+  it('파드 여럿이 동시에 시작해도 마이그레이션은 한 번만 적용된다', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mig-'));
+    fs.writeFileSync(path.join(dir, '990_lock_probe.sql'), 'DO SLEEP(0.3); CREATE TABLE zz_lock_probe (id INT PRIMARY KEY);');
+    const clean = async () => { await t.db.exec('DROP TABLE IF EXISTS zz_lock_probe'); await t.db.exec("DELETE FROM schema_migrations WHERE version = '990_lock_probe.sql'"); };
+    await clean();
+    try {
+      const applied: string[] = [];
+      const cfg = { ...loadConfig(), migrationsDir: dir };
+      const r = await Promise.allSettled([1, 2, 3].map(() => migrate(cfg, (s) => applied.push(s))));
+      expect(r.map((x) => x.status)).toEqual(['fulfilled', 'fulfilled', 'fulfilled']);
+      expect(applied).toEqual(['applied 990_lock_probe.sql']);
+    } finally { await clean(); fs.rmSync(dir, { recursive: true, force: true }); }
   });
   it('DDL 위반 3문은 거부된다(T-03)', async () => {
     const j = await t.db.one('SELECT turn_id FROM turn LIMIT 1');
