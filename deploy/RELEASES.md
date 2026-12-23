@@ -21,14 +21,18 @@
 | **v7** — /data 스냅샷 · /health data_hash · 운영 주체 실습(마이그레이션 005) · manifest | 969a1c6 · 3b19ad75 | 모델 @v4 그대로 · v7 | 시험 37건 → 배포 → 파드 안 health·predict 확인 | 비-200 0/16. `/health`: data_hash 24808a19 · model_data_hash 2c900680(새 분할의 모델은 아직 없음) |
 | **v11 첫 시도** — 확인 시점 결함 | b1ad585 · a8454326 | v7 → v11 → 자동 undo → v7 | 종료 대기 중인 옛 파드가 v7 로 답해 «판이 v11 이 아님» → 자동 되돌리기. deploy-local.sh 가 새 판을 최대 30초 기다리도록 수정 | 비-200 0/28 |
 | **v11** — 로그인 잠금을 DB 시계로 비교 · MIGRATE_ON_START(CI smoke 전용) | b1ad585 · a8454326 | 모델 @v4 그대로 · v11 | 시험 37건 → 릴리스 폴더로 배포(GitLab 이미지 아님) → 파드 안·도메인 확인 | 비-200 0/21 |
-| 현재 | b1ad585 · a8454326 | 모델 ta-life-games@v4(NB) · v11 | 운영 | manifest `manifests/releases/v11.yaml` |
+| **v11 (CI 이미지)** — 같은 커밋을 GitLab 이미지로 다시 배포 | b1ad585 | 모델 @v4 그대로 · v11 | 2026-12-23 09:33 GitLab deploy → 파드 교체 확인. GitLab 경로로 운영에 닿은 첫 배포 | 재지 않음 |
+| **v12** — NC 이름 «천진한 어린이» 통일 · GitLab CI 전체 경로 | ff2cdc2 · 파이프라인 #475 | 모델 @v4 그대로 · v12 | 시험 37건 → test·ct·approve·build → 2026-12-23 09:47 deploy → 도메인 `/api/health` v12·DB·모델 ok 확인 | 배포 중에는 재지 않음(배포 뒤 200 5/5) |
+| 현재 | ff2cdc2 | 모델 ta-life-games@v4(NB) · v12 | 운영 | manifest 없음(`deploy/manifest.py` 는 릴리스 폴더 판만 읽는다). 이미지 api `sha256:a2ea0f815ed0` · web `sha256:13acb6691a6d` |
 
-## 배포 경로 (2026-12-22 기준)
+## 배포 경로 (2026-12-23 기준)
 
-- GitLab(192.168.0.5) push 가 막혀 러너 빌드(`.gitlab-ci.yml`)를 못 쓴다 → **릴리스 폴더 판**으로 배포한다.
+- **기본: GitLab CI** — `VERSION` 을 올려 push → test·ct 자동 → approve ▶ → build 자동 → deploy ▶ → smoke 자동(`k8s/*.yaml`, 이미지 `pioneer7/ta-life-games-*`).
+  - `VERSION` 을 올리지 않은 push 는 approve 를 누르지 않는다(같은 판 이름의 이미지가 있어 build 가 멈춘다). `-o ci.skip` 으로 push 하면 점검판 CI 가 «기록 없음» 이 된다.
+- **예비: 릴리스 폴더 판** — GitLab 을 못 쓸 때(2026-12-22 까지 쓴 방식).
   - `deploy/release.sh` → `~/ta-life-games-releases/<VERSION>/` (리눅스 arm64·musl 의존성, 읽기 전용, 같은 판 재생성 금지)
   - `deploy/deploy-local.sh [판]` → `deploy/k8s/*.yaml` (공용 이미지 node:22-alpine·nginx-unprivileged + hostPath)
-  - 이름·포트·health·Secret 은 계약과 같고 **이미지 이름만 계약과 다르다**(`pioneer7/ta-life-games-*` 는 러너가 생기면 `k8s/*.yaml`·CI 로).
+  - 이름·포트·health·Secret 은 계약과 같고 **이미지 이름만 계약과 다르다**(`pioneer7/ta-life-games-*` 는 `k8s/*.yaml`·CI 가 쓴다).
 - 도메인 전환: `deploy/route-k8s.sh` (camp `abc-route k8s` 가 pm2 7.1 의 `--min-uptime` 미지원으로 실패해서 대체), 되돌림 `abc-route host`.
 ## 승인 절차(2026-12-22 도입)
 
