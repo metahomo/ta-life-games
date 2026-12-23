@@ -83,9 +83,28 @@ describe('관리자', () => {
     expect(g2.rows.every((x: any) => x.blocked)).toBe(true);
     await call(t.app, op, 'PUT', '/api/policies/group_min_size', { value: '3' });
   });
+  it('연구자는 G0·G1·G6·G8 을 풀고, 학습자의 G9 는 풀지 못한다(FR-004 개정)', async () => {
+    const r = await login(t.app, 'researcher');
+    const mk = async (c: string) => (await t.db.exec("INSERT INTO gate_event (gate_code, target_table, target_id, occurred_at) VALUES (?,'probe',1,NOW())", [c])).insertId;
+    for (const c of ['G0', 'G1', 'G6', 'G8']) {
+      const id = await mk(c);
+      expect((await call(t.app, r, 'POST', `/api/gates/${id}/clear`)).statusCode, c).toBe(200);
+      expect((await t.db.one('SELECT released_by_role x FROM gate_event WHERE gate_event_id = ?', [id])).x).toBe('researcher');
+    }
+    for (const c of ['G2', 'G3', 'G5', 'G9']) {
+      const id = await mk(c);
+      expect((await call(t.app, r, 'POST', `/api/gates/${id}/clear`)).statusCode, c).toBe(403);
+      await expect(t.db.exec("UPDATE gate_event SET released_at = NOW(), released_by_role = 'researcher' WHERE gate_event_id = ?", [id])).rejects.toMatchObject({ code: 'CONSTRAINT' });
+      await t.db.exec('DELETE FROM gate_event WHERE gate_event_id = ?', [id]);
+    }
+    // 위기 재개: 누가 풀었는지 그대로 남는다
+    const st = await t.db.one('SELECT stop_log_id, session_id FROM stop_log WHERE resolution IS NULL LIMIT 1');
+    expect((await call(t.app, r, 'POST', `/api/crisis/stops/${st.stop_log_id}/resume`)).statusCode).toBe(200);
+    expect((await t.db.one("SELECT released_by_role x FROM gate_event WHERE gate_code='G1' AND target_table='session' AND target_id=? ORDER BY gate_event_id DESC LIMIT 1", [st.session_id])).x).toBe('researcher');
+  });
   it('게이트 해제는 해제 주체만(FR-004)', async () => {
     const g0 = await t.db.one("SELECT gate_event_id FROM v_gate_open WHERE gate_code = 'G0' LIMIT 1");
-    expect((await call(t.app, await login(t.app, 'researcher'), 'POST', `/api/gates/${g0.gate_event_id}/clear`)).statusCode).toBe(403);
+    expect((await call(t.app, await login(t.app, 'instructor'), 'POST', `/api/gates/${g0.gate_event_id}/clear`)).statusCode).toBe(403);
     expect((await call(t.app, await login(t.app, 'itadmin'), 'POST', `/api/gates/${g0.gate_event_id}/clear`)).statusCode).toBe(200);
   });
 });

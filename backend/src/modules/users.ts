@@ -1,4 +1,4 @@
-// 사용자·권한 관리(FR-003) — operator 만
+// 사용자·권한 관리(FR-003) — 운영 주체·연구자(users.manage)
 import type { FastifyInstance } from 'fastify';
 import type { Ctx } from '../app.js';
 import { AppError } from '../errors.js';
@@ -37,7 +37,7 @@ export function registerUsers(app: FastifyInstance, ctx: Ctx) {
     const b = body<{ role?: string; active?: boolean; unlock?: boolean }>(req);
     const u = await db.one('SELECT * FROM app_user WHERE user_id = ?', [id]);
     if (!u) throw new AppError(404, 'NOT_FOUND', '사용자가 없습니다');
-    if (id === req.user!.id && (b.active === false || (b.role && b.role !== 'operator'))) throw new AppError(409, 'SELF_LOCKOUT', '자기 자신의 운영 권한은 바꿀 수 없습니다');
+    if (id === req.user!.id && (b.active === false || (b.role && b.role !== req.user!.role))) throw new AppError(409, 'SELF_LOCKOUT', '자기 자신의 역할과 사용 여부는 바꿀 수 없습니다');
     if (b.role) {
       if (!ROLES.includes(b.role as any)) throw new AppError(400, 'BAD_REQUEST', '역할 오류');
       if (b.role === 'learner' && !u.learner_id) throw new AppError(409, 'NO_LEARNER', '학습자 별칭이 없는 계정은 학습자로 바꿀 수 없습니다');

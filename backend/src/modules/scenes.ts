@@ -45,6 +45,7 @@ export function registerScenes(app: FastifyInstance, ctx: Ctx) {
       return sub;
     });
     if (!scene) await openGate(db, 'G6', 'submission', id);
+    await audit(db, req, 'scene.submit', `submission:${id}`);
     return { submission_id: id, passed: !!scene, checks };
   });
 
@@ -79,7 +80,7 @@ export function registerScenes(app: FastifyInstance, ctx: Ctx) {
         [b.decision, b.decision === 'approved' ? `bundle-${new Date().getFullYear()}.next` : null, sub.scenario_version_id]);
     });
     if (b.decision === 'approved') await releaseGates(db, 'G7', 'submission', id, 'researcher');
-    await audit(db, req, `scene.${b.decision}`, `submission:${id}`);
+    await audit(db, req, `scene.${b.decision}`, `submission:${id}${sub.submitted_by === req.user!.id ? ' (본인 제출)' : ''}`);
     return { ok: true };
   });
 }

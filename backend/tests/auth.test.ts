@@ -66,13 +66,27 @@ describe('인증', () => {
     expect((await call(t.app, op, 'GET', '/api/scenarios')).statusCode).toBe(200);
     expect((await call(t.app, op, 'GET', '/api/me/learner')).statusCode).toBe(200);
   });
-  it('operator 만 역할을 바꾼다. 바꾼 역할은 다음 요청부터 반영', async () => {
+  it('연구자는 관리 권한을 모두 갖지만 학습자 본인의 권한은 없다(FR-003 개정·마이그레이션 006)', async () => {
+    const all = (await t.db.q("SELECT DISTINCT perm FROM role_permission")).map((r: any) => r.perm);
+    const r = await login(t.app, 'researcher');
+    const me = (await call(t.app, r, 'GET', '/api/auth/me')).json().user;
+    const own = ['play', 'review.self', 'consent.self'];
+    expect([...me.perms].sort()).toEqual(all.filter((p: string) => !own.includes(p)).sort());
+    expect((await call(t.app, r, 'PUT', '/api/consent', { status: 'agreed' })).statusCode).toBe(403);
+    const target = (await t.db.one("SELECT user_id FROM app_user WHERE username='writer2'")).user_id;
+    expect((await call(t.app, r, 'PUT', `/api/users/${target}`, { role: 'instructor' })).statusCode).toBe(200);
+    expect((await call(t.app, r, 'PUT', `/api/users/${target}`, { role: 'writer' })).statusCode).toBe(200);
+    // 실수로 자기 권한을 잃지 않는다
+    expect((await call(t.app, r, 'PUT', `/api/users/${me.id}`, { role: 'writer' })).json().code).toBe('SELF_LOCKOUT');
+    expect((await call(t.app, r, 'PUT', `/api/users/${me.id}`, { active: false })).json().code).toBe('SELF_LOCKOUT');
+  });
+  it('operator 도 역할을 바꾼다. 바꾼 역할은 다음 요청부터 반영', async () => {
     const op = await login(t.app, 'operator');
     const ins = await login(t.app, 'instructor2');
     const target = (await t.db.one("SELECT user_id FROM app_user WHERE username='instructor2'")).user_id;
     expect((await call(t.app, ins, 'PUT', `/api/users/${target}`, { role: 'operator' })).statusCode).toBe(403);
-    expect((await call(t.app, op, 'PUT', `/api/users/${target}`, { role: 'researcher' })).statusCode).toBe(200);
-    expect((await call(t.app, ins, 'GET', '/api/auth/me')).json().user.role).toBe('researcher');
+    expect((await call(t.app, op, 'PUT', `/api/users/${target}`, { role: 'writer' })).statusCode).toBe(200);
+    expect((await call(t.app, ins, 'GET', '/api/auth/me')).json().user.role).toBe('writer');
     expect((await call(t.app, ins, 'GET', '/api/stats/groups')).statusCode).toBe(403);
   });
   it('개인 단위 통계는 제공하지 않는다(T-27)', async () => {

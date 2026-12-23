@@ -30,7 +30,7 @@ function Inner() {
           const contacts = d.data.contacts.filter((c: any) => c.institution_id === p.institution_id);
           return <>
             <h2 style={{ marginTop: 0 }}>{p.pc_label}</h2>
-            {p.g0_open > 0 && <GateBlock code="G0" reason="사양 미달로 자유 입력을 끄고 선택지 모드로 운영합니다." releaser="전산 담당" />}
+            {p.g0_open > 0 && <GateBlock code="G0" reason="사양 미달로 자유 입력을 끄고 선택지 모드로 운영합니다." releaser="전산 담당·연구자" />}
             <div className="grid g3">
               <div className="card"><div className="note">메모리</div><b>{p.memory_measured ?? '—'}</b></div>
               <div className="card"><div className="note">속도 · 응답</div><b>{p.speed_measured ?? '—'} · {p.response_ms ? `${(p.response_ms / 1000).toFixed(1)}초` : '—'}</b></div>

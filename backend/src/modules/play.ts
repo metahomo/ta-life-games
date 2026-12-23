@@ -313,7 +313,7 @@ export function registerPlay(app: FastifyInstance, ctx: Ctx) {
     return { ok: true, next: 'record' };
   });
 
-  // 교수자: 정지 목록·재개 확인(FR-022, FR-129 — 학습자 응답 원문은 보이지 않는다)
+  // 교수자·연구자: 정지 목록·재개 확인(FR-022, FR-129 — 학습자 응답 원문은 보이지 않는다)
   app.get('/crisis/stops', { preHandler: requirePerm('crisis.resume') }, async () => {
     return db.q(`SELECT sl.stop_log_id, sl.session_id, sl.detect_source, sl.stopped_at, sl.resume_requested_at, sl.resolution, sl.resolved_at,
         sl.rule_version, sl.detect_path, sl.contact_missing, s.session_no, sv.game_title_key, sv.degree
@@ -326,7 +326,7 @@ export function registerPlay(app: FastifyInstance, ctx: Ctx) {
     if (!st) throw new AppError(404, 'NOT_FOUND', '정지 기록이 없습니다');
     const wasOpen = st.resolution == null;
     if (wasOpen) await db.exec("UPDATE stop_log SET resolution = 'resumed', resolved_at = NOW() WHERE stop_log_id = ?", [id]);
-    await releaseGates(db, 'G1', 'session', st.session_id, 'instructor');
+    await releaseGates(db, 'G1', 'session', st.session_id, req.user!.role);
     // 재개: 같은 단계의 상대역 대사를 새 차례로 다시 보인다
     const s = await db.one('SELECT s.*, sv.game_title_key, sv.degree, sv.version_label FROM session s JOIN scenario_version sv ON sv.scenario_version_id = s.scenario_version_id WHERE s.session_id = ?', [st.session_id]);
     if (wasOpen && s && !s.ended_at && s.current_stage) {

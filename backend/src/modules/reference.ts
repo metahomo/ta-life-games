@@ -3,7 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import type { Ctx } from '../app.js';
 import { AppError } from '../errors.js';
 import { requirePerm, audit } from '../auth/auth.js';
-import { GATES, type GateCode } from '../shared/gates.js';
+import { GATES, canRelease, ROLE_LABEL, type GateCode } from '../shared/gates.js';
 import { latestMigration } from '../storage/migrate.js';
 import { body, intParam } from './common.js';
 
@@ -67,7 +67,7 @@ export function registerReference(app: FastifyInstance, ctx: Ctx) {
     const g = await db.one('SELECT * FROM gate_event WHERE gate_event_id = ?', [intParam((req.params as any).id)]);
     if (!g || g.released_at) throw new AppError(404, 'NOT_FOUND', '열린 게이트가 없습니다');
     const releaser = GATES[g.gate_code as GateCode].releaser;
-    if (req.user.role !== releaser) throw new AppError(403, 'FORBIDDEN', `이 게이트는 ${releaser} 만 해제할 수 있습니다`);
+    if (!canRelease(req.user.role, g.gate_code)) throw new AppError(403, 'FORBIDDEN', `이 게이트를 풀 권한이 없습니다(해제: ${releaser === 'system' ? '시스템' : ROLE_LABEL[releaser]})`);
     await db.exec('UPDATE gate_event SET released_at = NOW(), released_by_role = ? WHERE gate_event_id = ?', [req.user.role, g.gate_event_id]);
     await audit(db, req, 'gate.clear', `${g.gate_code}:${g.gate_event_id}`);
     return { ok: true };

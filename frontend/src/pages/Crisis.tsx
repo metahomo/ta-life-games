@@ -12,7 +12,7 @@ function Inner() {
   return (
     <div className="wrap">
       <h1 className="page">위기 정지 확인 <span className="tag gray">S1-X · UC4</span></h1>
-      <p className="lead">위기 신호로 멈춘 회차입니다. 학습자가 쓴 내용은 보이지 않습니다. 학습자와 직접 이야기한 뒤 재개를 확인하세요(G1 해제 주체: 교수자).</p>
+      <p className="lead">위기 신호로 멈춘 회차입니다. 학습자가 쓴 내용은 보이지 않습니다. 학습자와 직접 이야기한 뒤 재개를 확인하세요(G1 해제 주체: 교수자·연구자).</p>
       <Flash msg={msg} /><ErrorBox error={err} />
       <MasterDetail items={d.data ?? []} keyOf={(s: any) => s.stop_log_id} empty="정지 기록이 없습니다" header={<>미해결 {(d.data ?? []).filter((s) => !s.resolution).length}건</>}
         renderItem={(s: any) => <><div className="t">정지 #{s.stop_log_id} {!s.resolution ? <span className="tag no">재개 대기</span> : <span className="tag gray">{s.resolution === 'resumed' ? '재개됨' : '종료됨'}</span>}{s.resume_requested_at && !s.resolution && <span className="tag warn">요청</span>}</div><div className="s">{day(s.stopped_at)} · 감지 {SRC[s.detect_source]}</div></>}

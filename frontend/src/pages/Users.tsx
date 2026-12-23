@@ -19,7 +19,7 @@ function Inner() {
   return (
     <div className="wrap">
       <h1 className="page">사용자·권한 <span className="tag gray">RBAC</span></h1>
-      <p className="lead">역할마다 권한 목록이 있고, 모든 API 가 서버에서 권한을 검사합니다. 역할 변경은 운영 주체만 할 수 있습니다.</p>
+      <p className="lead">역할마다 권한 목록이 있고, 모든 API 가 서버에서 권한을 검사합니다. 역할 변경은 연구자와 운영 주체만 할 수 있습니다.</p>
       <Flash msg={msg} /><ErrorBox error={err} />
       <MasterDetail items={d.data.users} keyOf={(u: any) => u.user_id} header={<>계정 {d.data.users.length}개</>}
         renderItem={(u: any) => <><div className="t">{u.display_name} <span className={`tag ${u.role === 'learner' ? '' : 'warn'}`}>{label(u.role)}</span>{!u.active && <span className="tag gray">비활성</span>}{u.locked_until && <span className="tag no">잠김</span>}</div><div className="s">{u.username} · 최근 로그인 {day(u.last_login)}</div></>}

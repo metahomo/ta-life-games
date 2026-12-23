@@ -35,7 +35,7 @@ export function registerInstall(app: FastifyInstance, ctx: Ctx) {
     const size = Number(b.memory_mb) >= (minMem ?? Infinity) * 2 ? 'medium' : 'small';
     await db.exec(`UPDATE install_profile SET memory_measured = ?, speed_measured = ?, model_size = ?, free_input_allowed = ?, diagnosed_at = NOW(), response_ms = ? WHERE install_profile_id = ?`,
       [`${b.memory_mb}MB`, `${b.speed}`, size, ok, b.response_ms ?? null, id]);
-    if (ok) await releaseGates(db, 'G0', 'install_profile', id, 'it_admin'); else await openGate(db, 'G0', 'install_profile', id);
+    if (ok) await releaseGates(db, 'G0', 'install_profile', id, req.user!.role); else await openGate(db, 'G0', 'install_profile', id);
     await audit(db, req, 'install.diagnose', `profile:${id}`);
     return { free_input_allowed: ok, model_size: size, reason: ok ? null : (minMem == null ? '사양 기준값이 설정되지 않아 안전하게 선택지 모드로 둡니다' : '사양 기준 미달') };
   });
