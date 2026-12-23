@@ -1,0 +1,19 @@
+name: uptime
+# 서버 밖에서 보는 점검 — 서버가 통째로 멈춰도 GitHub 가 메일로 알린다. 운영을 바꾸지 않는다.
+# GitHub 예약은 늦게 돌거나 건너뛸 수 있다(다른 저장소의 매시간 예약이 실제로는 3~8시간마다 돌았다). 빨리 아는 일은 GitLab monitor 가지가 맡는다.
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      drill: { description: "fail 을 넣으면 알림 시험(일부러 실패)", default: "" }
+permissions: { contents: read }
+jobs:
+  p7:
+    name: p7.axcamp.com
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh deploy/watch.sh
+        env: { DRILL: "${{ inputs.drill }}", TRIES: "3", GAP: "30" }
