@@ -11,12 +11,14 @@ text,label,source
 네 맡겨 주시면 성실하게 하겠습니다.,AC,raw/ego_utterances.csv
 네 선생님. 다음 시간까지 해 올게요.,AC,raw/ego_utterances.csv
 네 정해진 시간에 맞춰 갈게요.,AC,raw/ego_utterances.csv
+"네, 제출은 시키신 대로 하겠습니다.",AC,raw/ego_utterances_n20261223-120134.csv
 네… 제가 할게요. 어차피 저밖에 없죠.,AC,raw/ego_utterances.csv
 말 안 할게요. 그냥 시키는 대로 할게요.,AC,raw/ego_utterances.csv
 말씀하신 순서대로 차근차근 할게요.,AC,raw/ego_utterances.csv
 순서를 기다릴게요. 먼저 하세요.,AC,raw/ego_utterances.csv
 싫은 소리 들을까 봐 그냥 넘어갔어요.,AC,raw/ego_utterances.csv
 알려 주신 대로 공손하게 부탁드려 볼게요.,AC,raw/ego_utterances_d2.csv
+장소를 정해 주시면 따를게요.,AC,raw/ego_utterances_n20261223-120134.csv
 저 때문에 기분 나쁘셨죠… 미안해요.,AC,raw/ego_utterances.csv
 저는 그냥 따라갈게요. 제 생각은 됐어요.,AC,raw/ego_utterances_d2.csv
 정말 죄송합니다… 다시는 안 그러겠습니다.,AC,scene/now_i_got_you_d1
@@ -38,14 +40,18 @@ text,label,source
 제대로 안 할 거면 처음부터 다시 해.,CP,raw/ego_utterances.csv
 팀장님도 지난번 기한을 바꾸셨잖아요.,CP,scene/now_i_got_you_d1
 같이 춤추자!,FC,raw/ego_utterances.csv
+나 돛단배를 타 보고 싶어!,FC,raw/ego_utterances_n20261223-120134.csv
+모래성 놀이 같이 할래?,FC,raw/ego_utterances_n20261223-120134.csv
 배고파! 맛있는 거 먹고 싶어!,FC,raw/ego_utterances.csv
 베개 싸움 하자!,FC,raw/ego_utterances_d3.csv
 아이스크림 두 개 먹을 거야! 신난다!,FC,raw/ego_utterances_d2.csv
 와 신난다! 빨리 가 보자!,FC,raw/ego_utterances.csv
+우리 낚시 하러 가자!,FC,raw/ego_utterances_n20261223-120134.csv
 우리 저 언덕까지 누가 먼저 가나 해 볼까?,FC,raw/ego_utterances_d3.csv
 이 노래 나오면 춤 안 출 수가 없어!,FC,raw/ego_utterances_d2.csv
 이 케이크 한 조각만 더!,FC,raw/ego_utterances.csv
 한 번만 더 타고 싶어요!,FC,raw/ego_utterances_d3.csv
+달이 왜 자꾸 나를 따라오지?,NC,raw/ego_utterances_d3.csv
 복숭아 향기 정말 달콤하다.,NC,raw/ego_utterances_d3.csv
 비 맞으면서 뛰니까 재밌다!,NC,raw/ego_utterances.csv
 이거 완전 신기해! 어떻게 한 거야?,NC,raw/ego_utterances.csv
@@ -55,9 +61,11 @@ text,label,source
 그 짐 무겁지? 내가 들어 줄게.,NP,raw/ego_utterances.csv
 길 미끄러우니까 천천히 걸어.,NP,raw/ego_utterances_d2.csv
 네가 편할 때 이야기해.,NP,raw/ego_utterances.csv
+발표 하느라 힘들었지? 좀 쉬어.,NP,raw/ego_utterances_n20261223-120134.csv
 아프면 꼭 병원 가 봐.,NP,raw/ego_utterances.csv
 약은 챙겨 먹었니?,NP,raw/ego_utterances.csv
 오늘 정말 고생 많았어.,NP,raw/ego_utterances.csv
+오래 걸려도 괜찮아. 천천히 해도 돼.,NP,raw/ego_utterances_n20261223-120134.csv
 지금까지 정말 잘 버텼어.,NP,raw/ego_utterances.csv
 혼자 끙끙 앓지 말고 같이 해결하자.,NP,raw/ego_utterances.csv
 그 말 한 번만 더 하면 아예 안 할 거야.,RC,raw/ego_utterances_d2.csv
