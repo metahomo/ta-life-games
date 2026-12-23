@@ -96,7 +96,11 @@
 | 확인 | `make verify` | 판·모델·데이터·DB 대조 | exit 1 | 손 |
 | 되돌리기 | `make rollback` | 앞 판 | — | 손 |
 
-순서: 데이터·모델을 바꿈 → camp-host 에서 `make pipeline` → `make approve` → `VERSION` 올려 push → 빌드 안에서 다시 학습·게이트·대조 → `deploy` ▶.
+**데이터가 바뀌었을 때는 한 줄이다:** `make data-release BY=<승인자> FILE=<새 문장 csv>` — 검사·학습·게이트·API 시험·승인 기록·판 올림·push 를 잇는다(`deploy/data-release.sh`). 어디서 실패해도 저장소를 시작 전으로 돌리고 운영은 건드리지 않는다. 그 뒤 사람이 `deploy` ▶ 를 누른다.
+시험(2026-12-23, 가짜 원격과 임시 MLflow 를 쓴 사본): 합격 → v16 push 까지 · 틀린 라벨 349개 → 게이트 탈락, 원상 복구 · 라벨 충돌 → 멈춤 · 바뀐 것 없음 → 아무 일도 안 함 · 커밋 안 한 코드 → 시작하지 않음. 합격 경로는 champion 을 옛 @v4 로 바꿔 놓고 봤다.
+알아둘 점: 멀쩡한 새 문장 6개를 더했더니 F1 이 0.878 → 0.864 로 내려 @v5 를 넘지 못하고 탈락했다. 시험 문장이 81개라 한두 문장 차이로 갈린다.
+
+손으로 할 때의 순서: 데이터·모델을 바꿈 → camp-host 에서 `make pipeline` → `make approve` → `VERSION` 올려 push → 빌드 안에서 다시 학습·게이트·대조 → `deploy` ▶.
 
 틀의 Dockerfile 과 다르게 둔 것:
 
