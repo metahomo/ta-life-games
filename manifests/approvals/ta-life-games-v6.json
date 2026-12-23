@@ -1,0 +1,20 @@
+{
+  "model_version": "ta-life-games@v6",
+  "action": "approve",
+  "approved_by": "pioneer7",
+  "approved_at": "2026-12-23T03:02:11Z",
+  "note": "시드 84문장(틀 28 × 3, seed 42)",
+  "previous_champion": "ta-life-games@v5",
+  "run_id": "ea3de5cbf0a04769874bd74b0c04e564",
+  "data_hash": "1a13787b",
+  "training_commit": "6208832",
+  "evaluation": {
+    "gate": "pass",
+    "f1": 0.8915404816025934,
+    "val_f1": 0.72715826472146,
+    "recent_f1": 1.0,
+    "champion_f1_at_gate": 0.878337046690013,
+    "p95_ms": 1.6352999955415726,
+    "report": "runs:/ea3de5cbf0a04769874bd74b0c04e564"
+  }
+}
