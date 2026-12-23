@@ -5,7 +5,7 @@
 #           api 이미지는 빌드 «안에서» make pipeline 을 돌린다(backend/Dockerfile train 단계). 게이트 미달이거나
 #           사람이 승인한 champion(models/champion.json)과 다른 모델이 나오면 빌드가 멈추고 이미지가 없다
 #   deploy → 계약 deploy.mode=manual — 사람이 GitLab 화면에서 ▶ 를 눌러야 돈다. rollout status 로 결과 확인
-#   smoke → 배포된 파드에서 /health 확인
+#   smoke → 배포된 파드에서 판·DB·예측 확인. deploy·smoke 가 실패하면 배포 직전 판으로 스스로 되돌린다(deploy/ci.sh)
 # 모델 승인은 camp-host 에서 make approve(기록 manifests/approvals) → champion.json 커밋. 파이프라인에서 누르는 것은 deploy 하나다
 # 필요한 GitLab 변수(한 번만): KUBECONFIG (File) = camp-host 에서 `abc-ci-kubeconfig` 출력
 
@@ -98,17 +98,18 @@ deploy:
     - VERSION=$(cat VERSION)
     - sed -i "s#\(pioneer7/ta-life-games-[a-z]*\):[A-Za-z0-9._-]*#\1:$VERSION#" k8s/api.yaml k8s/web.yaml
     - grep -n "image:" k8s/*.yaml
-    - kubectl -n "$NS" apply -f k8s/api.yaml -f k8s/web.yaml
-    - kubectl -n "$NS" annotate deploy/ta-life-games-api deploy/ta-life-games-web --overwrite kubernetes.io/change-cause="$VERSION $CI_COMMIT_SHORT_SHA"
-    - kubectl -n "$NS" rollout status deploy/ta-life-games-api --timeout=180s
-    - kubectl -n "$NS" rollout status deploy/ta-life-games-web --timeout=120s
+    # 새 파드가 준비되지 않으면 배포 직전 판으로 되돌리고 실패로 끝난다
+    - VERSION="$VERSION" sh deploy/ci.sh deploy
+  resource_group: production   # 두 배포가 겹치지 않게 한 번에 하나씩
+  artifacts:                   # smoke 가 실패했을 때 되돌아갈 판
+    paths: [deploy-prev.env]
+    expire_in: 1 week
 
 smoke:
   stage: smoke
   image: alpine/k8s:1.31.4
   needs: [deploy]
+  resource_group: production
   script:
-    - kubectl -n "$NS" get deploy,svc,pods -l part-of=ta-life-games -o wide
-    # 웹 파드 nginx → api Service 경로까지 본다(실제 손님 경로와 같다)
-    - kubectl -n "$NS" exec deploy/ta-life-games-web -- wget -qO- http://127.0.0.1:8080/api/health
-    - kubectl -n "$NS" exec deploy/ta-life-games-web -- wget -qO- http://ta-life-games-api:8000/health | grep -q '"status":"ok"'
+    # 판·DB·예측을 확인한다. 하나라도 틀리면 배포 직전 판으로 되돌리고 실패로 끝난다
+    - VERSION="$(cat VERSION)" sh deploy/ci.sh smoke

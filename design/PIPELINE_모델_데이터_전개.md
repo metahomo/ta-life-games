@@ -1,6 +1,6 @@
 # 모델·데이터·make pipeline 전개 — ta-life-games
 
-- 작성: 2026-12-23 · 운영 v13 · 준비 중 v14 기준 · 틀: 「모델_데이터_Make_pipeline_전개_템플릿」 0~9절
+- 작성: 2026-12-23 · 운영 v14 기준 · 틀: 「모델_데이터_Make_pipeline_전개_템플릿」 0~9절
 - «측정» = 스크립트가 계산한 값(명령을 함께 적음) · «기록» = `deploy/RELEASES.md` 에 남은 값 · «미확인» = 아직 근거가 없는 칸
 - 릴리스 한 줄 = 코드 sha + 데이터 해시 + MLflow run + 이미지 태그
 
@@ -57,9 +57,9 @@
 
 | 출처 | 방법 | 건수 | 라이선스 | 개인정보 |
 |---|---|---:|---|---|
-| `data/raw/ego_utterances.csv` | Claude Code 가 문장과 라벨을 함께 생성(합성) | 349 | 미확인 — 정해야 한다 | 실존 인물 정보 없음(기록) |
-| `data/raw/ego_utterances_d2.csv` | 위와 같음 | 84 | 미확인 — 정해야 한다 | 위와 같음 |
-| `data/raw/ego_utterances_d3.csv` | Claude Code(`claude-opus-5-6`)가 생성, 연구자가 확정 | 65 | 미확인 — 정해야 한다 | 위와 같음 |
+| `data/raw/ego_utterances.csv` | Claude Code 가 문장과 라벨을 함께 생성(합성) | 349 | CC BY 4.0 (`data/LICENSE.md`) | 실존 인물 정보 없음(기록) |
+| `data/raw/ego_utterances_d2.csv` | 위와 같음 | 84 | CC BY 4.0 (`data/LICENSE.md`) | 위와 같음 |
+| `data/raw/ego_utterances_d3.csv` | Claude Code(`claude-opus-5-6`)가 생성, 연구자가 확정 | 65 | CC BY 4.0 (`data/LICENSE.md`) | 위와 같음 |
 | `content/scenarios/*.yaml` | 게임 장면의 선택지 | 53 (중복 8 제거 뒤) | 이 프로젝트 | 없음 |
 
 - 합성 기록: 생성 도구 Claude Code(`claude-opus-5-5`), 2026-12-22. **생성 스크립트·시드·문장 틀이 없어 똑같이 다시 만들 수 없다.** 대신 파일을 커밋하고 파일별 해시를 `data/DATA.json` 의 `raw_files` 에 남긴다.
@@ -91,7 +91,8 @@
 | 승인 대조 | `make image-model` | models/ta-life-games.json | 승인된 champion 과 다르면 exit 1 → 이미지 없음 | build 안 |
 | 등록 | `make pipeline` 의 끝 | 등록 판(candidate) | 등록만 실패 | 손 (camp-host) |
 | 승인 | `make approve V= BY=` | champion.json·승인 기록 → 커밋 | 게이트 통과 기록이 없으면 거부 | 손 (사람) |
-| 배포 | GitLab `deploy` ▶ (예비 `make deploy V=`) | 새 파드 | 준비 안 되면 옛 파드 유지 | 사람 ▶ |
+| 배포 | GitLab `deploy` ▶ (예비 `make deploy V=`) | 새 파드 | 준비 안 되면 **배포 직전 판으로 자동 되돌리기** | 사람 ▶ |
+| 배포 뒤 확인 | GitLab `smoke` | 판·DB·예측 확인 | **배포 직전 판으로 자동 되돌리기** | 자동 |
 | 확인 | `make verify` | 판·모델·데이터·DB 대조 | exit 1 | 손 |
 | 되돌리기 | `make rollback` | 앞 판 | — | 손 |
 
@@ -104,7 +105,7 @@
 - **승인 대조를 더했다.** 빌드 안 MLflow 는 빌드와 함께 사라지므로, 사람이 승인한 판을 빌드가 그대로 재현했는지 시험 81문장의 확률로 확인한다(허용 차이 0.001).
 - **이미지 태그는 판 이름과 커밋 sha 두 개다.** 같은 판 이름으로 다른 커밋을 지으면 CI 가 멈춘다.
 
-확인(2026-12-23, Python 3.12, 복사되는 파일만으로 재현): 승인 전 → 멈춤 · 승인 후 → 통과(차이 0) · 게이트 미달(낱말 후보 0.728) → 멈춤. 실제 docker 빌드는 러너에서 처음 돈다.
+확인(2026-12-23, Python 3.12, 복사되는 파일만으로 재현): 승인 전 → 멈춤 · 승인 후 → 통과(차이 0) · 게이트 미달(낱말 후보 0.728) → 멈춤. 실제 docker 빌드도 파이프라인 #495 에서 통과했다.
 
 ## 6. Kubernetes 전개
 
@@ -117,7 +118,11 @@
 | tunnel: "on" | 웹 Service |
 | 교체 방식 | maxSurge 1 · maxUnavailable 0 · preStop 5초 |
 
-교체 중 확인: `deploy/probe.sh start <이름>` → 배포 → `deploy/probe.sh stop <이름>`, 비-200 이 0 이어야 한다.
+**자동 되돌리기(v15, `deploy/ci.sh`):** `deploy` 가 직전 revision 을 적어 두고, `deploy`·`smoke` 가 실패하면 그 판으로 돌아간 뒤 빨간 ✘ 로 끝난다. 교체 중 끊긴 요청 수도 `deploy` 로그에 남는다.
+시험(2026-12-23, 임시 Deployment `rbtest-*` 로 실제 클러스터에서): smoke 실패 → 직전 판 복귀 · 없는 이미지 → 직전 판 복귀 · 같은 판 재배포 뒤 실패 → 더 옛 판으로 가지 않음 · 옛 작업의 뒤늦은 실패 → 지금 판을 건드리지 않음. GitLab 러너에서의 되돌리기는 아직 겪지 않았다. 훈련은 파이프라인 변수 `DRILL=smoke-fail`.
+남은 약점: api·web 파드가 하나씩이라 갑자기 죽으면 다시 뜰 때까지 멈춘다. 배포 작업을 중간에 취소하면 되돌리기도 돌지 않는다.
+
+손으로 잴 때: `deploy/probe.sh start <이름>` → 배포 → `deploy/probe.sh stop <이름>`, 비-200 이 0 이어야 한다.
 `make rollback` 은 DB 스키마·MLflow champion·Secret 을 되돌리지 않는다. 모델을 함께 되돌렸으면 `make rollback-model V= BY=` 로 맞춘다.
 
 ## 7. 릴리스 기록 R1~R5 (기록)
@@ -132,7 +137,7 @@
 | R4 탈락 ② | 낱말 단위 | 969a1c6 | 24808a19 | e5f23a92 | — | ✘ 0.572 | 미배포 |
 | R4 탈락 ③ | lr, 학습+검증으로 재학습 | f877ced-dirty | 24808a19 | 2e16d798 | — | ✘ 0.903 | 미배포 |
 | R5 | 장애(모델 경로 오류) → undo | — | — | — | v6 복귀 | — | 복귀, 비-200 0/225 |
-| 이후 | 데이터: 라벨 90개 정정 + 65문장, 모델 LR | 7f441ee | 8c63a8eb | 3f2cc743 → @v5(승인 pioneer7) | v14 | 통과 0.878 (champion @v4 0.719) | 준비 중 |
+| 이후 | 데이터: 라벨 90개 정정 + 65문장, 모델 LR | 7f441ee | 8c63a8eb | 3f2cc743 → @v5(승인 pioneer7) | v14 | 통과 0.878 (champion @v4 0.719) | 배포 |
 
 v3~v6 은 릴리스 폴더로 배포한 판이라 GitLab 이미지가 없다. 이후 v12 부터의 기록은 `deploy/RELEASES.md` 에 있다.
 
@@ -143,10 +148,10 @@ v3~v6 은 릴리스 폴더로 배포한 판이라 GitLab 이미지가 없다. �
 | ① 코드 | API 시험 37건 · 파이프라인 시험 8건(`make test-ml`) · `/health` 200 | ✔ |
 | ② 데이터 | 파일별 sha256 8자·라벨 분포(`data/DATA.json`) · TEST_HASH 4ddaeebb | ✔ |
 | ③ 학습 | MLflow run 3f2cc743(@v5) · data_hash 태그 · 전처리와 모델이 한 파일 | ✔ 승인 기록 `manifests/approvals/` |
-| ④ 이미지 | v13 · 파이프라인 #485: test·ct·approve·build·deploy·smoke(#1565) 모두 통과 · api 280MB | ✔ |
+| ④ 이미지 | v14 · 파이프라인 #495: test·build(안에서 make pipeline)·deploy·smoke 모두 통과(연구자가 화면에서 확인) · api 280MB(v13 측정) | ✔ |
 | ⑤ 운영 | rollout·undo 성공(R5) · 교체 중 실패 0(R2~R5, v7, v11) · `make verify` 모두 ✔ | ✔ v12·v13 교체 중에는 재지 않음 |
 
-**아직 빈 칸:** 합성 문장 라이선스(3절) · v14 배포(7절) · NC·FC 밖의 라벨 검토(4절).
+**빈 칸 없음.** NC·FC 밖의 라벨 검토는 하지 않기로 했다(2026-12-23 연구자 결정 — 이 프로젝트는 내용보다 파이프라인과 운영이 끊기지 않는 것을 본다). 그 라벨은 AI 가 붙인 그대로다.
 
 읽을 때 주의: @v5 의 0.878 은 낙관적인 값이다. 같은 데이터로 5겹 교차검증을 5번 하면 0.780(±0.035)이고, 학습에 쓰지 않은 새 문장 11개 중에서는 5개만 맞혔다. 시험 문장에 NC 4개, FC 5개뿐이라 두 유형의 점수는 불안정하다.
 

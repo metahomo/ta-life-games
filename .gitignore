@@ -16,3 +16,4 @@ models/*
 __pycache__/
 *.pyc
 design/CICDCT_MLOps_*.md
+deploy-prev.env
