@@ -80,6 +80,11 @@ describe('인증', () => {
     expect((await call(t.app, r, 'PUT', `/api/users/${me.id}`, { role: 'writer' })).json().code).toBe('SELF_LOCKOUT');
     expect((await call(t.app, r, 'PUT', `/api/users/${me.id}`, { active: false })).json().code).toBe('SELF_LOCKOUT');
   });
+  it('운영 주체는 연구자의 권한을 모두 갖고 실습도 한다(마이그레이션 007)', async () => {
+    const of = async (u: string) => (await call(t.app, await login(t.app, u), 'GET', '/api/auth/me')).json().user.perms as string[];
+    const [op, r] = [await of('operator'), await of('researcher')];
+    expect([...op].sort()).toEqual([...r, 'play', 'review.self', 'consent.self'].sort());
+  });
   it('operator 도 역할을 바꾼다. 바꾼 역할은 다음 요청부터 반영', async () => {
     const op = await login(t.app, 'operator');
     const ins = await login(t.app, 'instructor2');

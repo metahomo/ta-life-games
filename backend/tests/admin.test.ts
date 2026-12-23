@@ -83,19 +83,22 @@ describe('관리자', () => {
     expect(g2.rows.every((x: any) => x.blocked)).toBe(true);
     await call(t.app, op, 'PUT', '/api/policies/group_min_size', { value: '3' });
   });
-  it('연구자는 G0·G1·G6·G8 을 풀고, 학습자의 G9 는 풀지 못한다(FR-004 개정)', async () => {
+  it('연구자·운영 주체는 관리자 게이트를 모두 풀고, 학습자·시스템 게이트는 풀지 못한다(FR-004 개정)', async () => {
     const r = await login(t.app, 'researcher');
     const mk = async (c: string) => (await t.db.exec("INSERT INTO gate_event (gate_code, target_table, target_id, occurred_at) VALUES (?,'probe',1,NOW())", [c])).insertId;
-    for (const c of ['G0', 'G1', 'G6', 'G8']) {
-      const id = await mk(c);
-      expect((await call(t.app, r, 'POST', `/api/gates/${id}/clear`)).statusCode, c).toBe(200);
-      expect((await t.db.one('SELECT released_by_role x FROM gate_event WHERE gate_event_id = ?', [id])).x).toBe('researcher');
-    }
-    for (const c of ['G2', 'G3', 'G5', 'G9']) {
-      const id = await mk(c);
-      expect((await call(t.app, r, 'POST', `/api/gates/${id}/clear`)).statusCode, c).toBe(403);
-      await expect(t.db.exec("UPDATE gate_event SET released_at = NOW(), released_by_role = 'researcher' WHERE gate_event_id = ?", [id])).rejects.toMatchObject({ code: 'CONSTRAINT' });
-      await t.db.exec('DELETE FROM gate_event WHERE gate_event_id = ?', [id]);
+    for (const role of ['researcher', 'operator']) {
+      const who = await login(t.app, role);
+      for (const c of ['G0', 'G1', 'G4', 'G6', 'G7', 'G8']) {
+        const id = await mk(c);
+        expect((await call(t.app, who, 'POST', `/api/gates/${id}/clear`)).statusCode, c).toBe(200);
+        expect((await t.db.one('SELECT released_by_role x FROM gate_event WHERE gate_event_id = ?', [id])).x).toBe(role);
+      }
+      for (const c of ['G2', 'G3', 'G5', 'G9']) {
+        const id = await mk(c);
+        expect((await call(t.app, who, 'POST', `/api/gates/${id}/clear`)).statusCode, c).toBe(403);
+        await expect(t.db.exec("UPDATE gate_event SET released_at = NOW(), released_by_role = ? WHERE gate_event_id = ?", [role, id])).rejects.toMatchObject({ code: 'CONSTRAINT' });
+        await t.db.exec('DELETE FROM gate_event WHERE gate_event_id = ?', [id]);
+      }
     }
     // 위기 재개: 누가 풀었는지 그대로 남는다
     const st = await t.db.one('SELECT stop_log_id, session_id FROM stop_log WHERE resolution IS NULL LIMIT 1');

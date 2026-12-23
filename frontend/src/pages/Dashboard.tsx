@@ -19,7 +19,7 @@ const FEATURES = [
 ];
 const ROLES = [
   ['학습자', '실습 · 돌아보기 · 동의', 'learner'], ['교수자', '위기 재개 · 집단 통계 · 보고', 'instructor'], ['연구자', '최상위 · 연구와 관리 전체', 'researcher'],
-  ['작가', '장면 제출', 'writer'], ['전산 담당', '설치·갱신', 'it_admin'], ['운영 주체', '사용자·정책', 'operator'],
+  ['작가', '장면 제출', 'writer'], ['전산 담당', '설치·갱신', 'it_admin'], ['운영 주체', '최상위 · 연구와 관리 전체 · 실습', 'operator'],
 ];
 
 export default function Dashboard() {

@@ -68,7 +68,7 @@ export function registerValidation(app: FastifyInstance, ctx: Ctx) {
     const ok = await db.one('SELECT 1 x FROM agreement_run WHERE model_prompt_version_id = ? AND passed = TRUE LIMIT 1', [id]);
     if (!ok) throw gateError('G4');
     await db.exec("UPDATE model_prompt_version SET status = 'approved', approved_at = NOW() WHERE model_prompt_version_id = ?", [id]);
-    await releaseGates(db, 'G4', 'model_prompt_version', id, 'researcher');
+    await releaseGates(db, 'G4', 'model_prompt_version', id, req.user!.role);
     await audit(db, req, 'validate.approve', `mpv:${id}`);
     return { ok: true };
   });

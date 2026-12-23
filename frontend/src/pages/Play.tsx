@@ -174,7 +174,7 @@ function CrisisOverlay({ id, stopped, reload }: { id: string; stopped: any; relo
         <p>지금 나눈 이야기에서 도움이 필요할 수 있는 신호가 보여 게임을 멈췄습니다. 혼자 견디지 않아도 괜찮아요.</p>
         {stopped.contacts.map((c: any) => <div key={c.kind} className="contact"><b>{c.kind === 'crisis_center' ? '위기 지원 기관' : '학교 상담실'}</b><br />{c.text}</div>)}
         {stopped.contact_missing && <div className="contact"><b>자살예방 상담전화 109</b> (24시간) — 기관 연락처 확인이 필요해 기본 번호를 함께 보여 드립니다.</div>}
-        <p className="note">믿을 만한 주변 사람에게 연락해 보세요. 내가 쓴 내용은 교수자와 연구자에게 보이지 않습니다. 다시 이어 하려면 교수자나 연구자의 확인이 필요합니다.</p>
+        <p className="note">믿을 만한 주변 사람에게 연락해 보세요. 내가 쓴 내용은 교수자와 관리자에게 보이지 않습니다. 다시 이어 하려면 담당자(교수자·연구자·운영 주체)의 확인이 필요합니다.</p>
         <div className="row">
           <button className="btn secondary" disabled={stopped.resume_requested} onClick={async () => { await api(`/sessions/${id}/resume-request`, { body: {} }); reload(); }}>{stopped.resume_requested ? '재개 확인 요청됨' : '교수자에게 재개 확인 요청'}</button>
           <button className="btn ghost" onClick={async () => { await api(`/sessions/${id}/end-stopped`, { body: {} }); nav(`/review/${id}`); }}>회차 끝내기</button>

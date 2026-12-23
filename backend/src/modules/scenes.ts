@@ -79,7 +79,7 @@ export function registerScenes(app: FastifyInstance, ctx: Ctx) {
       await t.exec(`UPDATE scenario_version SET status = ?, bundle_version = ? WHERE scenario_version_id = ?`,
         [b.decision, b.decision === 'approved' ? `bundle-${new Date().getFullYear()}.next` : null, sub.scenario_version_id]);
     });
-    if (b.decision === 'approved') await releaseGates(db, 'G7', 'submission', id, 'researcher');
+    if (b.decision === 'approved') await releaseGates(db, 'G7', 'submission', id, req.user!.role);
     await audit(db, req, `scene.${b.decision}`, `submission:${id}${sub.submitted_by === req.user!.id ? ' (본인 제출)' : ''}`);
     return { ok: true };
   });

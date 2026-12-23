@@ -61,7 +61,7 @@ function Inner() {
         renderItem={(s: any) => { const [t, k] = ST[s.status] ?? [s.status, 'gray']; return <><div className="t">{s.title} {s.degree}도 · {s.version_label} <span className={`tag ${k}`}>{t}</span>{s.failed > 0 && <span className="tag no">G6</span>}</div><div className="s">{s.file_name} · {day(s.submitted_at)}</div></>; }}
         renderDetail={(s: any) => <>
           <h2 style={{ marginTop: 0 }}>{s.title} {s.degree}도 · {s.version_label}</h2>
-          {s.failed > 0 && <GateBlock code="G6" reason="형식 검사 실패 항목이 있어 감수를 요청할 수 없습니다. 고쳐서 다시 제출하세요." releaser="작가·연구자" />}
+          {s.failed > 0 && <GateBlock code="G6" reason="형식 검사 실패 항목이 있어 감수를 요청할 수 없습니다. 고쳐서 다시 제출하세요." releaser="작가·연구자·운영 주체" />}
           {s.checks.map((c: any) => <div key={c.field} className="row" style={{ alignItems: 'flex-start', marginBottom: 6 }}><span className={`tag ${c.passed ? 'ok' : 'no'}`}>{FIELD[c.field]}</span><span className="note">{c.message ?? '문제 없음'}</span></div>)}
           {s.decision && <div className={s.decision === 'approved' ? 'okmsg' : 'err'}>감수 결과: {s.decision === 'approved' ? '승인' : `반려 — ${s.reason}`}</div>}
           {s.review_requested_at ? <p className="note">감수 요청 {day(s.review_requested_at)} · 출처: {s.source_note}</p> : s.failed === 0 && <div className="card"><h3>감수 요청 — 자기 점검</h3>
