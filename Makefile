@@ -5,6 +5,7 @@
 #   make champion-file                            지금 champion 모델 파일만 models/ 로(코드만 바뀐 판)
 #   make image-model   (이미지 빌드 안에서만) 학습한 모델이 승인된 champion 과 같은지 보고 models/ 로 내보냄
 #   make baseline   기준선 B0·누수 점검(읽기만)      make test-ml   게이트·데이터 규칙 시험
+#   make seed-data   문장 틀(data/seed/templates.yaml)로 시드 문장 만들기 — 같은 seed 면 늘 같은 결과
 #   make data-release BY=<승인자> [FILE=<csv>]   데이터가 바뀌면 학습→게이트→승인→판 올림→push 를 한 번에(배포는 GitLab deploy ▶)
 #   make verify     운영 확인: 판·모델·데이터 해시·DB(읽기만)
 #   make deploy V=<판>    러너가 지은 이미지로 api·web 교체(평소에는 GitLab deploy ▶ 를 쓴다)
@@ -19,7 +20,7 @@ MLFLOW_HOME ?= $(HOME)/ta-life-games-mlflow
 NS ?= pioneer7
 URL ?= https://p7.axcamp.com
 
-.PHONY: data-release image-model baseline test-ml verify deploy rollback
+.PHONY: seed-data data-release image-model baseline test-ml verify deploy rollback
 .PHONY: pipeline prepare select train evaluate register approve rollback-model champion-file mlflow
 pipeline: prepare select train evaluate register
 
@@ -48,6 +49,8 @@ baseline:
 	cd ml && $(PY) baseline.py
 test-ml:
 	cd ml && $(PY) -m unittest -q test_ml
+seed-data:
+	cd ml && $(PY) gen_synth.py
 data-release:
 	@BY="$(BY)" FILE="$(FILE)" NOTE="$(NOTE)" PUSH="$(or $(PUSH),1)" bash deploy/data-release.sh
 verify:

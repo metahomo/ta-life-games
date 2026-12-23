@@ -1,0 +1,441 @@
+{
+ "generator": "ml/gen_synth.py",
+ "seed": 42,
+ "templates": 28,
+ "n": 84,
+ "labels": {
+  "CP": 12,
+  "NP": 12,
+  "A": 12,
+  "FC": 12,
+  "NC": 12,
+  "AC": 12,
+  "RC": 12
+ },
+ "templates_sha8": "5d52a621",
+ "seed_sha8": "654c4fcc",
+ "license": "CC BY 4.0",
+ "synthetic": true,
+ "rows": [
+  {
+   "text": "정리도 제대로 안 하면 어떡하니?",
+   "label": "CP",
+   "template": "CP1"
+  },
+  {
+   "text": "청소도 제대로 안 하면 어떡하니?",
+   "label": "CP",
+   "template": "CP1"
+  },
+  {
+   "text": "확인도 제대로 안 하면 어떡하니?",
+   "label": "CP",
+   "template": "CP1"
+  },
+  {
+   "text": "모임에 늦지 말라고 몇 번을 말했어.",
+   "label": "CP",
+   "template": "CP2"
+  },
+  {
+   "text": "회의에 늦지 말라고 몇 번을 말했어.",
+   "label": "CP",
+   "template": "CP2"
+  },
+  {
+   "text": "약속에 늦지 말라고 몇 번을 말했어.",
+   "label": "CP",
+   "template": "CP2"
+  },
+  {
+   "text": "설명은 그렇게 하는 게 아니야.",
+   "label": "CP",
+   "template": "CP3"
+  },
+  {
+   "text": "부탁은 그렇게 하는 게 아니야.",
+   "label": "CP",
+   "template": "CP3"
+  },
+  {
+   "text": "운전은 그렇게 하는 게 아니야.",
+   "label": "CP",
+   "template": "CP3"
+  },
+  {
+   "text": "거짓말로 넘기는 건 잘못된 거야.",
+   "label": "CP",
+   "template": "CP4"
+  },
+  {
+   "text": "남 탓만 하는 건 잘못된 거야.",
+   "label": "CP",
+   "template": "CP4"
+  },
+  {
+   "text": "새치기하는 건 잘못된 거야.",
+   "label": "CP",
+   "template": "CP4"
+  },
+  {
+   "text": "발표 하느라 힘들었지? 좀 쉬어.",
+   "label": "NP",
+   "template": "NP1"
+  },
+  {
+   "text": "이사 하느라 힘들었지? 좀 쉬어.",
+   "label": "NP",
+   "template": "NP1"
+  },
+  {
+   "text": "야근 하느라 힘들었지? 좀 쉬어.",
+   "label": "NP",
+   "template": "NP1"
+  },
+  {
+   "text": "간식 챙겨 뒀으니까 가져가.",
+   "label": "NP",
+   "template": "NP2"
+  },
+  {
+   "text": "장갑 챙겨 뒀으니까 가져가.",
+   "label": "NP",
+   "template": "NP2"
+  },
+  {
+   "text": "감기약 챙겨 뒀으니까 가져가.",
+   "label": "NP",
+   "template": "NP2"
+  },
+  {
+   "text": "첫 출근이 걱정되면 내가 같이 가 줄게.",
+   "label": "NP",
+   "template": "NP3"
+  },
+  {
+   "text": "면접이 걱정되면 내가 같이 가 줄게.",
+   "label": "NP",
+   "template": "NP3"
+  },
+  {
+   "text": "병원이 걱정되면 내가 같이 가 줄게.",
+   "label": "NP",
+   "template": "NP3"
+  },
+  {
+   "text": "오래 걸려도 괜찮아. 천천히 해도 돼.",
+   "label": "NP",
+   "template": "NP4"
+  },
+  {
+   "text": "잠깐 쉬어도 괜찮아. 천천히 해도 돼.",
+   "label": "NP",
+   "template": "NP4"
+  },
+  {
+   "text": "서툴러도 괜찮아. 천천히 해도 돼.",
+   "label": "NP",
+   "template": "NP4"
+  },
+  {
+   "text": "할 일을 표로 정리해 볼까요?",
+   "label": "A",
+   "template": "A1"
+  },
+  {
+   "text": "참석 인원을 표로 정리해 볼까요?",
+   "label": "A",
+   "template": "A1"
+  },
+  {
+   "text": "예산을 표로 정리해 볼까요?",
+   "label": "A",
+   "template": "A1"
+  },
+  {
+   "text": "번역은 언제까지 끝내야 하나요?",
+   "label": "A",
+   "template": "A2"
+  },
+  {
+   "text": "예약은 언제까지 끝내야 하나요?",
+   "label": "A",
+   "template": "A2"
+  },
+  {
+   "text": "점검은 언제까지 끝내야 하나요?",
+   "label": "A",
+   "template": "A2"
+  },
+  {
+   "text": "거리 기준으로 두 방법을 비교해 봅시다.",
+   "label": "A",
+   "template": "A3"
+  },
+  {
+   "text": "비용 기준으로 두 방법을 비교해 봅시다.",
+   "label": "A",
+   "template": "A3"
+  },
+  {
+   "text": "걸리는 시간 기준으로 두 방법을 비교해 봅시다.",
+   "label": "A",
+   "template": "A3"
+  },
+  {
+   "text": "고장의 원인이 무엇인지 기록을 확인해 보겠습니다.",
+   "label": "A",
+   "template": "A4"
+  },
+  {
+   "text": "차이의 원인이 무엇인지 기록을 확인해 보겠습니다.",
+   "label": "A",
+   "template": "A4"
+  },
+  {
+   "text": "누락의 원인이 무엇인지 기록을 확인해 보겠습니다.",
+   "label": "A",
+   "template": "A4"
+  },
+  {
+   "text": "우리 낚시 하러 가자!",
+   "label": "FC",
+   "template": "FC1"
+  },
+  {
+   "text": "우리 별 구경 하러 가자!",
+   "label": "FC",
+   "template": "FC1"
+  },
+  {
+   "text": "우리 물놀이 하러 가자!",
+   "label": "FC",
+   "template": "FC1"
+  },
+  {
+   "text": "나 케이블카를 타 보고 싶어!",
+   "label": "FC",
+   "template": "FC2"
+  },
+  {
+   "text": "나 돛단배를 타 보고 싶어!",
+   "label": "FC",
+   "template": "FC2"
+  },
+  {
+   "text": "나 조랑말을 타 보고 싶어!",
+   "label": "FC",
+   "template": "FC2"
+  },
+  {
+   "text": "오늘은 옥수수 실컷 먹을래!",
+   "label": "FC",
+   "template": "FC3"
+  },
+  {
+   "text": "오늘은 딸기 케이크 실컷 먹을래!",
+   "label": "FC",
+   "template": "FC3"
+  },
+  {
+   "text": "오늘은 마라탕 실컷 먹을래!",
+   "label": "FC",
+   "template": "FC3"
+  },
+  {
+   "text": "모래성 놀이 같이 할래?",
+   "label": "FC",
+   "template": "FC4"
+  },
+  {
+   "text": "그림자 놀이 같이 할래?",
+   "label": "FC",
+   "template": "FC4"
+  },
+  {
+   "text": "역할 놀이 같이 할래?",
+   "label": "FC",
+   "template": "FC4"
+  },
+  {
+   "text": "우와, 고래가 진짜 크다!",
+   "label": "NC",
+   "template": "NC1"
+  },
+  {
+   "text": "우와, 무지개가 진짜 크다!",
+   "label": "NC",
+   "template": "NC1"
+  },
+  {
+   "text": "우와, 눈사람이 진짜 크다!",
+   "label": "NC",
+   "template": "NC1"
+  },
+  {
+   "text": "폭죽 소리에 깜짝 놀랐어!",
+   "label": "NC",
+   "template": "NC2"
+  },
+  {
+   "text": "개 짖는 소리에 깜짝 놀랐어!",
+   "label": "NC",
+   "template": "NC2"
+  },
+  {
+   "text": "풍선 터지는 소리에 깜짝 놀랐어!",
+   "label": "NC",
+   "template": "NC2"
+  },
+  {
+   "text": "노을을 보니까 마음이 몽글몽글해.",
+   "label": "NC",
+   "template": "NC3"
+  },
+  {
+   "text": "첫눈을 보니까 마음이 몽글몽글해.",
+   "label": "NC",
+   "template": "NC3"
+  },
+  {
+   "text": "네 편지를 보니까 마음이 몽글몽글해.",
+   "label": "NC",
+   "template": "NC3"
+  },
+  {
+   "text": "그 나무가 없어져서 너무 슬퍼.",
+   "label": "NC",
+   "template": "NC4"
+  },
+  {
+   "text": "인형이 없어져서 너무 슬퍼.",
+   "label": "NC",
+   "template": "NC4"
+  },
+  {
+   "text": "아끼던 컵이 없어져서 너무 슬퍼.",
+   "label": "NC",
+   "template": "NC4"
+  },
+  {
+   "text": "네, 제출은 시키신 대로 하겠습니다.",
+   "label": "AC",
+   "template": "AC1"
+  },
+  {
+   "text": "네, 순서는 시키신 대로 하겠습니다.",
+   "label": "AC",
+   "template": "AC1"
+  },
+  {
+   "text": "네, 자리 배치는 시키신 대로 하겠습니다.",
+   "label": "AC",
+   "template": "AC1"
+  },
+  {
+   "text": "잊은 건 제 잘못이에요. 죄송해요.",
+   "label": "AC",
+   "template": "AC2"
+  },
+  {
+   "text": "놓친 건 제 잘못이에요. 죄송해요.",
+   "label": "AC",
+   "template": "AC2"
+  },
+  {
+   "text": "늦은 건 제 잘못이에요. 죄송해요.",
+   "label": "AC",
+   "template": "AC2"
+  },
+  {
+   "text": "역할을 정해 주시면 따를게요.",
+   "label": "AC",
+   "template": "AC3"
+  },
+  {
+   "text": "장소를 정해 주시면 따를게요.",
+   "label": "AC",
+   "template": "AC3"
+  },
+  {
+   "text": "날짜를 정해 주시면 따를게요.",
+   "label": "AC",
+   "template": "AC3"
+  },
+  {
+   "text": "저는 어디든 괜찮아요. 편하신 대로 하세요.",
+   "label": "AC",
+   "template": "AC4"
+  },
+  {
+   "text": "저는 언제든 괜찮아요. 편하신 대로 하세요.",
+   "label": "AC",
+   "template": "AC4"
+  },
+  {
+   "text": "저는 아무거나 괜찮아요. 편하신 대로 하세요.",
+   "label": "AC",
+   "template": "AC4"
+  },
+  {
+   "text": "연습 하기 싫어. 시키지 마.",
+   "label": "RC",
+   "template": "RC1"
+  },
+  {
+   "text": "설거지 하기 싫어. 시키지 마.",
+   "label": "RC",
+   "template": "RC1"
+  },
+  {
+   "text": "숙제 하기 싫어. 시키지 마.",
+   "label": "RC",
+   "template": "RC1"
+  },
+  {
+   "text": "내가 왜 사과를 해야 돼?",
+   "label": "RC",
+   "template": "RC2"
+  },
+  {
+   "text": "내가 왜 양보를 해야 돼?",
+   "label": "RC",
+   "template": "RC2"
+  },
+  {
+   "text": "내가 왜 뒷정리를 해야 돼?",
+   "label": "RC",
+   "template": "RC2"
+  },
+  {
+   "text": "주말 계획은 내 마음대로 할 거야.",
+   "label": "RC",
+   "template": "RC3"
+  },
+  {
+   "text": "점심 메뉴는 내 마음대로 할 거야.",
+   "label": "RC",
+   "template": "RC3"
+  },
+  {
+   "text": "머리 모양은 내 마음대로 할 거야.",
+   "label": "RC",
+   "template": "RC3"
+  },
+  {
+   "text": "쓸데없는 규칙은 안 지킬래.",
+   "label": "RC",
+   "template": "RC4"
+  },
+  {
+   "text": "그런 규칙은 안 지킬래.",
+   "label": "RC",
+   "template": "RC4"
+  },
+  {
+   "text": "이상한 규칙은 안 지킬래.",
+   "label": "RC",
+   "template": "RC4"
+  }
+ ]
+}

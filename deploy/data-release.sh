@@ -17,7 +17,7 @@ say "1/6 시작 조건"
 git diff --cached --quiet || die "커밋하려고 올려 둔(staged) 변경이 있다 — 먼저 커밋한다"
 dirty=$(git diff --name-only -- . ':!data/raw' ':!data/review' ':!design' ':!deploy/RELEASES.md'); [ -z "$dirty" ] || die "커밋하지 않은 변경이 있다: $dirty"
 git fetch -q camp; [ -z "$(git log --oneline HEAD..camp/main)" ] || die "GitLab 이 더 앞서 있다 — git pull 먼저"
-[ -z "$(git log --oneline camp/main..HEAD)" ] || die "아직 push 하지 않은 커밋이 있다 — 먼저 push 한다"
+AHEAD=$(git log --oneline camp/main..HEAD); [ -z "$AHEAD" ] || { echo "  아직 push 하지 않은 커밋도 새 판에 함께 실린다:"; echo "$AHEAD" | sed "s/^/    /"; }
 BASE=$(git rev-parse HEAD); OLD_HASH=$(python3 -c "import json;print(json.load(open('data/DATA.json'))['data_hash'])")
 STATE=train; NEW=
 undo() { c=$?
@@ -28,7 +28,7 @@ undo() { c=$?
     echo "  데이터 원본은 그대로다. 고친 뒤 다시 실행한다."
   elif [ "$c" != 0 ]; then echo; echo "■ 승인까지 끝났고 그 뒤에서 멈췄다 — 운영은 그대로다. 위 오류를 고친 뒤 이어서 한다."; fi; }
 trap undo EXIT
-echo "✔ main · GitLab 과 같음 · 데이터 $OLD_HASH"
+echo "✔ main · 데이터 $OLD_HASH"
 
 say "2/6 데이터 검사와 나누기"
 if [ -n "$FILE" ]; then
