@@ -1,29 +1,29 @@
 {
   "train": {
-    "n": 456,
+    "n": 765,
     "labels": {
-      "A": 68,
-      "AC": 100,
-      "CP": 55,
-      "FC": 53,
-      "NC": 67,
-      "NP": 59,
-      "RC": 54
+      "A": 102,
+      "AC": 134,
+      "CP": 103,
+      "FC": 85,
+      "NC": 117,
+      "NP": 112,
+      "RC": 112
     },
-    "sha8": "8de9ea39"
+    "sha8": "819ffe70"
   },
   "val": {
-    "n": 80,
+    "n": 149,
     "labels": {
-      "A": 8,
-      "AC": 19,
-      "CP": 13,
-      "FC": 12,
-      "NC": 5,
-      "NP": 12,
-      "RC": 11
+      "A": 15,
+      "AC": 26,
+      "CP": 30,
+      "FC": 18,
+      "NC": 21,
+      "NP": 20,
+      "RC": 19
     },
-    "sha8": "65a179ea"
+    "sha8": "61021118"
   },
   "test": {
     "n": 81,
@@ -40,18 +40,18 @@
     "frozen": true
   },
   "recent": {
-    "n": 18,
+    "n": 39,
     "labels": {
-      "A": 3,
-      "AC": 4,
-      "CP": 3,
-      "FC": 2,
-      "NC": 3,
-      "NP": 1,
-      "RC": 2
+      "A": 2,
+      "AC": 3,
+      "CP": 8,
+      "FC": 4,
+      "NC": 7,
+      "NP": 9,
+      "RC": 6
     },
-    "sha8": "823761d4",
-    "source": "raw/ego_utterances_n20261223-120134.csv"
+    "sha8": "da295904",
+    "source": "raw/ego_utterances_n20261223-170738.csv"
   },
   "seed": 2612,
   "ratios": {
@@ -61,14 +61,16 @@
   },
   "duplicates_removed": 8,
   "sources": {
-    "raw": 582,
+    "raw": 981,
     "scene": 53
   },
   "raw_files": {
     "ego_utterances.csv": "47a64e00",
     "ego_utterances_d2.csv": "5b08b4d5",
     "ego_utterances_d3.csv": "bd63dba5",
-    "ego_utterances_n20261223-120134.csv": "654c4fcc"
+    "ego_utterances_d4.csv": "12425a4a",
+    "ego_utterances_n20261223-120134.csv": "654c4fcc",
+    "ego_utterances_n20261223-170738.csv": "897ac719"
   },
-  "data_hash": "1a13787b"
+  "data_hash": "ad63fed9"
 }

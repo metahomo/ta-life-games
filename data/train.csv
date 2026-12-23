@@ -1,22 +1,30 @@
 text,label,source
+거리 기준으로 두 방법을 비교해 봅시다.,A,raw/ego_utterances_n20261223-120134.csv
 걸리는 시간 기준으로 두 방법을 비교해 봅시다.,A,raw/ego_utterances_n20261223-120134.csv
 결과를 표로 정리해서 공유할게.,A,raw/ego_utterances.csv
+고장 난 시각이 몇 시쯤이었어요?,A,raw/ego_utterances_d4.csv
 고장의 원인이 무엇인지 기록을 확인해 보겠습니다.,A,raw/ego_utterances_n20261223-120134.csv
 "교수님 마음은 나도 몰라. 네가 할 수 있는 건 연락하는 거고, 그건 네가 정할 일이야.",A,scene/kick_me_d2
+그 결정을 하려면 어떤 정보가 더 필요해?,A,raw/ego_utterances_n20261223-170738.csv
 그 계획의 위험 요소는 뭐가 있을까?,A,raw/ego_utterances.csv
 그 말은 내가 이렇게 이해했는데 맞아?,A,raw/ego_utterances.csv
 그 방법을 썼을 때 비용은 얼마나 들어?,A,raw/ego_utterances_d2.csv
+그 부분은 잘 모르니까 알아보고 내일 답할게.,A,raw/ego_utterances_d4.csv
 그 부분은 확인이 필요하니까 알아보고 말해 줄게.,A,raw/ego_utterances.csv
 그 일이 끝나는 데 며칠 걸릴 것 같아?,A,raw/ego_utterances_d2.csv
+그 자료 출처가 어디인지 알 수 있을까요?,A,raw/ego_utterances_d4.csv
 그 자료는 어디에서 찾을 수 있을까?,A,raw/ego_utterances.csv
 그 제안의 근거를 설명해 줄 수 있어?,A,raw/ego_utterances.csv
 그건 사실이야 아니면 추측이야?,A,raw/ego_utterances.csv
 그럼 다음 회의에서 다시 논의하자.,A,raw/ego_utterances.csv
+기차는 6시 20분 출발이고 표는 두 장 있어.,A,raw/ego_utterances_d4.csv
 기한을 하루 늘릴 수 있는지 물어볼게.,A,raw/ego_utterances.csv
 나는 이렇게 생각하는데 너는 어때?,A,raw/ego_utterances.csv
 날씨를 확인하고 출발 시간을 정하자.,A,raw/ego_utterances.csv
+내 생각엔 가능성이 반반이야. 근거를 더 찾아보자.,A,raw/ego_utterances_d4.csv
 내가 이해한 게 맞는지 다시 확인해도 될까?,A,raw/ego_utterances_d2.csv
 내가 할 수 있는 부분과 없는 부분을 나눠 보자.,A,raw/ego_utterances.csv
+내가 화난 이유는 연락이 없어서였어. 너는 어떤 상황이었어?,A,raw/ego_utterances_n20261223-170738.csv
 내일 오전까지 초안을 보내 줄 수 있어?,A,raw/ego_utterances.csv
 네 생각은 어떤지 듣고 싶어.,A,raw/ego_utterances.csv
 네가 말한 내용을 요약해 볼게.,A,raw/ego_utterances.csv
@@ -24,6 +32,8 @@ text,label,source
 다른 대안도 하나 더 생각해 보자.,A,raw/ego_utterances.csv
 달라지는 게 없다고 느끼는군요. 그 느낌을 오늘 이야기의 시작으로 삼아 봐요.,A,scene/yes_but_d2
 담당자에게 메일로 확인해 볼게.,A,raw/ego_utterances.csv
+"도움이 필요한 건 발표야, 자료 정리야?",A,raw/ego_utterances_d4.csv
+두 의견을 표로 놓고 비교해 볼까요?,A,raw/ego_utterances_n20261223-170738.csv
 말씀하신 단위는 오늘 오전 중에 고쳐서 다시 드리겠습니다.,A,scene/now_i_got_you_d1
 "맞아, 네 사정은 네가 제일 잘 알지. 정해지면 이사 도울게.",A,scene/yes_but_d1
 맞아. 네 사정은 네가 제일 잘 알지. 정해지면 이사 도울게.,A,raw/ego_utterances.csv
@@ -37,25 +47,46 @@ text,label,source
 배송은 보통 이틀 정도 걸려.,A,raw/ego_utterances.csv
 버스는 10분 뒤에 도착해.,A,raw/ego_utterances.csv
 번역은 언제까지 끝내야 하나요?,A,raw/ego_utterances_n20261223-120134.csv
+병원은 여섯 시까지 접수를 받아요.,A,raw/ego_utterances_n20261223-170738.csv
+비가 올 확률이 70퍼센트래. 실내로 바꿀까?,A,raw/ego_utterances_d4.csv
 비슷한 사례가 있었는지 찾아볼게.,A,raw/ego_utterances.csv
 비용과 시간을 비교해서 결정하자.,A,raw/ego_utterances.csv
+비용은 반씩 부담하는 걸로 할까?,A,raw/ego_utterances_d4.csv
+서로 생각이 다르다는 건 확인했네. 다음은 뭘 정할까?,A,raw/ego_utterances_d4.csv
 서로 원하는 게 다른 것 같은데 각자 정리해서 말해 보자.,A,raw/ego_utterances_d2.csv
+서류는 신분증하고 신청서 두 가지가 필요합니다.,A,raw/ego_utterances_d4.csv
 서운하셨던 마음 알겠어요. 그 이야기는 밥 먹고 둘이 천천히 해요.,A,scene/now_i_got_you_d2
+설명서에는 전원을 먼저 끄라고 나와 있어.,A,raw/ego_utterances_d4.csv
+설문 응답이 40개라서 결론을 내기엔 부족해요.,A,raw/ego_utterances_d4.csv
 실험 결과를 보고 결정하자.,A,raw/ego_utterances.csv
+어느 단계에서 오류가 났는지 순서대로 보자.,A,raw/ego_utterances_d4.csv
 어떤 조건 때문에 어려운지 먼저 들어 볼게.,A,raw/ego_utterances.csv
+어제 통화한 내용은 메일에 적어 두었습니다.,A,raw/ego_utterances_d4.csv
+어제와 오늘 온도 차이는 7도입니다.,A,raw/ego_utterances_n20261223-170738.csv
 여러 방법을 이미 해 봤구나. 너는 지금 뭘 해 보고 싶어?,A,raw/ego_utterances.csv
 예산을 표로 정리해 볼까요?,A,raw/ego_utterances_n20261223-120134.csv
 예약은 언제까지 끝내야 하나요?,A,raw/ego_utterances_n20261223-120134.csv
+오늘 처리할 일은 네 건이고 두 건이 남았습니다.,A,raw/ego_utterances_d4.csv
 오늘 할 일을 목록으로 만들어 보자.,A,raw/ego_utterances.csv
 오늘 회의 내용을 기록해 둘게.,A,raw/ego_utterances.csv
 우리가 같은 이야기를 반복하고 있는 것 같아. 잠깐 정리해 볼까?,A,raw/ego_utterances_d2.csv
+"우리가 정할 건 날짜와 장소, 두 가지야.",A,raw/ego_utterances_d4.csv
+우선 급한 것과 중요한 것을 구분해 보자.,A,raw/ego_utterances_d4.csv
 우선순위를 정하고 하나씩 처리하자.,A,raw/ego_utterances.csv
+월세와 관리비를 합치면 한 달에 65만 원이야.,A,raw/ego_utterances_d4.csv
 이 길로 가면 15분 정도 걸려.,A,raw/ego_utterances.csv
+이 방법이 안 되면 다른 방법은 뭐가 있을까?,A,raw/ego_utterances_d4.csv
+이 버튼을 길게 누르면 초기화돼요.,A,raw/ego_utterances_n20261223-170738.csv
 이 서류에는 서명이 두 곳 필요해.,A,raw/ego_utterances.csv
+이번 주는 일정이 찼어. 다음 주 수요일은 가능해.,A,raw/ego_utterances_d4.csv
 자료의 출처가 어디인지 알 수 있을까?,A,raw/ego_utterances_d2.csv
 전화 못 드린 건 맞아요. 이번 달엔 일요일 저녁마다 드릴게요.,A,scene/now_i_got_you_d2
+점검은 언제까지 끝내야 하나요?,A,raw/ego_utterances_n20261223-120134.csv
 정확한 숫자를 알려 주면 계산해 볼게.,A,raw/ego_utterances.csv
+제가 맡을 수 있는 건 여기까지입니다.,A,raw/ego_utterances_d4.csv
 제안을 하나 더 하기 전에 네 목표가 뭔지 확인하고 싶어.,A,raw/ego_utterances_d2.csv
+주문 번호를 알려 주시면 배송 상태를 확인하겠습니다.,A,raw/ego_utterances_d4.csv
+주차는 건물 뒤쪽에 할 수 있어.,A,raw/ego_utterances_d4.csv
 지금 가진 정보로는 판단하기 어려워.,A,raw/ego_utterances.csv
 지금 결정해야 하는 것과 나중에 해도 되는 것을 나눠 보자.,A,raw/ego_utterances_d2.csv
 지금 상황을 정리해 보면 세 가지 문제가 있어.,A,raw/ego_utterances.csv
@@ -65,11 +96,15 @@ text,label,source
 지금은 많이 지친 것 같아. 학과 상담실에 같이 가 볼 생각 있어?,A,scene/kick_me_d2
 차이의 원인이 무엇인지 기록을 확인해 보겠습니다.,A,raw/ego_utterances_n20261223-120134.csv
 참석 인원을 표로 정리해 볼까요?,A,raw/ego_utterances_n20261223-120134.csv
+처음 계획보다 사흘 늦어졌으니 일정을 조정합시다.,A,raw/ego_utterances_d4.csv
 출발 전에 준비물을 점검하자.,A,raw/ego_utterances.csv
 할 일을 표로 정리해 볼까요?,A,raw/ego_utterances_n20261223-120134.csv
+현재 재고는 서른 개이고 내일 스무 개가 더 들어옵니다.,A,raw/ego_utterances_n20261223-170738.csv
+회의실이 두 시부터 비니까 그때 시작하죠.,A,raw/ego_utterances_d4.csv
 가르쳐 주신 방법대로 해 볼게요.,AC,raw/ego_utterances.csv
 가르쳐 주신 순서 잊지 않을게요.,AC,raw/ego_utterances_d2.csv
 감사합니다. 덕분에 잘 배웠어요.,AC,raw/ego_utterances.csv
+거절을 못 해서 또 떠맡았어요.,AC,raw/ego_utterances_d4.csv
 거절하면 서운해할까 봐 그냥 알겠다고 했어.,AC,raw/ego_utterances_d2.csv
 괜히 나섰나 봐요. 미안해요.,AC,raw/ego_utterances.csv
 괜히 물어봤네요. 신경 쓰지 마세요.,AC,raw/ego_utterances.csv
@@ -80,8 +115,11 @@ text,label,source
 그러게요… 제가 생각이 짧았어요.,AC,raw/ego_utterances.csv
 기꺼이 도와드릴게요.,AC,raw/ego_utterances.csv
 기대에 맞게 열심히 하겠습니다.,AC,raw/ego_utterances.csv
+나 같은 사람을 누가 좋아하겠어.,AC,raw/ego_utterances_d4.csv
+나는 됐으니까 너희끼리 맛있게 먹어. 난 괜찮아.,AC,raw/ego_utterances_d4.csv
 날짜를 정해 주시면 따를게요.,AC,raw/ego_utterances_n20261223-120134.csv
 내가 괜히 끼어들었나 봐.,AC,raw/ego_utterances.csv
+내가 양보하면 되지 뭐. 싸우기 싫어.,AC,raw/ego_utterances_d4.csv
 네 그 규칙 꼭 지킬게요.,AC,raw/ego_utterances.csv
 네 그 방법 좋네요. 따라 해 볼게요.,AC,raw/ego_utterances.csv
 네 그렇게 하는 게 좋겠네요. 따를게요.,AC,raw/ego_utterances.csv
@@ -95,6 +133,7 @@ text,label,source
 네 선배님. 배울 게 많네요.,AC,raw/ego_utterances.csv
 네 순서 지켜서 발표할게요.,AC,raw/ego_utterances.csv
 네 알겠습니다. 말씀하신 대로 준비할게요.,AC,raw/ego_utterances.csv
+네 알겠습니다. 오늘 중으로 끝내 놓을게요.,AC,raw/ego_utterances_d4.csv
 네 약속 시간 꼭 지킬게요.,AC,raw/ego_utterances.csv
 네 오늘 배운 거 복습해 둘게요.,AC,raw/ego_utterances.csv
 네 제가 맡은 부분은 책임지고 할게요.,AC,raw/ego_utterances.csv
@@ -104,12 +143,21 @@ text,label,source
 네 팀 결정에 따를게요.,AC,raw/ego_utterances.csv
 네 회의 규칙에 맞춰 짧게 말할게요.,AC,raw/ego_utterances_d2.csv
 네 회의 전에 자료 꼭 읽어 둘게요.,AC,raw/ego_utterances.csv
+"네, 규정대로 작성해서 제출하겠습니다.",AC,raw/ego_utterances_d4.csv
+"네, 순서는 시키신 대로 하겠습니다.",AC,raw/ego_utterances_n20261223-120134.csv
+"네, 자리 배치는 시키신 대로 하겠습니다.",AC,raw/ego_utterances_n20261223-120134.csv
+"네, 지시하신 대로 두 부씩 뽑아 두겠습니다.",AC,raw/ego_utterances_n20261223-170738.csv
 네… 다 제 탓이에요.,AC,raw/ego_utterances.csv
 네… 시키시면 해야죠.,AC,raw/ego_utterances.csv
+"네네, 맞습니다. 제 생각이 짧았습니다.",AC,raw/ego_utterances_d4.csv
 놓친 건 제 잘못이에요. 죄송해요.,AC,raw/ego_utterances_n20261223-120134.csv
 눈치 보여서 아무 말도 못 하겠어요.,AC,raw/ego_utterances.csv
+늘 제가 문제인 것 같아요.,AC,raw/ego_utterances_d4.csv
+늦은 건 제 잘못이에요. 죄송해요.,AC,raw/ego_utterances_n20261223-120134.csv
+다들 남는다고 해서 저도 남았어요.,AC,raw/ego_utterances_n20261223-170738.csv
 다들 저를 싫어하는 것 같아요.,AC,raw/ego_utterances.csv
 다들 화난 것 같아서 아무 말도 못 하겠어.,AC,raw/ego_utterances_d2.csv
+다른 분들이 좋다고 하시면 저도 좋아요.,AC,raw/ego_utterances_d4.csv
 도와주셔서 고맙습니다. 다음엔 제가 도울게요.,AC,raw/ego_utterances.csv
 도움이 된다면 기쁘게 하겠습니다.,AC,raw/ego_utterances_d2.csv
 또 실수했네요. 저는 왜 이럴까요.,AC,raw/ego_utterances.csv
@@ -118,9 +166,13 @@ text,label,source
 미안해. 내가 좀 더 잘했어야 했는데.,AC,raw/ego_utterances.csv
 "미안해요, 제가 늘 이래요.",AC,scene/now_i_got_you_d2
 미안해요. 괜히 기대했나 봐요.,AC,raw/ego_utterances.csv
+부장님이 괜찮다고 하시면 그렇게 할게요.,AC,raw/ego_utterances_d4.csv
 불러 주셔서 감사해요. 열심히 돕겠습니다.,AC,raw/ego_utterances.csv
 불편을 드리지 않도록 조심할게요.,AC,raw/ego_utterances.csv
 불편하지 않으시게 조용히 다녀올게요.,AC,raw/ego_utterances_d2.csv
+사실은 가기 싫었는데 말을 못 했어.,AC,raw/ego_utterances_d4.csv
+선생님이 정해 주신 자리로 옮기겠습니다.,AC,raw/ego_utterances_n20261223-170738.csv
+실망하실까 봐 말씀 못 드렸어요.,AC,raw/ego_utterances_d4.csv
 실수할까 봐 손이 떨려요.,AC,raw/ego_utterances.csv
 아니에요… 제가 잘못 들은 거예요. 죄송해요.,AC,raw/ego_utterances_d2.csv
 아무도 제 말은 안 들어 줄 거예요.,AC,raw/ego_utterances.csv
@@ -130,24 +182,34 @@ text,label,source
 안전 수칙을 잘 지키겠습니다.,AC,raw/ego_utterances.csv
 알겠습니다. 친절하게 알려 주셔서 감사해요.,AC,raw/ego_utterances.csv
 양보할게요. 편하게 쓰세요.,AC,raw/ego_utterances.csv
+어머니가 하라고 하셔서 이 과를 골랐어요.,AC,raw/ego_utterances_d4.csv
 역할을 정해 주시면 따를게요.,AC,raw/ego_utterances_n20261223-120134.csv
+"예, 알려 주신 순서대로 다시 해 보겠습니다.",AC,raw/ego_utterances_d4.csv
 예의 바르게 행동할게요.,AC,raw/ego_utterances.csv
+원하시는 색으로 맞춰 드릴게요. 저는 상관없어요.,AC,raw/ego_utterances_d4.csv
 음… 그럴 수도 있지 뭐.,AC,scene/kick_me_d1
+이렇게 해도 되는지 허락받고 할게요.,AC,raw/ego_utterances_d4.csv
 잊은 건 제 잘못이에요. 죄송해요.,AC,raw/ego_utterances_n20261223-120134.csv
 저 같은 건 없어도 되잖아요.,AC,raw/ego_utterances_d2.csv
 저 같은 게 뭘 하겠어요.,AC,raw/ego_utterances.csv
 저 때문에 다들 고생하시는 것 같아요.,AC,raw/ego_utterances.csv
 저는 아무거나 괜찮아요. 편하신 대로 하세요.,AC,raw/ego_utterances_n20261223-120134.csv
 저는 어디든 괜찮아요. 편하신 대로 하세요.,AC,raw/ego_utterances_n20261223-120134.csv
+저는 언제든 괜찮아요. 편하신 대로 하세요.,AC,raw/ego_utterances_n20261223-120134.csv
 저는 원래 이런 사람이에요.,AC,raw/ego_utterances.csv
 저는 잘하는 게 하나도 없어요.,AC,raw/ego_utterances.csv
+저만 못 따라가는 것 같아서 죄송해요.,AC,raw/ego_utterances_d4.csv
 저한테 실망하셨죠?,AC,raw/ego_utterances.csv
+저한테 이런 자리는 과분한 것 같아요.,AC,raw/ego_utterances_n20261223-170738.csv
 정해진 대로 하는 게 맞죠. 그렇게 할게요.,AC,raw/ego_utterances.csv
 제 실수 때문에 다들 늦어진 거죠… 미안해요.,AC,raw/ego_utterances_d2.csv
 제 의견은 별로 중요하지 않아요.,AC,raw/ego_utterances.csv
+제가 끝자리에 앉을게요. 좋은 자리 앉으세요.,AC,raw/ego_utterances_d4.csv
+제가 너무 말이 많았죠? 이제 조용히 할게요.,AC,raw/ego_utterances_n20261223-170738.csv
 제가 눈치가 없었죠… 죄송해요.,AC,raw/ego_utterances.csv
 제가 말을 잘못했나 봐요… 없던 일로 해 주세요.,AC,raw/ego_utterances_d2.csv
 제가 말하면 분위기만 깨질 것 같아서요.,AC,raw/ego_utterances.csv
+제가 뭘 알겠어요. 그냥 따를게요.,AC,raw/ego_utterances_d4.csv
 제가 부족해서 그래요. 죄송합니다.,AC,raw/ego_utterances.csv
 제가 부족해서 죄송해요…,AC,scene/yes_but_d2
 제가 부탁드려도 될지 모르겠어요… 죄송해요.,AC,raw/ego_utterances.csv
@@ -159,10 +221,16 @@ text,label,source
 조언 고마워요. 그대로 해 볼게요.,AC,raw/ego_utterances.csv
 좋은 의견 감사합니다. 그렇게 해 보겠습니다.,AC,raw/ego_utterances.csv
 좋은 자리 양보해 드릴게요. 앉으세요.,AC,raw/ego_utterances_d2.csv
+죄송하지만 한 번만 더 여쭤봐도 될까요?,AC,raw/ego_utterances_d4.csv
 죄송합니다. 제가 다 책임질게요… 흑.,AC,raw/ego_utterances.csv
 죄송해요. 다시는 안 그럴게요. 정말이에요.,AC,raw/ego_utterances.csv
 죄송해요. 제가 또 폐를 끼쳤네요.,AC,raw/ego_utterances_d2.csv
 죄송해요… 제가 잘못했어요.,AC,raw/ego_utterances.csv
+차례가 올 때까지 조용히 기다리겠습니다.,AC,raw/ego_utterances_d4.csv
+챙겨 주신 대로 빠짐없이 적어 두겠습니다.,AC,raw/ego_utterances_d4.csv
+칭찬받을 만한 일은 아니에요. 운이 좋았어요.,AC,raw/ego_utterances_d4.csv
+폐를 끼쳐서 정말 면목이 없습니다.,AC,raw/ego_utterances_d4.csv
+혹시 불편하시면 바로 바꾸겠습니다.,AC,raw/ego_utterances_d4.csv
 혹시 제가 뭐 잘못한 거 있어요?,AC,raw/ego_utterances.csv
 혹시 제가 불편하게 해 드렸나요?,AC,raw/ego_utterances_d2.csv
 화났어? 내가 뭐 잘못했어?,AC,raw/ego_utterances.csv
@@ -170,30 +238,50 @@ text,label,source
 거짓말로 넘기는 건 잘못된 거야.,CP,raw/ego_utterances_n20261223-120134.csv
 거짓말하는 사람이랑은 일 못 해.,CP,raw/ego_utterances_d2.csv
 게으름 피우지 말고 빨리 해.,CP,raw/ego_utterances.csv
+게을러서 그래. 부지런한 사람은 다 해냈어.,CP,raw/ego_utterances_d4.csv
+공공장소에서는 목소리 낮추는 게 예의야.,CP,raw/ego_utterances_d4.csv
+공부 못하는 애들이 꼭 책상 탓을 하지.,CP,raw/ego_utterances_n20261223-170738.csv
 공부는 안 하고 맨날 휴대폰만 보네.,CP,raw/ego_utterances.csv
 규칙은 규칙이야. 예외는 없어.,CP,raw/ego_utterances.csv
 그 나이 먹고 아직도 그러니?,CP,raw/ego_utterances_d2.csv
+"그 돈이면 저축을 해야지, 또 옷을 샀어?",CP,raw/ego_utterances_d4.csv
+그 정도 노력도 안 하고 되길 바랐어?,CP,raw/ego_utterances_n20261223-170738.csv
 그 정도는 기본 아니야?,CP,raw/ego_utterances.csv
 그건 네 책임이야. 변명하지 마.,CP,raw/ego_utterances.csv
 그건 상식적으로 말이 안 되지.,CP,raw/ego_utterances.csv
 그건 틀렸어. 다시 해 와.,CP,raw/ego_utterances.csv
 그러다 큰일 난다고 몇 번을 말했니.,CP,raw/ego_utterances.csv
+그런 말버릇은 어디서 배웠어?,CP,raw/ego_utterances_n20261223-170738.csv
 그런 말은 함부로 하는 게 아니야.,CP,raw/ego_utterances.csv
+그런 옷차림으로 면접을 보겠다고?,CP,raw/ego_utterances_n20261223-170738.csv
+그렇게 먹으니까 살이 찌지.,CP,raw/ego_utterances_d4.csv
 그렇게 철이 없어서 어떡하니.,CP,raw/ego_utterances.csv
 그렇게 하면 다른 사람한테 피해를 주잖아.,CP,raw/ego_utterances.csv
 그렇게 하면 안 된다고 했지.,CP,raw/ego_utterances.csv
 그렇게 해서 되겠어?,CP,raw/ego_utterances.csv
+그렇게 흘리고 다니니까 맨날 잃어버리지.,CP,raw/ego_utterances_n20261223-170738.csv
 기본이 안 돼 있어.,CP,raw/ego_utterances.csv
+기한도 못 지키는 사람 말을 누가 믿어.,CP,raw/ego_utterances_d4.csv
 남 탓만 하는 건 잘못된 거야.,CP,raw/ego_utterances_n20261223-120134.csv
+남한테 신세 지고 살면 안 되는 거야.,CP,raw/ego_utterances_n20261223-170738.csv
 내 말대로 했으면 이런 일 없었잖아.,CP,raw/ego_utterances.csv
 너 같은 사람 때문에 질서가 무너지는 거야.,CP,raw/ego_utterances_d2.csv
 너 때문에 일이 다 꼬였잖아.,CP,raw/ego_utterances.csv
+너는 왜 끝까지 하는 게 하나도 없니.,CP,raw/ego_utterances_n20261223-170738.csv
 너는 항상 그런 식이더라.,CP,raw/ego_utterances.csv
+네 고집 때문에 여러 사람 고생한다.,CP,raw/ego_utterances_n20261223-170738.csv
+네 나이에 아직도 그걸 모르면 어떡하니.,CP,raw/ego_utterances_d4.csv
+네 동생 반만 닮아 봐라.,CP,raw/ego_utterances_n20261223-170738.csv
 네 잘못을 인정해.,CP,raw/ego_utterances.csv
+네가 먼저 사과해야지. 그게 도리야.,CP,raw/ego_utterances_n20261223-170738.csv
+네가 잘했으면 이런 일이 생겼겠니?,CP,raw/ego_utterances_n20261223-170738.csv
+네가 형이면 형답게 굴어야지.,CP,raw/ego_utterances_d4.csv
 누가 그렇게 하래?,CP,raw/ego_utterances.csv
 다음부터는 절대 그러지 마.,CP,raw/ego_utterances.csv
 도대체 생각이 있는 거야 없는 거야?,CP,raw/ego_utterances.csv
+돈 귀한 줄을 몰라.,CP,raw/ego_utterances_n20261223-170738.csv
 돈 문제는 칼같이 해야 하는 법이야.,CP,raw/ego_utterances_d2.csv
+또 까먹었어? 메모하라고 했잖아.,CP,raw/ego_utterances_n20261223-170738.csv
 또 실수했네. 조심 좀 해.,CP,raw/ego_utterances.csv
 또? 너 진짜 정신 좀 차려야겠다.,CP,scene/kick_me_d1
 똑바로 해. 한 번만 더 그러면 안 돼.,CP,raw/ego_utterances.csv
@@ -201,24 +289,52 @@ text,label,source
 모임에 늦지 말라고 몇 번을 말했어.,CP,raw/ego_utterances_n20261223-120134.csv
 "무시는 무슨, 네가 문제지.",CP,scene/kick_me_d1
 반성 좀 해야 할 것 같다.,CP,raw/ego_utterances.csv
+방 꼴이 이게 뭐니. 당장 치워.,CP,raw/ego_utterances_d4.csv
 본인의 성실성 문제라고 메모한다.,CP,scene/kick_me_d3
+부탁은 그렇게 하는 게 아니야.,CP,raw/ego_utterances_n20261223-120134.csv
+부하 직원이면 부하 직원답게 행동해.,CP,raw/ego_utterances_n20261223-170738.csv
+"사람 말을 끝까지 들어야지, 어디서 끊어.",CP,raw/ego_utterances_n20261223-170738.csv
 새치기하는 건 잘못된 거야.,CP,raw/ego_utterances_n20261223-120134.csv
+성적이 이 모양인데 놀 생각이 나?,CP,raw/ego_utterances_d4.csv
 세 번째면 네가 잘못한 거지. 그러니까 찍히지.,CP,scene/kick_me_d2
+쉬는 것도 할 일 다 한 사람이나 쉬는 거지.,CP,raw/ego_utterances_n20261223-170738.csv
+시간 아까운 줄 모르고 휴대폰만 붙들고 있네.,CP,raw/ego_utterances_n20261223-170738.csv
+시킨 것만 하고 끝이야? 알아서 더 했어야지.,CP,raw/ego_utterances_d4.csv
+신입이 벌써부터 칼퇴근이야?,CP,raw/ego_utterances_d4.csv
+신호 안 지키는 사람들은 혼 좀 나야 해.,CP,raw/ego_utterances_n20261223-170738.csv
+실력도 없으면서 불평만 많아.,CP,raw/ego_utterances_d4.csv
 쓸데없는 데 돈 쓰지 말라고 했잖아.,CP,raw/ego_utterances.csv
 아직도 그걸 몰라?,CP,raw/ego_utterances.csv
+애초에 그런 사람을 만난 네가 잘못이지.,CP,raw/ego_utterances_d4.csv
 약속에 늦지 말라고 몇 번을 말했어.,CP,raw/ego_utterances_n20261223-120134.csv
+어른 먼저 드시고 나서 숟가락 드는 거야.,CP,raw/ego_utterances_n20261223-170738.csv
 어른한테 그게 무슨 말버릇이야.,CP,raw/ego_utterances.csv
 어쩜 그렇게 생각이 짧아.,CP,raw/ego_utterances.csv
 왜 이렇게 늦었어? 시간 약속은 지켜야지.,CP,raw/ego_utterances.csv
+요령만 피우는 사람은 오래 못 가.,CP,raw/ego_utterances_n20261223-170738.csv
 운전은 그렇게 하는 게 아니야.,CP,raw/ego_utterances_n20261223-120134.csv
+운전을 그렇게 거칠게 하면 못써.,CP,raw/ego_utterances_d4.csv
+윗사람한테 그 말투가 뭐야?,CP,raw/ego_utterances_d4.csv
+"음식 남기면 벌 받는다고 했어, 안 했어?",CP,raw/ego_utterances_d4.csv
+이 동네 사람들은 도무지 질서가 없어.,CP,raw/ego_utterances_n20261223-170738.csv
+이 정도 일로 힘들다고 하면 사회생활 못 한다.,CP,raw/ego_utterances_d4.csv
+이런 식이면 다시는 너한테 안 맡겨.,CP,raw/ego_utterances_d4.csv
 인사도 안 하고 들어오는 게 어디 있어.,CP,raw/ego_utterances_d2.csv
 일을 그렇게 하면 누가 맡기겠어.,CP,raw/ego_utterances.csv
+잘못했으면 잘못했다고 해야지 왜 우겨.,CP,raw/ego_utterances_n20261223-170738.csv
+전화는 세 번 울리기 전에 받는 게 원칙이야.,CP,raw/ego_utterances_d4.csv
+젊은 사람이 그렇게 의욕이 없어서 어디에 써.,CP,raw/ego_utterances_n20261223-170738.csv
 정리도 제대로 안 하면 어떡하니?,CP,raw/ego_utterances_n20261223-120134.csv
+제 할 일도 못 하면서 무슨 남 걱정이야.,CP,raw/ego_utterances_d4.csv
 지각은 용납할 수 없어.,CP,raw/ego_utterances.csv
 진작 알아봤어야지.,CP,raw/ego_utterances.csv
+"창피한 줄 알아야지, 사람들 다 보는데.",CP,raw/ego_utterances_n20261223-170738.csv
 책임감 없는 사람은 팀에 필요 없어.,CP,raw/ego_utterances_d2.csv
+청소도 제대로 안 하면 어떡하니?,CP,raw/ego_utterances_n20261223-120134.csv
+친구를 가려서 사귀라고 내가 그랬지.,CP,raw/ego_utterances_n20261223-170738.csv
 팀원이 잘못했으니 당연하다고 적는다.,CP,scene/now_i_got_you_d3
 학생이면 학생답게 행동해야지.,CP,raw/ego_utterances_d2.csv
+"한두 번도 아니고, 이제는 봐줄 수가 없어.",CP,raw/ego_utterances_n20261223-170738.csv
 한심하다 정말.,CP,raw/ego_utterances.csv
 확인도 제대로 안 하면 어떡하니?,CP,raw/ego_utterances_n20261223-120134.csv
 회의에 늦지 말라고 몇 번을 말했어.,CP,raw/ego_utterances_n20261223-120134.csv
@@ -226,27 +342,47 @@ text,label,source
 갑자기 떡볶이 먹고 싶어! 가자!,FC,raw/ego_utterances_d2.csv
 계획은 됐고 그냥 떠나고 싶어요.,FC,raw/ego_utterances_d3.csv
 그냥 우리 집 와서 살아! 하하.,FC,raw/ego_utterances.csv
+그림자 놀이 같이 할래?,FC,raw/ego_utterances_n20261223-120134.csv
 기타 배워서 길에서 연주할 거야.,FC,raw/ego_utterances_d3.csv
+김밥 말고 햄버거! 난 햄버거 먹을래!,FC,raw/ego_utterances_d4.csv
+꼭 저 자리에 앉고 싶어! 창가잖아!,FC,raw/ego_utterances_d4.csv
 나 그 역할 진짜 해 보고 싶어요.,FC,raw/ego_utterances_d3.csv
+나 그림에 반짝이 잔뜩 뿌릴 거야!,FC,raw/ego_utterances_d4.csv
+나 대장 할래! 너는 부대장 해!,FC,raw/ego_utterances_d4.csv
+나 오늘 머리 확 자를 거야!,FC,raw/ego_utterances_d4.csv
+나 저기 분수에 발 담글래!,FC,raw/ego_utterances_n20261223-170738.csv
 나 조랑말을 타 보고 싶어!,FC,raw/ego_utterances_n20261223-120134.csv
 나 케이블카를 타 보고 싶어!,FC,raw/ego_utterances_n20261223-120134.csv
 나는 그 색 말고 이 색이 갖고 싶어.,FC,raw/ego_utterances_d3.csv
 나도 끼워 줘! 같이 할래!,FC,raw/ego_utterances_d3.csv
 난 빨간색으로 할래!,FC,raw/ego_utterances_d3.csv
+내 맘대로 노래 가사 바꿔 부를래.,FC,raw/ego_utterances_d4.csv
 내 방식대로 그려 보고 싶어요.,FC,raw/ego_utterances_d3.csv
+내 생일엔 케이크 세 개 살 거야!,FC,raw/ego_utterances_d4.csv
+내 책상은 장난감으로 꽉 채울 거야.,FC,raw/ego_utterances_d4.csv
+내가 만든 노래 불러 보고 싶어!,FC,raw/ego_utterances_n20261223-170738.csv
 내일은 하루 종일 만화책만 볼 거야.,FC,raw/ego_utterances_d3.csv
+냉장고 다 털어서 볶음밥 해 먹자!,FC,raw/ego_utterances_d4.csv
 노래 크게 틀고 청소하고 싶다.,FC,raw/ego_utterances_d3.csv
 놀이공원 가면 제일 무서운 거 탈 거야!,FC,raw/ego_utterances.csv
 누가 제일 웃긴 표정 짓나 내기하자.,FC,raw/ego_utterances_d3.csv
+다 같이 이상한 모자 쓰고 출근하자!,FC,raw/ego_utterances_d4.csv
 다 그만두고 바닷가에 눕고 싶다.,FC,raw/ego_utterances_d3.csv
+다음 휴가엔 사막에서 자 보고 싶어.,FC,raw/ego_utterances_d4.csv
 머리를 파랗게 물들여 보고 싶어.,FC,raw/ego_utterances_d3.csv
+모래성 쌓자! 성벽은 내가 할래!,FC,raw/ego_utterances_d4.csv
 물총 가져와! 한판 붙자!,FC,raw/ego_utterances_d3.csv
+밤 바다에서 불꽃 터뜨리자!,FC,raw/ego_utterances_n20261223-170738.csv
 배 터지게 먹자!,FC,raw/ego_utterances.csv
+비 오는데 그냥 맞으면서 뛰어 볼까?,FC,raw/ego_utterances_d4.csv
 비눗방울 불자! 엄청 크게!,FC,raw/ego_utterances_d2.csv
 새 신발 생겼다! 자랑하고 싶어!,FC,raw/ego_utterances.csv
+설거지는 나중에 하고 카드놀이 하자!,FC,raw/ego_utterances_n20261223-170738.csv
 솔직히 그거 너무 하기 싫어. 놀고 싶어.,FC,raw/ego_utterances.csv
+시장 가서 이것저것 다 집어 먹고 싶어.,FC,raw/ego_utterances_d4.csv
 신발 벗고 모래밭을 뛰어 보자.,FC,raw/ego_utterances_d3.csv
 아 졸려. 그냥 뒹굴고 싶다.,FC,raw/ego_utterances.csv
+아무 버스나 타고 종점까지 가 볼래?,FC,raw/ego_utterances_d4.csv
 야 우리 몰래 아이스크림 사 먹자!,FC,raw/ego_utterances.csv
 "에이, 커피나 한잔하고 잊어버려!",FC,scene/kick_me_d1
 역할 놀이 같이 할래?,FC,raw/ego_utterances_n20261223-120134.csv
@@ -254,104 +390,175 @@ text,label,source
 오늘 날씨 최고야! 놀러 가자!,FC,raw/ego_utterances.csv
 오늘 저녁은 밖에서 먹을래.,FC,raw/ego_utterances_d3.csv
 오늘은 거꾸로 걸어 볼래.,FC,raw/ego_utterances_d3.csv
+오늘은 공부 말고 만화 그리고 싶어.,FC,raw/ego_utterances_d4.csv
 오늘은 딸기 케이크 실컷 먹을래!,FC,raw/ego_utterances_n20261223-120134.csv
 오늘은 마라탕 실컷 먹을래!,FC,raw/ego_utterances_n20261223-120134.csv
 오늘은 아무 생각 없이 놀고 싶다!,FC,raw/ego_utterances.csv
 오늘은 옥수수 실컷 먹을래!,FC,raw/ego_utterances_n20261223-120134.csv
+오늘은 침대에서 한 발짝도 안 나갈래.,FC,raw/ego_utterances_d4.csv
 와 무지개다! 사진 찍자!,FC,raw/ego_utterances_d2.csv
 우리 노래방 가자!,FC,raw/ego_utterances.csv
 우리 몰래 깜짝 파티 하자! 재밌겠다!,FC,raw/ego_utterances_d2.csv
 우리 물놀이 하러 가자!,FC,raw/ego_utterances_n20261223-120134.csv
+우리 별 구경 하러 가자!,FC,raw/ego_utterances_n20261223-120134.csv
 우리 오늘 밤새 영화 보자!,FC,raw/ego_utterances_d2.csv
 우리 이번 주말에 캠핑 가자!,FC,raw/ego_utterances.csv
 우리끼리 비밀 암호 만들까?,FC,raw/ego_utterances_d3.csv
+운동장 한 바퀴 뛰고 올래! 같이 갈 사람?,FC,raw/ego_utterances_d4.csv
 이 게임 한 판 더 하자!,FC,raw/ego_utterances.csv
+"이 소스랑 저 소스 섞어 보자, 재밌잖아!",FC,raw/ego_utterances_d4.csv
 이 영화 대박! 한 번 더 보고 싶어!,FC,raw/ego_utterances.csv
 이거 완전 내 스타일이야!,FC,raw/ego_utterances.csv
 이거 해 보고 싶어! 재밌겠다!,FC,raw/ego_utterances.csv
 이번엔 내가 주인공 할래.,FC,raw/ego_utterances_d3.csv
 이상한 이름 짓기 놀이 할래?,FC,raw/ego_utterances_d3.csv
+일 그만하고 산책 나가고 싶다.,FC,raw/ego_utterances_d4.csv
+저 미끄럼틀 나도 타 볼래!,FC,raw/ego_utterances_d4.csv
+저 배 타 보고 싶다! 표 끊자!,FC,raw/ego_utterances_d4.csv
+저 언덕에서 썰매 타고 싶어!,FC,raw/ego_utterances_n20261223-170738.csv
 점심에 피자 먹어요! 치즈 잔뜩 올려서요.,FC,raw/ego_utterances_d3.csv
 지금 바로 놀이터 가자! 달리기 시합!,FC,raw/ego_utterances_d2.csv
 지도 없이 골목을 돌아다녀 볼래요.,FC,raw/ego_utterances_d3.csv
+춤 배우고 싶어서 벌써 신발도 샀어!,FC,raw/ego_utterances_d4.csv
 퇴근이다! 오늘은 무조건 논다!,FC,raw/ego_utterances_d2.csv
+퇴근하면 게임기부터 켤 거야. 말리지 마!,FC,raw/ego_utterances_d4.csv
+풀밭에 누워서 낮잠 자고 싶어.,FC,raw/ego_utterances_d4.csv
+갑자기 불이 나가서 무서웠어.,NC,raw/ego_utterances_d4.csv
 갑자기 조용해지니까 으스스해.,NC,raw/ego_utterances_d3.csv
+갓 지은 밥에서 김이 모락모락 나!,NC,raw/ego_utterances_n20261223-170738.csv
+강아지가 꼬리를 막 흔들어!,NC,raw/ego_utterances_n20261223-170738.csv
 강아지가 떠나서 마음이 아파.,NC,raw/ego_utterances_d3.csv
 개 짖는 소리에 깜짝 놀랐어!,NC,raw/ego_utterances_n20261223-120134.csv
+개구리 소리가 이렇게 우렁차다니!,NC,raw/ego_utterances_n20261223-170738.csv
 개미가 자기보다 큰 걸 들고 가네!,NC,raw/ego_utterances_d3.csv
+거미줄에 이슬이 맺혀서 반짝거려.,NC,raw/ego_utterances_n20261223-170738.csv
 고마워서 눈물이 나요.,NC,raw/ego_utterances_d3.csv
+고맙다는 말 들으니까 코끝이 찡해.,NC,raw/ego_utterances_n20261223-170738.csv
 고양이다! 너무 귀여워!,NC,raw/ego_utterances.csv
 그 나무가 없어져서 너무 슬퍼.,NC,raw/ego_utterances_n20261223-120134.csv
 깜깜해서 가슴이 콩닥콩닥해.,NC,raw/ego_utterances_d3.csv
+"깜빡 졸다가 떨어지는 꿈 꿨어, 휴.",NC,raw/ego_utterances_n20261223-170738.csv
 깜짝 놀랐잖아! 하하!,NC,raw/ego_utterances.csv
 꺄 귀여워!,NC,raw/ego_utterances.csv
 나 오늘 너무 신나!,NC,raw/ego_utterances.csv
 나 이 노래 너무 좋아!,NC,raw/ego_utterances.csv
 나 지금 울 것 같아.,NC,raw/ego_utterances_d3.csv
 나 지금 정말 기뻐요.,NC,raw/ego_utterances_d3.csv
+나를 못 알아봐서 조금 섭섭했어.,NC,raw/ego_utterances_n20261223-170738.csv
+낯선 사람이 많아서 긴장돼.,NC,raw/ego_utterances_d4.csv
 내가 해냈어요! 믿기지 않아요.,NC,raw/ego_utterances_d3.csv
+너랑 헤어지려니까 벌써 허전해.,NC,raw/ego_utterances_n20261223-170738.csv
 너무 슬퍼서 눈물 나.,NC,raw/ego_utterances.csv
 너무 행복해서 날아갈 것 같아!,NC,raw/ego_utterances.csv
+네가 내 생일 기억해 줘서 감동이야.,NC,raw/ego_utterances_n20261223-170738.csv
+네가 안아 주니까 마음이 스르르 풀려.,NC,raw/ego_utterances_n20261223-170738.csv
 네가 와서 너무 반가워.,NC,raw/ego_utterances_d3.csv
 네가 웃으니까 나도 웃음이 나.,NC,raw/ego_utterances_d3.csv
 네가 화내니까 나 무서웠어.,NC,raw/ego_utterances_d3.csv
 노을을 보니까 마음이 몽글몽글해.,NC,raw/ego_utterances_n20261223-120134.csv
+높은 데 올라오니까 다리가 후들거려.,NC,raw/ego_utterances_d4.csv
 눈 밟는 소리가 뽀드득해서 좋아요.,NC,raw/ego_utterances_d3.csv
+다들 내 이름을 불러 주니까 기분 좋아.,NC,raw/ego_utterances_d4.csv
+다들 웃는데 나만 못 알아들어서 시무룩해졌어.,NC,raw/ego_utterances_n20261223-170738.csv
+달걀에서 노른자가 두 개 나왔어!,NC,raw/ego_utterances_n20261223-170738.csv
+달팽이는 집이 무겁지 않을까?,NC,raw/ego_utterances_d4.csv
 드디어 끝났다! 만세!,NC,raw/ego_utterances.csv
 떨려서 손에 땀이 나요.,NC,raw/ego_utterances_d3.csv
+매운 거 먹었더니 귀까지 화끈거려.,NC,raw/ego_utterances_d4.csv
 무서워. 불 끄지 마.,NC,raw/ego_utterances_d3.csv
 물고기가 내 손을 건드렸어! 미끌미끌해!,NC,raw/ego_utterances_d3.csv
+물속에서 눈 뜨니까 다 흐릿해!,NC,raw/ego_utterances_n20261223-170738.csv
+바닷물이 발가락 사이로 들어와서 간질간질해.,NC,raw/ego_utterances_d4.csv
 바람이 간지러워.,NC,raw/ego_utterances_d3.csv
 발이 차가워서 깜짝이야.,NC,raw/ego_utterances_d3.csv
+밤하늘 보면 내가 엄청 작아진 기분이야.,NC,raw/ego_utterances_n20261223-170738.csv
+병아리가 내 손바닥에서 삐악거려!,NC,raw/ego_utterances_d4.csv
 불꽃놀이 진짜 예쁘다!,NC,raw/ego_utterances.csv
 비 냄새 좋다.,NC,raw/ego_utterances_d3.csv
+비눗방울이 내 코에서 터졌어!,NC,raw/ego_utterances_n20261223-170738.csv
+비행기가 뜨니까 귀가 먹먹해!,NC,raw/ego_utterances_n20261223-170738.csv
+선물 고마워! 가슴이 벅차!,NC,raw/ego_utterances_d4.csv
 선물 상자 안에 뭐가 들었을까?,NC,raw/ego_utterances_d3.csv
 손이 따뜻해서 좋아.,NC,raw/ego_utterances_d3.csv
+시험 결과 기다리는데 가슴이 두근두근해.,NC,raw/ego_utterances_d4.csv
+시험 끝났다! 속이 다 후련해!,NC,raw/ego_utterances_n20261223-170738.csv
 신나서 잠이 안 와!,NC,raw/ego_utterances.csv
 아 시원하다! 기분 좋아!,NC,raw/ego_utterances.csv
 아기 손이 이렇게 작구나.,NC,raw/ego_utterances_d3.csv
+아기가 내 손가락을 꽉 잡았어!,NC,raw/ego_utterances_n20261223-170738.csv
 아끼던 컵이 없어져서 너무 슬퍼.,NC,raw/ego_utterances_n20261223-120134.csv
 "아야, 따가워!",NC,raw/ego_utterances_d3.csv
+앗 뜨거워! 혀 데었어!,NC,raw/ego_utterances_d4.csv
 야 이거 봐 봐! 대박이야!,NC,raw/ego_utterances.csv
 "어, 저 구름 토끼처럼 생겼다.",NC,raw/ego_utterances_d3.csv
+어두운 골목을 걸으니까 소름이 돋아.,NC,raw/ego_utterances_n20261223-170738.csv
+"어라, 그림자가 나보다 길어졌네!",NC,raw/ego_utterances_d4.csv
 엄마 보고 싶어.,NC,raw/ego_utterances_d3.csv
+오늘 하늘이 분홍색이야!,NC,raw/ego_utterances_n20261223-170738.csv
+오늘따라 엄마 목소리가 듣고 싶네.,NC,raw/ego_utterances_n20261223-170738.csv
 오랜만에 만나니까 가슴이 뛰어요.,NC,raw/ego_utterances_d3.csv
+오랫동안 못 본 친구가 그리워.,NC,raw/ego_utterances_d4.csv
 와 생일 선물이다! 고마워!,NC,raw/ego_utterances.csv
 와 첫눈이다!,NC,raw/ego_utterances.csv
+"와, 손톱만 한 게가 기어간다!",NC,raw/ego_utterances_d4.csv
 "와, 이렇게 큰 나무는 처음 봐요.",NC,raw/ego_utterances_d3.csv
 왜 하늘은 파란 거야?,NC,raw/ego_utterances_d3.csv
+"우아, 불이 저절로 켜졌어!",NC,raw/ego_utterances_d4.csv
 우와 별이 엄청 많아!,NC,raw/ego_utterances.csv
 우와 이거 진짜 맛있다!,NC,raw/ego_utterances.csv
 우와 저것 좀 봐! 신기하다!,NC,raw/ego_utterances.csv
 "우와, 고래가 진짜 크다!",NC,raw/ego_utterances_n20261223-120134.csv
 "우와, 눈사람이 진짜 크다!",NC,raw/ego_utterances_n20261223-120134.csv
+"우와, 무지개가 진짜 크다!",NC,raw/ego_utterances_n20261223-120134.csv
+"으악, 바퀴벌레!",NC,raw/ego_utterances_n20261223-170738.csv
 으앙 너무 아파! 속상해!,NC,raw/ego_utterances_d2.csv
 이 강아지 너무 사랑스러워!,NC,raw/ego_utterances_d2.csv
+이 돌멩이 하트 모양이야!,NC,raw/ego_utterances_d4.csv
+이 버섯은 왜 우산처럼 생겼지?,NC,raw/ego_utterances_n20261223-170738.csv
 이 소리 뭐야? 처음 들어 봐.,NC,raw/ego_utterances_d3.csv
+이 옷 까슬까슬해서 간지러워.,NC,raw/ego_utterances_n20261223-170738.csv
+이 젤리 말랑말랑해!,NC,raw/ego_utterances_n20261223-170738.csv
 이거 너무 시어! 눈이 저절로 감겨.,NC,raw/ego_utterances_d3.csv
 이게 뭐지? 반짝반짝해.,NC,raw/ego_utterances_d3.csv
+이불 속에 뭐가 움직여! 무서워!,NC,raw/ego_utterances_n20261223-170738.csv
 이불 속이 포근해.,NC,raw/ego_utterances_d3.csv
+인형을 잃어버려서 너무 슬퍼요.,NC,raw/ego_utterances_d4.csv
 인형이 없어져서 너무 슬퍼.,NC,raw/ego_utterances_n20261223-120134.csv
 점프! 와 높이 뛰었다!,NC,raw/ego_utterances_d2.csv
 주사 맞는 거 무서워요.,NC,raw/ego_utterances_d3.csv
+창문에 김이 서려서 뿌예졌어!,NC,raw/ego_utterances_n20261223-170738.csv
 천둥소리 때문에 깜짝 놀랐어.,NC,raw/ego_utterances_d3.csv
+첫 월급 받으니까 괜히 뿌듯해.,NC,raw/ego_utterances_n20261223-170738.csv
 첫눈을 보니까 마음이 몽글몽글해.,NC,raw/ego_utterances_n20261223-120134.csv
 친구가 안 온대서 서운해.,NC,raw/ego_utterances_d3.csv
+친구가 전학 간대. 너무 슬퍼.,NC,raw/ego_utterances_d4.csv
+칭찬 들으니까 어깨가 으쓱해.,NC,raw/ego_utterances_d4.csv
 칭찬받으니까 얼굴이 빨개져요.,NC,raw/ego_utterances_d3.csv
 폭죽 소리에 깜짝 놀랐어!,NC,raw/ego_utterances_n20261223-120134.csv
+풍선 터지는 소리에 깜짝 놀랐어!,NC,raw/ego_utterances_n20261223-120134.csv
 하하 네 표정 진짜 웃겨!,NC,raw/ego_utterances.csv
+할아버지 돌아가신 날이 자꾸 생각나서 슬퍼.,NC,raw/ego_utterances_n20261223-170738.csv
 햇볕이 따뜻해서 스르르 녹는 기분이야.,NC,raw/ego_utterances_d3.csv
 혼자 있으니까 외로워.,NC,raw/ego_utterances_d3.csv
 간식 챙겨 뒀으니까 가져가.,NP,raw/ego_utterances_n20261223-120134.csv
 간식 챙겨 왔어. 배고프면 먹어.,NP,raw/ego_utterances_d2.csv
+"감기 걸릴라, 머리 말리고 나가.",NP,raw/ego_utterances_n20261223-170738.csv
+감기약 챙겨 뒀으니까 가져가.,NP,raw/ego_utterances_n20261223-120134.csv
 같이 있어 줄까?,NP,raw/ego_utterances.csv
 걱정돼서 그래. 무사히 도착하면 문자 줘.,NP,raw/ego_utterances_d2.csv
+계단 어두우니까 내 손 잡고 내려와.,NP,raw/ego_utterances_d4.csv
 "괜찮아, 내가 이번 건 대신 정리해 줄게.",NP,scene/kick_me_d1
 그 일은 내가 대신 처리해 줄게.,NP,raw/ego_utterances.csv
+그 정도 실수는 나도 많이 했어. 기죽지 마.,NP,raw/ego_utterances_n20261223-170738.csv
 그 정도면 정말 잘한 거야.,NP,raw/ego_utterances.csv
+그 짐은 내가 부칠 테니 몸만 와.,NP,raw/ego_utterances_n20261223-170738.csv
 그것도 내가 봐 줄게. 걱정하지 마.,NP,scene/kick_me_d1
+그동안 얼마나 힘들었을까. 고생했다.,NP,raw/ego_utterances_d4.csv
+그런 말을 듣다니 속이 많이 쓰렸겠다.,NP,raw/ego_utterances_n20261223-170738.csv
 그럼 공무원 시험은 어때요? 안정적이잖아요.,NP,scene/yes_but_d2
 그럼 기술을 배워 보는 건요? 국비 지원도 있어요.,NP,scene/yes_but_d2
+기특하다. 정말 많이 컸네.,NP,raw/ego_utterances_d4.csv
+내 외투 입고 있어. 난 안 추워.,NP,raw/ego_utterances_d4.csv
 내가 교수님께 대신 말씀드려 볼게.,NP,scene/kick_me_d2
 내가 대신 사과해 줄게.,NP,raw/ego_utterances.csv
 내가 대신 전화해 줄까?,NP,raw/ego_utterances.csv
@@ -359,99 +566,201 @@ text,label,source
 내가 반찬 좀 싸 왔어.,NP,raw/ego_utterances.csv
 내가 숙제 봐 줄까?,NP,raw/ego_utterances.csv
 내가 아는 사람한테 물어봐 줄게.,NP,raw/ego_utterances.csv
+내가 옆에서 지켜볼 테니까 한번 해 봐.,NP,raw/ego_utterances_n20261223-170738.csv
+너 없는 동안 화분에 물 줬어. 안심해.,NP,raw/ego_utterances_n20261223-170738.csv
+너 오기 전에 방 따뜻하게 데워 놨어.,NP,raw/ego_utterances_n20261223-170738.csv
 너는 충분히 소중한 사람이야.,NP,raw/ego_utterances.csv
 너무 자책하지 마.,NP,raw/ego_utterances.csv
+넘어져도 내가 뒤에서 잡고 있을게.,NP,raw/ego_utterances_n20261223-170738.csv
+네 몫은 따로 남겨 뒀으니까 이따 먹어.,NP,raw/ego_utterances_n20261223-170738.csv
+네 잘못 아니야. 너무 자책하지 마.,NP,raw/ego_utterances_d4.csv
 네 편이 되어 줄게.,NP,raw/ego_utterances.csv
 네가 무사해서 다행이야.,NP,raw/ego_utterances.csv
+네가 애쓴 거 내가 다 알아.,NP,raw/ego_utterances_n20261223-170738.csv
+네가 어떤 결정을 해도 난 네 편이야.,NP,raw/ego_utterances_d4.csv
+네가 웃는 거 보니까 나도 마음이 놓인다.,NP,raw/ego_utterances_d4.csv
 네가 원하면 내가 같이 가 줄게.,NP,raw/ego_utterances.csv
 네가 하고 싶은 대로 해도 돼. 내가 응원할게.,NP,raw/ego_utterances_d2.csv
 누가 뭐래도 나는 네가 자랑스러워.,NP,raw/ego_utterances.csv
+눈이 빨갛네. 좀 쉬었다가 하자.,NP,raw/ego_utterances_d4.csv
 늦게까지 일하느라 힘들었겠다.,NP,raw/ego_utterances.csv
 늦으면 데리러 갈 테니까 연락해.,NP,raw/ego_utterances_d2.csv
+도착하면 문자 하나만 남겨 줘. 걱정되니까.,NP,raw/ego_utterances_d4.csv
 딱하다고 느끼며 무엇이든 해 주고 싶다고 적는다.,NP,scene/kick_me_d3
+떨어져도 괜찮아. 준비한 건 어디 안 가.,NP,raw/ego_utterances_d4.csv
 마음 아팠겠구나. 안아 줄게.,NP,raw/ego_utterances_d2.csv
 마음 편히 먹어. 다 잘될 거야.,NP,raw/ego_utterances.csv
+"많이 놀랐지? 이제 괜찮아, 내가 옆에 있잖아.",NP,raw/ego_utterances_d4.csv
 많이 힘들었지? 내가 도와줄게.,NP,raw/ego_utterances.csv
+먼 길 오느라 힘들었지? 발 좀 뻗고 앉아.,NP,raw/ego_utterances_n20261223-170738.csv
 면접이 걱정되면 내가 같이 가 줄게.,NP,raw/ego_utterances_n20261223-120134.csv
+모기 물렸구나. 약 발라 줄게.,NP,raw/ego_utterances_d4.csv
+모르는 게 당연하지. 같이 한 번 더 해 보자.,NP,raw/ego_utterances_n20261223-170738.csv
 목도리 하고 나가. 바람이 차.,NP,raw/ego_utterances_d2.csv
+무리하지 말고 못 하겠으면 바로 말해.,NP,raw/ego_utterances_n20261223-170738.csv
+무슨 일 생기면 새벽이라도 전화해.,NP,raw/ego_utterances_n20261223-170738.csv
 물 많이 마시고 푹 쉬어.,NP,raw/ego_utterances_d2.csv
 밥은 챙겨 먹었어?,NP,raw/ego_utterances.csv
 배탈 났으면 죽 끓여 줄게.,NP,raw/ego_utterances_d2.csv
+버스 끊겼지? 내가 데리러 갈게.,NP,raw/ego_utterances_n20261223-170738.csv
+병원 같이 가 줄까? 혼자 가면 무섭잖아.,NP,raw/ego_utterances_d4.csv
 병원이 걱정되면 내가 같이 가 줄게.,NP,raw/ego_utterances_n20261223-120134.csv
 부동산 앱 써 봤어? 내가 쓰는 거 알려 줄게.,NP,raw/ego_utterances.csv
 상처는 소독했어? 내가 봐 줄게.,NP,raw/ego_utterances_d2.csv
+생일인데 혼자 있으면 안 되지. 미역국 끓여 갈게.,NP,raw/ego_utterances_n20261223-170738.csv
 서툴러도 괜찮아. 천천히 해도 돼.,NP,raw/ego_utterances_n20261223-120134.csv
+서툴러도 돼. 하다 보면 손에 익어.,NP,raw/ego_utterances_d4.csv
+손이 얼음장이네. 이 장갑 껴.,NP,raw/ego_utterances_n20261223-170738.csv
 수고했어. 이제 좀 쉬자.,NP,raw/ego_utterances.csv
 쉬어 가면서 해.,NP,raw/ego_utterances.csv
+"신발 끈 풀렸다. 넘어질라, 묶어 줄게.",NP,raw/ego_utterances_d4.csv
+아무 걱정 말고 다녀와. 고양이는 내가 돌볼게.,NP,raw/ego_utterances_n20261223-170738.csv
+아침에 깨워 줄 테니까 걱정 말고 자.,NP,raw/ego_utterances_d4.csv
+아침은 꼭 먹고 가. 주먹밥 싸 뒀어.,NP,raw/ego_utterances_n20261223-170738.csv
 야근 하느라 힘들었지? 좀 쉬어.,NP,raw/ego_utterances_n20261223-120134.csv
+"어깨가 축 처졌네. 이리 와, 안아 줄게.",NP,raw/ego_utterances_n20261223-170738.csv
+어떻게 여태 말도 안 하고 참았어. 안쓰럽다.,NP,raw/ego_utterances_n20261223-170738.csv
+어려우면 언제든 물어봐. 몇 번이고 알려 줄게.,NP,raw/ego_utterances_d4.csv
+얼굴이 핼쑥하네. 잠은 좀 잤어?,NP,raw/ego_utterances_d4.csv
 엄마 서운했구나. 제가 다 잘할게요.,NP,scene/now_i_got_you_d2
+여기까지 혼자 해낸 것만도 대단해.,NP,raw/ego_utterances_d4.csv
+열이 있네. 이불 덮고 누워 있어.,NP,raw/ego_utterances_d4.csv
+오늘 못 한 건 내가 마저 해 둘게. 들어가서 쉬어.,NP,raw/ego_utterances_d4.csv
 오늘은 내가 살게. 맛있는 거 먹자.,NP,raw/ego_utterances.csv
+오늘은 아무것도 하지 말고 누워만 있어.,NP,raw/ego_utterances_n20261223-170738.csv
+용돈 조금 넣었어. 맛있는 거 사 먹어.,NP,raw/ego_utterances_d4.csv
 울고 싶으면 울어도 괜찮아.,NP,raw/ego_utterances.csv
+"울지 마, 내가 새로 사 줄게.",NP,raw/ego_utterances_n20261223-170738.csv
+이 약 바르면 금방 나을 거야. 조금만 참아.,NP,raw/ego_utterances_n20261223-170738.csv
 이번엔 내가 끝까지 붙잡아 주겠다고 다짐한다.,NP,scene/kick_me_d3
 이사 하느라 힘들었지? 좀 쉬어.,NP,raw/ego_utterances_n20261223-120134.csv
+이제 그만 마음 졸여. 네 할 일은 다 했어.,NP,raw/ego_utterances_n20261223-170738.csv
 잘하고 있어. 걱정 마.,NP,raw/ego_utterances.csv
 잠깐 쉬어도 괜찮아. 천천히 해도 돼.,NP,raw/ego_utterances_n20261223-120134.csv
 장갑 챙겨 뒀으니까 가져가.,NP,raw/ego_utterances_n20261223-120134.csv
+점심 거르지 말고 이거라도 먹어.,NP,raw/ego_utterances_d4.csv
 천천히 해도 돼. 기다려 줄게.,NP,raw/ego_utterances.csv
 첫 출근이 걱정되면 내가 같이 가 줄게.,NP,raw/ego_utterances_n20261223-120134.csv
+첫 출근이라 긴장되지? 금방 익숙해질 거야.,NP,raw/ego_utterances_d4.csv
+체했구나. 등 두드려 줄게.,NP,raw/ego_utterances_n20261223-170738.csv
 추운데 이거 입고 가.,NP,raw/ego_utterances.csv
 "포기하지 마, 내가 다 도와줄게.",NP,scene/kick_me_d2
 푹 자고 내일 다시 생각하자.,NP,raw/ego_utterances.csv
 피곤해 보이는데 오늘은 일찍 자.,NP,raw/ego_utterances_d2.csv
 필요한 거 있으면 언제든 말해.,NP,raw/ego_utterances.csv
+한숨 자고 나면 좀 나아질 거야.,NP,raw/ego_utterances_n20261223-170738.csv
+허리 아프다며. 이 의자에 앉아.,NP,raw/ego_utterances_n20261223-170738.csv
 힘든 일 있으면 나한테 기대.,NP,raw/ego_utterances.csv
 힘들면 언제든 전화해. 바로 갈게.,NP,raw/ego_utterances_d2.csv
+가라고 하면 더 안 가.,RC,raw/ego_utterances_d4.csv
+걱정하는 척하지 마. 듣기 싫어.,RC,raw/ego_utterances_n20261223-170738.csv
+계속 그러면 나도 가만 안 있어.,RC,raw/ego_utterances_n20261223-170738.csv
+공부하라는 말 한 번만 더 하면 책 덮을 거야.,RC,raw/ego_utterances_n20261223-170738.csv
+교복 안 입을 거야. 불편하단 말이야.,RC,raw/ego_utterances_n20261223-170738.csv
 규칙 같은 거 다 필요 없어.,RC,raw/ego_utterances.csv
 그 정도는 보면 아시잖아요.,RC,scene/now_i_got_you_d1
 그거 하면 뭐 해 줄 건데?,RC,raw/ego_utterances.csv
+"그건 그쪽 사정이고요, 저는 못 합니다.",RC,raw/ego_utterances_d4.csv
 그딴 거 안 지켜.,RC,raw/ego_utterances.csv
+그딴 상 필요 없어.,RC,raw/ego_utterances_n20261223-170738.csv
 그래 다 내 잘못이라고 해. 됐냐?,RC,raw/ego_utterances.csv
+"그래, 늦었다. 그래서 뭐?",RC,raw/ego_utterances_d4.csv
 그러거나 말거나.,RC,raw/ego_utterances.csv
 그러니까 누가 그렇게 하래? 내 방식대로 할 거야.,RC,raw/ego_utterances.csv
+그러니까 왜 나한테 시키냐고!,RC,raw/ego_utterances_n20261223-170738.csv
+그런 규칙 누가 정했는데? 난 못 지켜.,RC,raw/ego_utterances_d4.csv
 그런 규칙은 안 지킬래.,RC,raw/ego_utterances_n20261223-120134.csv
+그런 회의는 왜 해요? 전 빠질래요.,RC,raw/ego_utterances_n20261223-170738.csv
 그럼 나보고 어쩌라고.,RC,scene/kick_me_d2
 그렇게 나오면 나도 절대 양보 안 해.,RC,raw/ego_utterances_d2.csv
 나 그 모임 안 가. 가든지 말든지.,RC,raw/ego_utterances.csv
+나 삐졌어. 풀어 줘도 소용없어.,RC,raw/ego_utterances_n20261223-170738.csv
+나 화났어! 말 걸지 마!,RC,raw/ego_utterances_d4.csv
 나도 바빠. 왜 나한테 그래?,RC,scene/kick_me_d1
+나보고 치우라고? 어지른 사람이 치워.,RC,raw/ego_utterances_d4.csv
+내 돈 내가 쓰는데 왜 난리야.,RC,raw/ego_utterances_d4.csv
 내 맘이야. 상관하지 마.,RC,raw/ego_utterances.csv
 내 일에 끼어들지 마.,RC,raw/ego_utterances.csv
+내 휴대폰 보지 마! 화낸다!,RC,raw/ego_utterances_n20261223-170738.csv
+내가 알아서 한다니까!,RC,raw/ego_utterances_d4.csv
+내가 어질렀든 말든 무슨 상관이야.,RC,raw/ego_utterances_n20261223-170738.csv
 내가 왜 너한테 허락을 받아야 해?,RC,raw/ego_utterances_d2.csv
 내가 왜 뒷정리를 해야 돼?,RC,raw/ego_utterances_n20261223-120134.csv
 내가 왜 사과를 해야 돼?,RC,raw/ego_utterances_n20261223-120134.csv
 내가 왜 사과해? 난 잘못 없어.,RC,raw/ego_utterances.csv
 내가 왜 양보를 해야 돼?,RC,raw/ego_utterances_n20261223-120134.csv
+내가 틀렸다고? 웃기시네.,RC,raw/ego_utterances_d4.csv
 너 때문에 짜증 나서 아무것도 안 할래.,RC,raw/ego_utterances.csv
 너나 잘해.,RC,raw/ego_utterances.csv
+너나 잘해. 남 일에 참견 말고.,RC,raw/ego_utterances_d4.csv
 네 말 들을 생각 없어.,RC,raw/ego_utterances.csv
+네 말은 이제 안 들어.,RC,raw/ego_utterances_n20261223-170738.csv
 네가 그러니까 나도 똑같이 할 거야.,RC,raw/ego_utterances_d2.csv
 네가 뭔데 나한테 이래라저래라야?,RC,raw/ego_utterances.csv
+네가 뭔데 이래라저래라야.,RC,raw/ego_utterances_d4.csv
 누가 그러래? 난 내 방식대로 해.,RC,raw/ego_utterances_d2.csv
+누가 도와 달래? 내가 한다고!,RC,raw/ego_utterances_n20261223-170738.csv
 누가 시키면 더 하기 싫더라.,RC,raw/ego_utterances.csv
 대답 안 할 거야.,RC,raw/ego_utterances.csv
 됐거든. 신경 꺼.,RC,raw/ego_utterances.csv
 됐어. 너랑은 말이 안 통해. 맘대로 할래.,RC,raw/ego_utterances_d2.csv
+듣기 싫어. 그만 말해.,RC,raw/ego_utterances_d4.csv
+마음대로 생각해. 난 설명 안 해.,RC,raw/ego_utterances_n20261223-170738.csv
 머리 모양은 내 마음대로 할 거야.,RC,raw/ego_utterances_n20261223-120134.csv
+머리 자르라고? 더 기를 거야.,RC,raw/ego_utterances_d4.csv
 뭐래. 신경 쓰지 마.,RC,raw/ego_utterances.csv
+보고서요? 급한 사람이 쓰라고 하세요.,RC,raw/ego_utterances_d4.csv
+서명 못 해요. 하기 싫습니다.,RC,raw/ego_utterances_n20261223-170738.csv
+설교 들으러 온 거 아니거든요.,RC,raw/ego_utterances_d4.csv
+숙제 안 했어. 하기 싫어서 안 했다고.,RC,raw/ego_utterances_d4.csv
 숙제 하기 싫어. 시키지 마.,RC,raw/ego_utterances_n20261223-120134.csv
 시끄러워. 듣기 싫어.,RC,raw/ego_utterances.csv
+시키는 대로는 절대 안 살아.,RC,raw/ego_utterances_d4.csv
 시키면 더 하기 싫어지는 거 몰라?,RC,raw/ego_utterances_d2.csv
 싫으면 싫은 거지 이유가 어딨어.,RC,raw/ego_utterances.csv
+싫은데? 안 해.,RC,raw/ego_utterances_d4.csv
 싫은데? 억지로 시키지 마.,RC,raw/ego_utterances_d2.csv
 쓸데없는 규칙은 안 지킬래.,RC,raw/ego_utterances_n20261223-120134.csv
+아 시끄러워! 문 좀 닫아!,RC,raw/ego_utterances_d4.csv
+아 짜증 나! 다 부숴 버리고 싶어!,RC,raw/ego_utterances_d4.csv
+안 간다고! 끌고 가 보시든가.,RC,raw/ego_utterances_n20261223-170738.csv
+안 먹어! 안 먹는다고 했잖아!,RC,raw/ego_utterances_d4.csv
 알았다고! 그만 좀 해!,RC,raw/ego_utterances.csv
 어른들은 맨날 자기 맘대로야. 나도 내 맘대로 할래.,RC,raw/ego_utterances.csv
+어차피 내 말은 듣지도 않을 거면서 왜 물어봐.,RC,raw/ego_utterances_n20261223-170738.csv
 어차피 내 말은 안 들을 거잖아. 맘대로 해.,RC,raw/ego_utterances.csv
+억울해! 왜 내 말은 안 믿어?,RC,raw/ego_utterances_d4.csv
+언니는 되고 왜 나는 안 돼?,RC,raw/ego_utterances_n20261223-170738.csv
 엄마는 맨날 그런 것만 기억하더라.,RC,scene/now_i_got_you_d2
 연습 하기 싫어. 시키지 마.,RC,raw/ego_utterances_n20261223-120134.csv
 왜 나만 갖고 그래?,RC,raw/ego_utterances.csv
+왜 내 물건을 허락도 없이 만져!,RC,raw/ego_utterances_n20261223-170738.csv
+왜 맨날 나한테만 그래?,RC,raw/ego_utterances_d4.csv
 웃기지 마. 내가 그걸 왜 해.,RC,raw/ego_utterances.csv
+이래라저래라 할 거면 나가.,RC,raw/ego_utterances_n20261223-170738.csv
+이럴 거면 나 안 해! 다 때려치울 거야.,RC,raw/ego_utterances_d4.csv
+이름 부르지 마. 대답 안 할 거야.,RC,raw/ego_utterances_n20261223-170738.csv
 이상한 규칙은 안 지킬래.,RC,raw/ego_utterances_n20261223-120134.csv
+이제 네 부탁은 하나도 안 들어줘.,RC,raw/ego_utterances_d4.csv
+일부러 천천히 하는 중이야. 불만 있어?,RC,raw/ego_utterances_d4.csv
+일찍 오라니까 일부러 늦게 왔다.,RC,raw/ego_utterances_n20261223-170738.csv
 잔소리 그만해. 알아서 할게.,RC,raw/ego_utterances.csv
+잔소리 들으면 하려던 것도 안 해.,RC,raw/ego_utterances_n20261223-170738.csv
 잔소리할 거면 나 그냥 나갈래.,RC,raw/ego_utterances_d2.csv
+전화 안 받은 거 맞아. 받기 싫었어.,RC,raw/ego_utterances_d4.csv
+점심 메뉴는 내 마음대로 할 거야.,RC,raw/ego_utterances_n20261223-120134.csv
 주말 계획은 내 마음대로 할 거야.,RC,raw/ego_utterances_n20261223-120134.csv
+지각 좀 했다고 되게 뭐라 하네.,RC,raw/ego_utterances_n20261223-170738.csv
+짜증 나니까 건드리지 마.,RC,raw/ego_utterances_n20261223-170738.csv
 치 그딴 규칙 누가 만들었어.,RC,raw/ego_utterances_d2.csv
 치 내가 뭘 어쨌다고.,RC,raw/ego_utterances.csv
 치사하다 정말. 나도 안 해.,RC,raw/ego_utterances.csv
+"칫, 사과하면 다야?",RC,raw/ego_utterances_d4.csv
 하기 싫은데 어쩌라고.,RC,raw/ego_utterances.csv
+하지 말라니까 더 하고 싶네.,RC,raw/ego_utterances_n20261223-170738.csv
+회의 때 한마디도 안 할 거니까 그런 줄 알아.,RC,raw/ego_utterances_d4.csv
 흥 그럼 너 혼자 다 해 봐.,RC,raw/ego_utterances_d2.csv
 흥 혼나도 상관없어.,RC,raw/ego_utterances_d2.csv
+"흥, 그깟 칭찬 안 받아도 돼.",RC,raw/ego_utterances_n20261223-170738.csv
+"흥, 두고 봐. 하나도 안 도와줄 거야.",RC,raw/ego_utterances_d4.csv
+"흥, 이제 와서 친한 척하지 마.",RC,raw/ego_utterances_n20261223-170738.csv

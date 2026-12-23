@@ -7,6 +7,8 @@
 #   make baseline   기준선 B0·누수 점검(읽기만)      make test-ml   게이트·데이터 규칙 시험
 #   make seed-data   문장 틀(data/seed/templates.yaml)로 시드 문장 만들기 — 같은 seed 면 늘 같은 결과
 #   make data-release BY=<승인자> [FILE=<csv>]   데이터가 바뀌면 학습→게이트→승인→판 올림→push 를 한 번에(배포는 GitLab deploy ▶)
+#   make real-intake FILE=<csv> · real-status · real-freeze · real-eval   실제 사람 문장(비공개, data/real) 받기·라벨 현황·시험용 얼리기·채점
+#   make challenge  도전 시험(data/challenge.csv)으로 운영 모델과 새 후보 비교 — 보고용, 게이트 아님
 #   make verify     운영 확인: 판·모델·데이터 해시·DB(읽기만)
 #   make deploy V=<판>    러너가 지은 이미지로 api·web 교체(평소에는 GitLab deploy ▶ 를 쓴다)
 #   make rollback   api·web 을 바로 앞 판으로. DB 스키마·MLflow champion·Secret 은 되돌아가지 않는다
@@ -20,6 +22,7 @@ MLFLOW_HOME ?= $(HOME)/ta-life-games-mlflow
 NS ?= pioneer7
 URL ?= https://p7.axcamp.com
 
+.PHONY: challenge real-intake real-status real-freeze real-eval
 .PHONY: seed-data data-release image-model baseline test-ml verify deploy rollback
 .PHONY: pipeline prepare select train evaluate register approve rollback-model champion-file mlflow
 pipeline: prepare select train evaluate register
@@ -53,6 +56,13 @@ seed-data:
 	cd ml && $(PY) gen_synth.py
 data-release:
 	@BY="$(BY)" FILE="$(FILE)" NOTE="$(NOTE)" PUSH="$(or $(PUSH),1)" bash deploy/data-release.sh
+challenge:
+	@cd ml && $(PY) challenge.py
+real-intake:
+	@[ -n "$(FILE)" ] || { echo "사용법: make real-intake FILE=<csv 절대경로>"; exit 2; }
+	@cd ml && $(PY) real_data.py intake "$(abspath $(FILE))"
+real-status real-freeze real-eval:
+	@cd ml && $(PY) real_data.py $(@:real-%=%)
 verify:
 	@python3 deploy/verify.py "$(URL)" $(V)
 deploy:

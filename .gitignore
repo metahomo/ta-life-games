@@ -17,3 +17,5 @@ __pycache__/
 *.pyc
 design/CICDCT_MLOps_*.md
 deploy-prev.env
+# 실제 사람이 쓴 문장 — 공개 저장소에 올리지 않는다(이미지에도 넣지 않는다)
+data/real*/
