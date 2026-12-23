@@ -1,0 +1,20 @@
+{
+  "model_version": "ta-life-games@v5",
+  "action": "approve",
+  "approved_by": "pioneer7",
+  "approved_at": "2026-12-23T01:59:34Z",
+  "note": "NC=천진한 어린이 정의로 라벨 190문장 연구자 확정 뒤 재학습. 시험 F1 0.878, 교차검증 0.780 확인 후 승인",
+  "previous_champion": "ta-life-games@v4",
+  "run_id": "3f2cc7433b6c43a69cc1814faba63721",
+  "data_hash": "8c63a8eb",
+  "training_commit": "7f441ee",
+  "evaluation": {
+    "gate": "pass",
+    "f1": 0.878337046690013,
+    "val_f1": 0.6625074272133096,
+    "recent_f1": 0.2690909090909091,
+    "champion_f1_at_gate": 0.718642761452407,
+    "p95_ms": 6.02574530057609,
+    "report": "runs:/3f2cc7433b6c43a69cc1814faba63721"
+  }
+}
