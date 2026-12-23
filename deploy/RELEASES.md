@@ -26,7 +26,8 @@
 | **v13** — gate.yaml·params.yaml 분리, B0·학습시간·시험셋 해시 검사 | 2523f14 · 파이프라인 #485 | 모델 @v4 그대로 · v13 | 시험 37건 + 파이프라인 시험 8건 → test·ct·approve·build → 2026-12-23 10:14 deploy → `make verify` 6항목 ✔ | 배포 중에는 재지 않음 |
 | **v14 DATA+MODEL** — 확정 라벨(NC=천진한 어린이)·새 문장 65개 → @v5, 이미지 빌드 안에서 make pipeline | 6ee50f0 · 데이터 8c63a8eb · 파이프라인 #495 | run 3f2cc743 → @v5(LR, 승인 pioneer7) · v14 | 게이트 통과 f1 0.878 ≥ @v4 0.719(새 라벨 기준) → build 안 재현 통과 → 2026-12-23 11:07 deploy → `make verify` 6항목 ✔ | 배포 중에는 재지 않음. 도메인 예측 «우와 저것 좀 봐! 신기하다!» → NC 0.89 |
 | **v16 DATA+MODEL** — 시드 84문장(틀 28 × 3, seed 42), `make data-release` 첫 실제 사용, 자동 되돌리기(v15 는 따로 배포하지 않고 여기에 포함) | 8029f72 · 데이터 1a13787b · 파이프라인 #500 | run ea3de5cb → @v6(NB, 승인 pioneer7) · v16 | 게이트 통과 f1 0.892 ≥ @v5 0.878 → 4단계 모두 초록(연구자 확인) → 2026-12-23 12:21 무렵 deploy → `make verify` 6항목 ✔ | 배포 무렵 밖에서 50번 요청, 200 아님 0(교체 전 과정을 덮었는지는 불확실). deploy 로그의 «교체 중 끊김» 값은 아직 받지 못함 |
-| 현재 | 8029f72 | 모델 ta-life-games@v6(NB) · v16 | 운영 | 승인 `manifests/approvals/ta-life-games-v6.json` |
+| **v17 CODE** — api·web 파드 2개, PDB, 마이그레이션 잠금, nginx 연결 재시도 | b7625ff · 데이터 1a13787b(그대로) · 파이프라인 #501 | 모델 그대로 @v6 · v17 | 파이프라인 Passed(2분 50초) → 2026-12-23 deploy → `make verify` 6항목 ✔ · 파드 2/2, 2/2 Ready, 재시작 0 | 배포 뒤 밖에서 30번 요청, 200 아님 0. 교체 중 끊김 값은 아직 받지 못함(deploy 로그) |
+| 현재 | b7625ff | 모델 ta-life-games@v6(NB) · v17 · 파드 api 2, web 2 | 운영 | 승인 `manifests/approvals/ta-life-games-v6.json` |
 
 ## 게이트 변경 기록
 
