@@ -1,6 +1,6 @@
 # 모델·데이터·make pipeline 전개 — ta-life-games
 
-- 작성: 2026-12-23 · 운영 v13 기준 · 틀: 「모델_데이터_Make_pipeline_전개_템플릿」 0~9절
+- 작성: 2026-12-23 · 운영 v13 · 준비 중 v14 기준 · 틀: 「모델_데이터_Make_pipeline_전개_템플릿」 0~9절
 - «측정» = 스크립트가 계산한 값(명령을 함께 적음) · «기록» = `deploy/RELEASES.md` 에 남은 값 · «미확인» = 아직 근거가 없는 칸
 - 릴리스 한 줄 = 코드 sha + 데이터 해시 + MLflow run + 이미지 태그
 
@@ -33,15 +33,15 @@
 ## 2. 모델 선정
 
 - 주 지표: **macro-F1** (7종을 같은 비중으로 평균)
-- 기준선 B0: **0.2345** — 문장을 보지 않는 DummyClassifier(stratified, seed 2612). 가장 많은 라벨만 답하면 0.0421. 측정: `make baseline`
+- 기준선 B0: **0.1937** — 문장을 보지 않는 DummyClassifier(stratified, seed 2612). 가장 많은 라벨만 답하면 0.0610. 측정: `make baseline`(2026-12-23, 확정 라벨. 라벨을 고치기 전에는 0.2345)
 
 | 후보 | 알고리즘 | 고른 이유 | 검증 F1(측정) | 크기 · 학습 시간(측정) |
 |---|---|---|---:|---|
-| M1 `lr` | 글자 1~3그램 + 로지스틱 회귀 | 적은 데이터에 안정적 | **0.781** | 582KB · 0.1초 |
-| M2 `nb` | 글자 1~3그램 + 나이브 베이즈 | 빠르고 단순, 지금 운영 | 0.768 | 585KB · 0.1초 미만 |
-| M3 `word` | 낱말 1~2그램 + 로지스틱 회귀 | 글자 단위와 비교 | 0.493 | 재지 않음 |
+| M1 `lr` | 글자 1~3그램 + 로지스틱 회귀 | 적은 데이터에 안정적 | **0.662** | 658KB · 0.3초 |
+| M2 `nb` | 글자 1~3그램 + 나이브 베이즈 | 빠르고 단순, 운영 @v4 | 0.632 | 재지 않음 |
+| M3 `word` | 낱말 1~2그램 + 로지스틱 회귀 | 글자 단위와 비교 | 0.427 | 309KB · 0.1초 |
 
-측정: `make select`·`make train`(2026-12-23, 임시 MLflow). 후보 정의는 `params.yaml`.
+측정: `make select`·`make train`(2026-12-23, 데이터 8c63a8eb). 후보 정의는 `params.yaml`.
 
 | 크기 상한 | 값 | 상태 |
 |---|---|---|
@@ -59,9 +59,10 @@
 |---|---|---:|---|---|
 | `data/raw/ego_utterances.csv` | Claude Code 가 문장과 라벨을 함께 생성(합성) | 349 | 미확인 — 정해야 한다 | 실존 인물 정보 없음(기록) |
 | `data/raw/ego_utterances_d2.csv` | 위와 같음 | 84 | 미확인 — 정해야 한다 | 위와 같음 |
+| `data/raw/ego_utterances_d3.csv` | Claude Code(`claude-opus-5-6`)가 생성, 연구자가 확정 | 65 | 미확인 — 정해야 한다 | 위와 같음 |
 | `content/scenarios/*.yaml` | 게임 장면의 선택지 | 53 (중복 8 제거 뒤) | 이 프로젝트 | 없음 |
 
-- 합성 기록: 생성 도구 Claude Code(`claude-opus-5-5`), 2026-12-22. **생성 스크립트·시드·문장 틀이 없어 똑같이 다시 만들 수 없다.** 대신 파일을 커밋하고 파일별 해시를 `data/DATA.json` 의 `raw_files` 에 남긴다(ea724a47 · a057405b).
+- 합성 기록: 생성 도구 Claude Code(`claude-opus-5-5`), 2026-12-22. **생성 스크립트·시드·문장 틀이 없어 똑같이 다시 만들 수 없다.** 대신 파일을 커밋하고 파일별 해시를 `data/DATA.json` 의 `raw_files` 에 남긴다.
 - 수집은 사람이 CI 밖에서 하고, CI 는 커밋된 파일만 쓴다.
 
 ## 4. 학습용 데이터 만들기 (`ml/prepare.py`)
@@ -70,33 +71,40 @@
 |---|---|
 | 정규화 | 공백 정리. 글자 조각내기는 학습과 API 가 같은 식이고 게이트가 대조한다 |
 | 중복 제거 | 8건 제거. 같은 문장에 다른 라벨이면 멈춘다 |
-| 라벨 검토 | **아직 — 연구자 검토 전.** `data/review/` 의 «확정 라벨» 이 채워져야 한다 |
-| 분할 | 학습 329 · 검증 66 · 시험 81 · 최신 10. 문장 해시로 배정해 데이터가 늘어도 자리가 바뀌지 않는다 |
-| 시험셋 동결 | TEST_HASH **a13d948b**. 바뀌면 `make prepare` 가 멈춘다 |
-| 기록 | `data/DATA.json`(틀의 MANIFEST.json) · data_hash **24808a19** · seed 2612 |
+| 라벨 검토 | NC·FC 125문장과 새 65문장을 연구자가 확정(2026-12-22~23). **AI 초안을 함께 보며 정했고 190문장 중 189문장이 초안과 같다.** 나머지 유형의 라벨은 아직 검토 전 |
+| 분할 | 학습 387 · 검증 72 · 시험 81 · 최신 11. 문장 해시로 배정해 데이터가 늘어도 자리가 바뀌지 않는다 |
+| 시험셋 동결 | TEST_HASH **4ddaeebb**. 문장 81개는 그대로이고 NC 의 뜻이 바뀌어 라벨 15개만 고쳤다(전 a13d948b). 그래서 전후 점수를 바로 비교할 수 없다 |
+| 기록 | `data/DATA.json`(틀의 MANIFEST.json) · data_hash **8c63a8eb** · seed 2612 |
 
-**틀과 다른 점 — 그룹 단위 분할이 아니다.** 합성할 때 문장 틀 번호를 남기지 않아 묶을 기준이 없고, 시험셋은 이미 얼렸다. 대신 비슷한 문장을 잰다. 측정(`make baseline`): 시험 81문장 중 학습과 똑같은 문장 0, 비슷한 문장(글자 유사도 0.6 이상) 1. 그 문장을 빼도 champion F1 은 0.936 → 0.935 다. 글자 유사도로는 뜻만 비슷한 문장을 찾지 못한다.
+**틀과 다른 점 — 그룹 단위 분할이 아니다.** 합성할 때 문장 틀 번호를 남기지 않아 묶을 기준이 없고, 시험셋은 이미 얼렸다. 대신 비슷한 문장을 잰다. 측정(`make baseline`): 시험 81문장 중 학습과 똑같은 문장 0, 비슷한 문장(글자 유사도 0.6 이상) 1. 그 문장을 빼도 @v4 의 F1 은 0.719 → 0.725 로 거의 같다. 글자 유사도로는 뜻만 비슷한 문장을 찾지 못한다.
 
 ## 5. make pipeline
 
+**이미지 빌드 안에서 돈다**(`backend/Dockerfile` 의 `train` 단계: `RUN make test-ml pipeline image-model`). 게이트 미달이면 빌드가 멈추고 이미지가 없다.
+
 | 틀의 단계 | 우리 명령 | 산출 | 실패하면 | 어디서 |
 |---|---|---|---|---|
-| 데이터 | `make prepare` | DATA.json, train·val·test·recent.csv | 라벨 충돌·시험셋 변경·계약과 다른 게이트에서 멈춤 | CI `ct` |
-| (고르기) | `make select` | select.json | 멈춤 | CI `ct` |
-| 학습 | `make train` | candidate.json, MLflow run | 120초 초과면 exit 1 | CI `ct` |
-| 게이트 | `make evaluate` | gate.json (틀의 metrics.json) | exit 1 → 등록하지 않음 | CI `ct` |
-| 등록 | `make register` | 등록 판(candidate) | 다른 후보의 게이트 결과면 거부 | CI `ct` · camp-host |
-| 승인 | `make approve V= BY=` | champion·승인 기록 | 게이트 통과 기록이 없으면 거부 | 사람 ▶ |
+| 데이터 | `make prepare` | DATA.json, train·val·test·recent.csv | 라벨 충돌·시험셋 변경·계약과 다른 게이트에서 멈춤 | build 안 |
+| (고르기) | `make select` | select.json | 멈춤 | build 안 |
+| 학습 | `make train` | candidate.json, MLflow run | 120초 초과면 exit 1 | build 안 |
+| 게이트 | `make evaluate` | gate.json (틀의 metrics.json) | exit 1 → **이미지 없음** | build 안 |
+| 승인 대조 | `make image-model` | models/ta-life-games.json | 승인된 champion 과 다르면 exit 1 → 이미지 없음 | build 안 |
+| 등록 | `make pipeline` 의 끝 | 등록 판(candidate) | 등록만 실패 | 손 (camp-host) |
+| 승인 | `make approve V= BY=` | champion.json·승인 기록 → 커밋 | 게이트 통과 기록이 없으면 거부 | 손 (사람) |
 | 배포 | GitLab `deploy` ▶ (예비 `make deploy V=`) | 새 파드 | 준비 안 되면 옛 파드 유지 | 사람 ▶ |
 | 확인 | `make verify` | 판·모델·데이터·DB 대조 | exit 1 | 손 |
 | 되돌리기 | `make rollback` | 앞 판 | — | 손 |
 
-틀과 다르게 둔 것:
+순서: 데이터·모델을 바꿈 → camp-host 에서 `make pipeline` → `make approve` → `VERSION` 올려 push → 빌드 안에서 다시 학습·게이트·대조 → `deploy` ▶.
 
-- **학습을 이미지 빌드 안에서 하지 않는다.** API 가 Node 라 학습(Python)은 CI `ct` 작업이 하고, 승인된 모델 파일만 이미지에 굽는다.
-- **후보가 게이트에서 탈락해도 이미지는 만들어진다.** 그때는 지금 champion 을 싣는다. 코드만 바뀐 판도 내보내야 하기 때문이다. 탈락한 모델이 이미지에 들어가지는 않는다.
-- **이미지 태그는 `v12` 와 커밋 sha 두 개다.** 같은 판 이름으로 다른 커밋을 지으면 CI 가 멈춘다.
-- **단계마다 늘 다시 돈다.** 파일 시각으로 건너뛰지 않으므로 `.DELETE_ON_ERROR` 가 막으려는 문제(탈락한 결과가 통과로 보임)가 생기지 않는다.
+틀의 Dockerfile 과 다르게 둔 것:
+
+- **서빙은 Python 이 아니라 Node 다.** `FROM python:3.12-slim AS train` 에서 학습하고, `FROM node:22-alpine` 이 모델 JSON 만 받는다. slim 에는 make 가 없어 apt 로 넣는다. 3.12 는 numpy 2.5.5 의 최소 조건이다.
+- **학습 단계에 VERSION 을 복사하지 않는다.** 판만 올라가도 학습 층의 캐시가 깨지기 때문이다. 코드만 바뀐 판은 다시 학습하지 않는다(R2 원칙).
+- **승인 대조를 더했다.** 빌드 안 MLflow 는 빌드와 함께 사라지므로, 사람이 승인한 판을 빌드가 그대로 재현했는지 시험 81문장의 확률로 확인한다(허용 차이 0.001).
+- **이미지 태그는 판 이름과 커밋 sha 두 개다.** 같은 판 이름으로 다른 커밋을 지으면 CI 가 멈춘다.
+
+확인(2026-12-23, Python 3.12, 복사되는 파일만으로 재현): 승인 전 → 멈춤 · 승인 후 → 통과(차이 0) · 게이트 미달(낱말 후보 0.728) → 멈춤. 실제 docker 빌드는 러너에서 처음 돈다.
 
 ## 6. Kubernetes 전개
 
@@ -124,6 +132,7 @@
 | R4 탈락 ② | 낱말 단위 | 969a1c6 | 24808a19 | e5f23a92 | — | ✘ 0.572 | 미배포 |
 | R4 탈락 ③ | lr, 학습+검증으로 재학습 | f877ced-dirty | 24808a19 | 2e16d798 | — | ✘ 0.903 | 미배포 |
 | R5 | 장애(모델 경로 오류) → undo | — | — | — | v6 복귀 | — | 복귀, 비-200 0/225 |
+| 이후 | 데이터: 라벨 90개 정정 + 65문장, 모델 LR | 7f441ee | 8c63a8eb | 3f2cc743 → @v5(승인 대기) | v14 | 통과 0.878 (champion @v4 0.719) | 준비 중 |
 
 v3~v6 은 릴리스 폴더로 배포한 판이라 GitLab 이미지가 없다. 이후 v12 부터의 기록은 `deploy/RELEASES.md` 에 있다.
 
@@ -132,14 +141,14 @@ v3~v6 은 릴리스 폴더로 배포한 판이라 GitLab 이미지가 없다. �
 | 항목 | 증거 | 상태 |
 |---|---|---|
 | ① 코드 | API 시험 37건 · 파이프라인 시험 8건(`make test-ml`) · `/health` 200 | ✔ |
-| ② 데이터 | 파일별 sha256 8자·라벨 분포(`data/DATA.json`) · TEST_HASH a13d948b | ✔ |
-| ③ 학습 | MLflow run bb1a126b · data_hash 태그 · 전처리와 모델이 한 파일 | ✔ |
+| ② 데이터 | 파일별 sha256 8자·라벨 분포(`data/DATA.json`) · TEST_HASH 4ddaeebb | ✔ |
+| ③ 학습 | MLflow run 3f2cc743(@v5) · data_hash 태그 · 전처리와 모델이 한 파일 | ✔ 승인 대기 |
 | ④ 이미지 | v13 · 파이프라인 #485: test·ct·approve·build·deploy·smoke(#1565) 모두 통과 · api 280MB | ✔ |
 | ⑤ 운영 | rollout·undo 성공(R5) · 교체 중 실패 0(R2~R5, v7, v11) · `make verify` 모두 ✔ | ✔ v12·v13 교체 중에는 재지 않음 |
 
-**아직 빈 칸:** 라벨 검토(4절) · 합성 문장 라이선스(3절). 틀의 기준으로는 이 칸들이 채워져야 전개가 끝난 것이다.
+**아직 빈 칸:** 합성 문장 라이선스(3절) · v5 승인과 v14 배포(7절) · NC·FC 밖의 라벨 검토(4절).
 
-읽을 때 주의: 0.936 은 AI 가 붙인 라벨과 같은 정도이고, NC 문장의 라벨은 새 정의(천진한 어린이)와 맞지 않는다. 자세한 내용은 `MODEL_판정모델과_학습데이터.md` 3절.
+읽을 때 주의: @v5 의 0.878 은 낙관적인 값이다. 같은 데이터로 5겹 교차검증을 5번 하면 0.780(±0.035)이고, 학습에 쓰지 않은 새 문장 11개 중에서는 5개만 맞혔다. 시험 문장에 NC 4개, FC 5개뿐이라 두 유형의 점수는 불안정하다.
 
 ## 9. 막히면
 
@@ -147,7 +156,8 @@ v3~v6 은 릴리스 폴더로 배포한 판이라 GitLab 이미지가 없다. �
 |---|---|
 | `얼린 시험셋이 바뀌었다` | `git checkout data/test.csv` |
 | `게이트 설정 오류` | `gate.yaml` 을 되돌린다. 값을 바꾸려면 DDBM 계약부터 바꾼다 |
-| `vs_champion ✘` | 정상적인 탈락이다. 합격선을 낮추지 말고 데이터·모델을 고친다 |
+| `vs_champion ✘` | 정상적인 탈락이다. 이미지가 만들어지지 않는다. 합격선을 낮추지 말고 데이터·모델을 고친다 |
+| `승인된 … 과 다르다` | `make pipeline` → `make approve` 뒤 `models/champion.json` 을 커밋한다 |
 | CI build 에서 `이미 다른 커밋으로` | `VERSION` 을 올려 다시 push |
 | `make verify` 의 version ✘ | GitLab 에서 `deploy` ▶ 를 눌렀는지 본다 |
 | `missing separator` | Makefile 레시피 줄은 탭으로 시작한다 |

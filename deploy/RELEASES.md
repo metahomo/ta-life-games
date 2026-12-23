@@ -29,11 +29,13 @@
 ## 게이트 변경 기록
 
 - 2026-12-23: 게이트 값을 `ml/evaluate.py` 에서 `gate.yaml` 로 옮겼다. f1_min 0.8 · champion 비교 · p95 · 크기는 **그대로**. 기준선 B0 0.2345 초과와 학습 시간 ≤ 120초를 **더했다**(R5 뒤에 추가, 지난 판정 결과는 바뀌지 않음). 시험셋 해시 a13d948b 가 바뀌면 `make prepare` 가 멈춘다.
+- 2026-12-23: NC 를 «천진한 어린이» 로 다시 정의하고 연구자가 라벨을 확정해 **시험 문장 81개 중 15개의 라벨을 고쳤다.** test_sha8 a13d948b → 4ddaeebb, 기준선 B0 0.2345 → 0.1937(같은 방법으로 다시 잼). 합격선 0.8 은 그대로다. 문장은 바꾸지 않았다.
 
 ## 배포 경로 (2026-12-23 기준)
 
-- **기본: GitLab CI** — `VERSION` 을 올려 push → test·ct 자동 → approve ▶ → build 자동 → deploy ▶ → smoke 자동(`k8s/*.yaml`, 이미지 `pioneer7/ta-life-games-*`).
-  - `VERSION` 을 올리지 않은 push 는 approve 를 누르지 않는다(같은 판 이름의 이미지가 있어 build 가 멈춘다). `-o ci.skip` 으로 push 하면 점검판 CI 가 «기록 없음» 이 된다.
+- **기본: GitLab CI** — `VERSION` 을 올려 push → test 자동 → build 자동(api 는 빌드 안에서 make pipeline) → deploy ▶ → smoke 자동(`k8s/*.yaml`, 이미지 `pioneer7/ta-life-games-*`).
+  - v14 부터 `ct`·`approve` 단계가 없다. 모델 승인은 camp-host 에서 `make approve` 로 하고 `models/champion.json` 을 커밋한다.
+  - `VERSION` 을 올리지 않은 push 는 build 가 실패한다(같은 판 이름의 이미지가 이미 있다). `-o ci.skip` 으로 push 하면 점검판 CI 가 «기록 없음» 이 된다.
 - **예비: 릴리스 폴더 판** — GitLab 을 못 쓸 때(2026-12-22 까지 쓴 방식).
   - `deploy/release.sh` → `~/ta-life-games-releases/<VERSION>/` (리눅스 arm64·musl 의존성, 읽기 전용, 같은 판 재생성 금지)
   - `deploy/deploy-local.sh [판]` → `deploy/k8s/*.yaml` (공용 이미지 node:22-alpine·nginx-unprivileged + hostPath)
