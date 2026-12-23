@@ -1,0 +1,10 @@
+# gate.yaml — 품질 게이트의 정본. 결과를 보고 값을 고치지 않는다. 바꾸면 deploy/RELEASES.md 에 한 줄 적는다.
+# f1_min·vs_champion 은 계약(.abc/deploy.yaml ml.gate)과 같아야 한다 — 다르면 make prepare 가 멈춘다.
+metric: f1             # macro-F1 (자아상태 7종 평균)
+f1_min: 0.8            # 이 값 미만이면 탈락
+vs_champion: true      # 지금 운영 모델보다 낮으면 탈락
+baseline: 0.2345       # B0 = DummyClassifier(stratified, seed 2612). 이보다 높아야 한다. 측정: make baseline (2026-12-23)
+p95_ms_max: 150        # 예측 한 건 p95
+model_mb_max: 50       # 모델 파일 크기
+train_sec_max: 120     # 학습 시간
+test_sha8: a13d948b    # 얼린 시험셋(data/test.csv) sha256 앞 8자. 바뀌면 make prepare 가 멈춘다

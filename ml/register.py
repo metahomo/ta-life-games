@@ -22,6 +22,10 @@ def main() -> None:
     gate = json.load(open(os.path.join(OUT, "gate.json"), encoding="utf-8"))
     if not gate["pass"]:
         sys.exit("✘ 게이트 탈락 후보는 등록하지 않는다 — 운영 모델은 그대로다")
+    # 게이트 뒤에 다시 학습했으면 gate.json 은 다른 모델의 합격증이다
+    meta = json.load(open(os.path.join(OUT, "candidate.meta.json"), encoding="utf-8"))
+    if gate["run_id"] != meta["run_id"]:
+        sys.exit("✘ 게이트 결과가 지금 후보의 것이 아니다 — make evaluate 를 다시 돌린다")
     c = MlflowClient()
     mv = mlflow.register_model(f"runs:/{gate['run_id']}/model", MODEL)
     c.set_registered_model_alias(MODEL, "candidate", mv.version)

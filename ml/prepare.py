@@ -23,6 +23,8 @@ from collections import Counter
 
 import yaml
 
+from settings import load_gate
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 LABELS = ["CP", "NP", "A", "FC", "NC", "AC", "RC"]  # 판정 출력 계약(judge-output.schema.json)의 ego_state
@@ -82,9 +84,12 @@ def collect() -> tuple[list[dict], int]:
 
 
 def main() -> None:
+    gate = load_gate()  # 게이트 설정이 계약과 다르면 여기서 멈춘다
     rows, dups = collect()
     test_path, train_path = os.path.join(DATA, "test.csv"), os.path.join(DATA, "train.csv")
     if os.path.exists(test_path):
+        if sha8(test_path) != gate["test_sha8"]:
+            sys.exit(f"✘ 얼린 시험셋이 바뀌었다: {sha8(test_path)} ≠ gate.yaml test_sha8 {gate['test_sha8']} — git checkout data/test.csv 로 되돌린다")
         test = read_csv(test_path)  # 얼린 시험셋 — 그대로 쓴다
         frozen = True
     else:
@@ -119,6 +124,8 @@ def main() -> None:
     rec["ratios"] = {"test": TEST_RATIO, "val": VAL_RATIO, "recent": RECENT_RATIO}
     rec["duplicates_removed"] = dups
     rec["sources"] = dict(Counter(r["source"].split("/")[0] for r in rows))
+    # 원천 파일별 해시 — 어느 원천에서 나온 데이터인지 되짚는다(data_hash 계산에는 넣지 않는다)
+    rec["raw_files"] = {os.path.basename(p): sha8(p) for p in raws}
     rec["data_hash"] = hashlib.sha256("".join(rec[k]["sha8"] for k in parts).encode()).hexdigest()[:8]
     with open(os.path.join(DATA, "DATA.json"), "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=2)

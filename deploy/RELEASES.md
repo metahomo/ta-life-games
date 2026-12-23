@@ -25,6 +25,10 @@
 | **v12** — NC 이름 «천진한 어린이» 통일 · GitLab CI 전체 경로 | ff2cdc2 · 파이프라인 #475 | 모델 @v4 그대로 · v12 | 시험 37건 → test·ct·approve·build → 2026-12-23 09:47 deploy → 도메인 `/api/health` v12·DB·모델 ok 확인 | 배포 중에는 재지 않음(배포 뒤 200 5/5) |
 | 현재 | ff2cdc2 | 모델 ta-life-games@v4(NB) · v12 | 운영 | manifest 없음(`deploy/manifest.py` 는 릴리스 폴더 판만 읽는다). 이미지 api `sha256:a2ea0f815ed0` · web `sha256:13acb6691a6d` |
 
+## 게이트 변경 기록
+
+- 2026-12-23: 게이트 값을 `ml/evaluate.py` 에서 `gate.yaml` 로 옮겼다. f1_min 0.8 · champion 비교 · p95 · 크기는 **그대로**. 기준선 B0 0.2345 초과와 학습 시간 ≤ 120초를 **더했다**(R5 뒤에 추가, 지난 판정 결과는 바뀌지 않음). 시험셋 해시 a13d948b 가 바뀌면 `make prepare` 가 멈춘다.
+
 ## 배포 경로 (2026-12-23 기준)
 
 - **기본: GitLab CI** — `VERSION` 을 올려 push → test·ct 자동 → approve ▶ → build 자동 → deploy ▶ → smoke 자동(`k8s/*.yaml`, 이미지 `pioneer7/ta-life-games-*`).

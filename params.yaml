@@ -1,0 +1,8 @@
+# params.yaml — 후보 알고리즘(M1~M3). make select 가 검증 세트로 하나를 고르고, 시험셋은 고르는 데 쓰지 않는다.
+# 한 번만 다른 후보로 돌리기: ALGO=nb make train
+default: lr
+candidates:
+  lr:   { algo: lr, analyzer: char_wb, ngram_min: 1, ngram_max: 3, min_df: 1, sublinear_tf: true, C: 10.0 }
+  nb:   { algo: nb, analyzer: char_wb, ngram_min: 1, ngram_max: 3, min_df: 1, sublinear_tf: true, alpha: 0.1 }
+  # 단어 단위(두 글자 이상 낱말·두 낱말 묶음) — 글자 단위와 비교하는 후보
+  word: { algo: lr, analyzer: word, ngram_min: 1, ngram_max: 2, min_df: 1, sublinear_tf: true, C: 10.0 }

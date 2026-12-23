@@ -3,6 +3,10 @@
 #   make approve V=<판> BY=<승인자> NOTE='<근거>'   사람의 운영 승인 → champion·models/ 갱신·승인 기록(manifests/approvals)
 #   make rollback-model V=<판> BY=<이름>           champion 을 옛 판으로(기록 남김)
 #   make champion-file                            지금 champion 모델 파일만 models/ 로(코드만 바뀐 판)
+#   make baseline   기준선 B0·누수 점검(읽기만)      make test-ml   게이트·데이터 규칙 시험
+#   make verify     운영 확인: 판·모델·데이터 해시·DB(읽기만)
+#   make deploy V=<판>    러너가 지은 이미지로 api·web 교체(평소에는 GitLab deploy ▶ 를 쓴다)
+#   make rollback   api·web 을 바로 앞 판으로. DB 스키마·MLflow champion·Secret 은 되돌아가지 않는다
 #   make mlflow     MLflow 서버(127.0.0.1:5207, pm2 p7-mlflow) 켜기
 # 파이썬은 camp 공용 가상환경(mlflow 3.18 · scikit-learn)을 쓴다 — 각자 설치하지 않는다.
 PY ?= /Users/Shared/camp/mlflow-venv/bin/python
@@ -10,11 +14,15 @@ export MLFLOW_TRACKING_URI ?= http://127.0.0.1:5207
 export MLFLOW_DISABLE_AGENT_HINT = 1
 MLFLOW_HOME ?= $(HOME)/ta-life-games-mlflow
 
+NS ?= pioneer7
+URL ?= https://p7.axcamp.com
+
+.PHONY: baseline test-ml verify deploy rollback
 .PHONY: pipeline prepare select train evaluate register approve rollback-model champion-file mlflow
 pipeline: prepare select train evaluate register
 
 prepare:
-	cd ml && $(PY) -I prepare.py
+	cd ml && $(PY) prepare.py
 train:
 	cd ml && $(PY) train.py
 evaluate:
@@ -31,6 +39,27 @@ rollback-model:
 	cd ml && $(PY) approve.py --rollback "$(V)" "$(BY)" "$(NOTE)"
 champion-file:
 	cd ml && $(PY) approve.py --fetch-champion
+
+baseline:
+	cd ml && $(PY) baseline.py
+test-ml:
+	cd ml && $(PY) -m unittest -q test_ml
+verify:
+	@python3 deploy/verify.py "$(URL)" $(V)
+deploy:
+	@[ -n "$(V)" ] || { echo "사용법: make deploy V=<판>  (예: V=v12, 러너가 이미 지은 판만)"; exit 2; }
+	kubectl -n $(NS) set image deploy/ta-life-games-api api=pioneer7/ta-life-games-api:$(V)
+	kubectl -n $(NS) set image deploy/ta-life-games-web web=pioneer7/ta-life-games-web:$(V)
+	kubectl -n $(NS) annotate deploy/ta-life-games-api deploy/ta-life-games-web --overwrite kubernetes.io/change-cause="$(V) make deploy"
+	kubectl -n $(NS) rollout status deploy/ta-life-games-api --timeout=180s
+	kubectl -n $(NS) rollout status deploy/ta-life-games-web --timeout=120s
+	@python3 deploy/verify.py "$(URL)" $(V)
+rollback:
+	kubectl -n $(NS) rollout undo deploy/ta-life-games-api
+	kubectl -n $(NS) rollout undo deploy/ta-life-games-web
+	kubectl -n $(NS) rollout status deploy/ta-life-games-api --timeout=180s
+	kubectl -n $(NS) rollout status deploy/ta-life-games-web --timeout=120s
+	@curl -fsS "$(URL)/api/health"; echo
 
 mlflow:
 	mkdir -p $(MLFLOW_HOME)/artifacts

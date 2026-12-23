@@ -62,5 +62,9 @@
     "raw": 433,
     "scene": 53
   },
+  "raw_files": {
+    "ego_utterances.csv": "ea724a47",
+    "ego_utterances_d2.csv": "a057405b"
+  },
   "data_hash": "24808a19"
 }

@@ -3,6 +3,7 @@
 계약(.abc/deploy.yaml) ml.gate: { metric: f1, min: 0.8, vs_champion: true }
 지침(규모 기준): /predict p95 ≤ 150ms · 모델 파일 ≤ 50MB(이미지 1GB 안에서 여유)
 챔피언 비교: MLflow 등록 모델의 alias «champion» 을 같은 얼린 시험셋으로 다시 채점해 비교한다.
+수치의 정본은 gate.yaml 이다. 기준선 B0(문장을 보지 않는 모델)보다 높은지, 학습 시간이 상한 안인지도 본다.
 게이트 수치는 결과를 보기 전에 정했다 — 미달일 때 수치를 낮추는 것은 처방이 아니다(데이터·모델을 고친다).
 """
 from __future__ import annotations
@@ -18,11 +19,12 @@ from mlflow import MlflowClient
 from sklearn.metrics import f1_score
 
 from model import predict_json
+from settings import load_gate
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "out")
 MODEL = os.environ.get("MLFLOW_MODEL", "ta-life-games")  # 계약 ml.mlflow.model
-GATE = {"f1_min": 0.8, "vs_champion": True, "p95_ms_max": 150.0, "model_kb_max": 50 * 1024}
+GATE = load_gate()  # gate.yaml
 
 
 def champion() -> tuple[dict | None, str | None]:
@@ -63,9 +65,11 @@ def main() -> None:
     champ_f1 = f1_of(champ) if champ else None
     checks = {
         "f1_min": (f1 >= GATE["f1_min"], f"f1 {f1:.3f} ≥ {GATE['f1_min']}"),
+        "baseline": (f1 > GATE["baseline"], f"기준선 B0 {GATE['baseline']} 초과"),
         "vs_champion": ((champ_f1 is None) or f1 >= champ_f1, f"챔피언 {champ_ver} f1 {champ_f1:.3f} 이상" if champ else "챔피언 없음(첫 판)"),
         "p95_ms": (meta["metrics"]["p95_ms"] <= GATE["p95_ms_max"], f"p95 {meta['metrics']['p95_ms']:.2f}ms ≤ {GATE['p95_ms_max']}"),
-        "model_kb": (meta["metrics"]["model_kb"] <= GATE["model_kb_max"], f"모델 {meta['metrics']['model_kb']:.0f}KB"),
+        "model_kb": (meta["metrics"]["model_kb"] <= GATE["model_mb_max"] * 1024, f"모델 {meta['metrics']['model_kb']:.0f}KB ≤ {GATE['model_mb_max']}MB"),
+        "train_sec": (meta["metrics"]["train_seconds"] <= GATE["train_sec_max"], f"학습 {meta['metrics']['train_seconds']:.1f}s ≤ {GATE['train_sec_max']}s"),
         "export_parity": (parity < 1e-4, f"내보내기 대조 오차 {parity:.1e}"),
     }
     ok = all(v[0] for v in checks.values())

@@ -9,6 +9,7 @@ import csv
 import json
 import os
 import subprocess
+import sys
 import time
 
 import mlflow
@@ -16,18 +17,14 @@ import mlflow.sklearn
 from sklearn.metrics import accuracy_score, f1_score
 
 from model import build, dumps, export, latency_p95_ms
+from settings import load_gate, load_params
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "out")
 EXPERIMENT = os.environ.get("MLFLOW_EXPERIMENT", "ta-life-games")  # 계약 ml.mlflow.experiment
-# 후보 알고리즘. 무엇을 학습할지는 ① ALGO 환경변수 ② make select 결과(data/out/select.json, 검증 세트 기준) ③ lr 순.
+# 후보 알고리즘. 무엇을 학습할지는 ① ALGO 환경변수 ② make select 결과(data/out/select.json, 검증 세트 기준) ③ params.yaml 의 default 순.
 # 시험셋(얼림)은 고르는 데 쓰지 않는다 — 게이트(evaluate.py)에서 한 번만 본다.
-ALGOS = {
-    "lr": {"algo": "lr", "analyzer": "char_wb", "ngram_min": 1, "ngram_max": 3, "min_df": 1, "sublinear_tf": True, "C": 10.0},
-    "nb": {"algo": "nb", "analyzer": "char_wb", "ngram_min": 1, "ngram_max": 3, "min_df": 1, "sublinear_tf": True, "alpha": 0.1},
-    # 단어 단위(띄어쓰기로 나눈 두 글자 이상 낱말·두 낱말 묶음) — 글자 단위와 비교하는 후보
-    "word": {"algo": "lr", "analyzer": "word", "ngram_min": 1, "ngram_max": 2, "min_df": 1, "sublinear_tf": True, "C": 10.0},
-}
+ALGOS, DEFAULT = load_params()  # params.yaml
 
 
 def chosen() -> tuple[str, str]:
@@ -36,7 +33,7 @@ def chosen() -> tuple[str, str]:
     p = os.path.join(OUT, "select.json")
     if os.path.exists(p):
         return json.load(open(p, encoding="utf-8"))["best"], "make select(검증 세트)"
-    return "lr", "기본값"
+    return DEFAULT, "기본값"
 
 
 NAME, WHY = chosen()
@@ -52,7 +49,7 @@ def load(name: str) -> tuple[list[str], list[str]]:
 def git_sha() -> str:
     try:
         sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
-        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "ml", "data/raw", "content/scenarios"], cwd=ROOT).returncode != 0
+        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "ml", "data/raw", "content/scenarios", "gate.yaml", "params.yaml"], cwd=ROOT).returncode != 0
         return sha + ("-dirty" if dirty else "")
     except Exception:
         return "none"
@@ -107,6 +104,9 @@ def main() -> None:
         with open(os.path.join(OUT, "candidate.meta.json"), "w", encoding="utf-8") as f:
             json.dump({**meta, "metrics": metrics}, f, ensure_ascii=False, indent=2)
     print(f"✔ 학습 {NAME}({WHY}) run {run.info.run_id[:8]}  val_f1 {metrics['val_f1']:.3f} · 시험 f1 {metrics['f1']:.3f} · 정확도 {metrics['accuracy']:.3f} · p95 {metrics['p95_ms']:.2f}ms · {metrics['model_kb']:.0f}KB · {train_sec:.1f}s")
+    limit = load_gate()["train_sec_max"]
+    if train_sec > limit:
+        sys.exit(f"✘ 학습 시간 {train_sec:.0f}s 가 상한 {limit}s 를 넘었다(gate.yaml)")
 
 
 if __name__ == "__main__":
