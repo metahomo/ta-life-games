@@ -1,0 +1,20 @@
+{
+  "model_version": "ta-life-games@v7",
+  "action": "approve",
+  "approved_by": "pioneer7",
+  "approved_at": "2026-12-23T08:10:28Z",
+  "note": "연구자가 대화에서 승인. 라벨 확정 문장 399개로 재학습(설정 그대로), 데이터 커밋 bbc2c6f",
+  "previous_champion": "ta-life-games@v6",
+  "run_id": "b4b6370f46e644d0a47c42483aeb3269",
+  "data_hash": "ad63fed9",
+  "training_commit": "f039dd9-dirty",
+  "evaluation": {
+    "gate": "pass",
+    "f1": 0.9398378623960019,
+    "val_f1": 0.8097606375309513,
+    "recent_f1": 0.74848660111818,
+    "champion_f1_at_gate": 0.8915404816025934,
+    "p95_ms": 2.709824700332318,
+    "report": "runs:/b4b6370f46e644d0a47c42483aeb3269"
+  }
+}
