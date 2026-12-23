@@ -3,8 +3,8 @@
 metric: f1             # macro-F1 (자아상태 7종 평균)
 f1_min: 0.8            # 이 값 미만이면 탈락
 vs_champion: true      # 지금 운영 모델보다 낮으면 탈락
-baseline: 0.2345       # B0 = DummyClassifier(stratified, seed 2612). 이보다 높아야 한다. 측정: make baseline (2026-12-23)
+baseline: 0.1937       # B0 = DummyClassifier(stratified, seed 2612). 이보다 높아야 한다. 측정: make baseline (2026-12-23)
 p95_ms_max: 150        # 예측 한 건 p95
 model_mb_max: 50       # 모델 파일 크기
 train_sec_max: 120     # 학습 시간
-test_sha8: a13d948b    # 얼린 시험셋(data/test.csv) sha256 앞 8자. 바뀌면 make prepare 가 멈춘다
+test_sha8: 4ddaeebb    # 얼린 시험셋(data/test.csv) sha256 앞 8자. 바뀌면 make prepare 가 멈춘다

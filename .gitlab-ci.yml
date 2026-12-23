@@ -2,14 +2,14 @@
 # «무엇을·어디에» 는 .abc/deploy.yaml(계약)이 정본이다. 이 파일은 «어떻게·언제» 만 맡는다.
 #   test  → 타입 검사·API 시험(시험 DB 는 CI 안의 mariadb 서비스)·프런트 빌드
 #   build → 러너가 이미지 두 개를 짓고(pioneer7/ta-life-games-{api,web}:<VERSION> + :<짧은 sha>) 컨테이너 smoke
+#           api 이미지는 빌드 «안에서» make pipeline 을 돌린다(backend/Dockerfile train 단계). 게이트 미달이거나
+#           사람이 승인한 champion(models/champion.json)과 다른 모델이 나오면 빌드가 멈추고 이미지가 없다
 #   deploy → 계약 deploy.mode=manual — 사람이 GitLab 화면에서 ▶ 를 눌러야 돈다. rollout status 로 결과 확인
 #   smoke → 배포된 파드에서 /health 확인
+# 모델 승인은 camp-host 에서 make approve(기록 manifests/approvals) → champion.json 커밋. 파이프라인에서 누르는 것은 deploy 하나다
 # 필요한 GitLab 변수(한 번만): KUBECONFIG (File) = camp-host 에서 `abc-ci-kubeconfig` 출력
-#   ct      → make pipeline 과 같은 사슬(prepare → select → train → evaluate 게이트 → register candidate). 게이트 탈락이면 여기서 멈춘다
-#   approve → 사람이 ▶(manual) — 등록된 후보를 champion 으로 올리고 models/ 와 승인 기록(manifests/approvals)을 만든다. 등록 ≠ 승인
-#   build 는 approve 가 끝난 뒤에만 돈다(승인된 모델만 이미지에 굽는다). 2026-12-23 v11·v12(#475)를 이 경로로 배포했다
 
-stages: [test, ct, approve, build, deploy, smoke]
+stages: [test, build, deploy, smoke]
 
 variables:
   NS: pioneer7
@@ -36,52 +36,10 @@ test:
     - npm test
     - npm run build
 
-ct:
-  stage: ct
-  image: python:3.12-slim  # ml/requirements.txt(numpy 2.5·sklearn 1.9)는 3.12 이상
-  needs: []
-  variables:
-    # CI 안의 일회용 MLflow(sqlite) — 등록 모델 이름도 따로(-ci) 둬서 camp-host 레지스트리(5207, 정본)의 판 번호와 섞이지 않게 한다.
-    # champion 비교는 저장소에 커밋된 models/champion.json(지금 운영 모델)과 한다(evaluate.py).
-    MLFLOW_TRACKING_URI: sqlite:///mlflow-ci.db
-    MLFLOW_MODEL: ta-life-games-ci
-  script:
-    - pip install --no-cache-dir -q -r ml/requirements.txt
-    - cd ml && python -m unittest -q test_ml && python prepare.py && python choose.py && python train.py
-    # 게이트 탈락은 «파이프라인 실패» 가 아니라 «후보 탈락 → 지금 champion 유지» 다(코드만 바뀐 판도 배포할 수 있어야 한다)
-    - if python evaluate.py; then python register.py; else echo "✘ 후보 탈락 — 운영 모델(models/champion.json) 유지"; fi
-  artifacts:
-    paths: [ml/mlflow-ci.db, ml/mlruns/, data/DATA.json, data/out/]
-    expire_in: 1 week
-
-approve:
-  stage: approve
-  image: python:3.12-slim  # ml/requirements.txt(numpy 2.5·sklearn 1.9)는 3.12 이상
-  needs: [ct]
-  when: manual          # 운영 승인 = 사람이 누른다. 누른 사람이 승인자로 기록된다
-  allow_failure: false  # 누르기 전에는 build 이하가 돌지 않는다
-  variables:
-    MLFLOW_TRACKING_URI: sqlite:///mlflow-ci.db
-    MLFLOW_MODEL: ta-life-games-ci
-  script:
-    - pip install --no-cache-dir -q -r ml/requirements.txt
-    # 새 후보가 게이트를 통과했으면 그것을 승인, 탈락했으면 지금 champion 을 그대로 이미지에 싣는다(승인 = 이 릴리스를 내보낸다)
-    - |
-      if [ -f data/out/registered.json ]; then
-        V=$(python -c "import json;print(json.load(open('data/out/registered.json'))['version'])")
-        (cd ml && python approve.py "$V" "$GITLAB_USER_LOGIN" "GitLab 파이프라인 $CI_PIPELINE_ID 승인")
-      else
-        cp models/champion.json models/ta-life-games.json
-        echo "✔ 새 후보 없음 — champion $(python -c "import json;print(json.load(open('models/champion.json'))['model_version'])") 유지 · 승인자 $GITLAB_USER_LOGIN"
-      fi
-  artifacts:
-    paths: [models/, manifests/approvals/]
-    expire_in: 1 week
-
 .build: &build
   stage: build
   image: docker:cli
-  needs: [test, approve]
+  needs: [test]
   before_script:
     - VERSION=$(cat VERSION)
     # 같은 판 이름이 다른 코드를 가리키면 안 된다(IfNotPresent 때문에 옛 이미지가 계속 뜬다) → VERSION 을 올리라고 멈춘다

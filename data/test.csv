@@ -37,26 +37,26 @@ text,label,source
 이런 것도 제대로 못 하면 어떡해.,CP,raw/ego_utterances.csv
 정리정돈은 기본 중의 기본이야.,CP,raw/ego_utterances.csv
 정신 똑바로 차려.,CP,raw/ego_utterances.csv
-간질간질해! 하하!,FC,raw/ego_utterances.csv
-꿈에서 하늘을 날았어! 진짜 좋았어!,FC,raw/ego_utterances.csv
+간질간질해! 하하!,NC,raw/ego_utterances.csv
+꿈에서 하늘을 날았어! 진짜 좋았어!,NC,raw/ego_utterances.csv
 나 이거 갖고 싶어!,FC,raw/ego_utterances.csv
 눈이 온다! 눈사람 만들자!,FC,raw/ego_utterances.csv
 바다 보러 갈래? 지금 당장!,FC,raw/ego_utterances.csv
 심심해! 뭐 재밌는 거 없어?,FC,raw/ego_utterances.csv
-아 짜증 나! 나 화났어!,FC,raw/ego_utterances.csv
-야호! 드디어 방학이다!,FC,raw/ego_utterances.csv
+아 짜증 나! 나 화났어!,RC,raw/ego_utterances.csv
+야호! 드디어 방학이다!,NC,raw/ego_utterances.csv
 오늘은 내가 쏜다! 신나게 놀자!,FC,raw/ego_utterances.csv
-하하 너무 웃겨!,FC,raw/ego_utterances.csv
-감사히 받겠습니다.,NC,raw/ego_utterances.csv
-네 공손하게 인사드릴게요.,NC,raw/ego_utterances.csv
-네 맞춰서 수정해 드릴게요.,NC,raw/ego_utterances.csv
-네 부모님 말씀대로 일찍 들어갈게요.,NC,raw/ego_utterances.csv
-네 조용히 할게요. 배려해 주셔서 감사해요.,NC,raw/ego_utterances.csv
-먼저 드세요. 저는 나중에 먹을게요.,NC,raw/ego_utterances.csv
-알려 주셔서 감사해요. 잘 따를게요.,NC,raw/ego_utterances.csv
-양보해 드릴게요. 괜찮아요.,NC,raw/ego_utterances.csv
-양해해 주셔서 감사합니다. 앞으로 잘할게요.,NC,raw/ego_utterances.csv
-협조하겠습니다. 필요한 것 말씀해 주세요.,NC,raw/ego_utterances.csv
+하하 너무 웃겨!,NC,raw/ego_utterances.csv
+감사히 받겠습니다.,AC,raw/ego_utterances.csv
+네 공손하게 인사드릴게요.,AC,raw/ego_utterances.csv
+네 맞춰서 수정해 드릴게요.,AC,raw/ego_utterances.csv
+네 부모님 말씀대로 일찍 들어갈게요.,AC,raw/ego_utterances.csv
+네 조용히 할게요. 배려해 주셔서 감사해요.,AC,raw/ego_utterances.csv
+먼저 드세요. 저는 나중에 먹을게요.,AC,raw/ego_utterances.csv
+알려 주셔서 감사해요. 잘 따를게요.,AC,raw/ego_utterances.csv
+양보해 드릴게요. 괜찮아요.,AC,raw/ego_utterances.csv
+양해해 주셔서 감사합니다. 앞으로 잘할게요.,AC,raw/ego_utterances.csv
+협조하겠습니다. 필요한 것 말씀해 주세요.,AC,raw/ego_utterances.csv
 걱정하지 마. 내가 옆에 있을게.,NP,raw/ego_utterances.csv
 그럼 조금 외곽은 어때? 교통도 괜찮던데.,NP,raw/ego_utterances.csv
 너무 무리하지 말고 좀 쉬어.,NP,raw/ego_utterances.csv

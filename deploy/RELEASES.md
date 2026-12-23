@@ -23,7 +23,8 @@
 | **v11** — 로그인 잠금을 DB 시계로 비교 · MIGRATE_ON_START(CI smoke 전용) | b1ad585 · a8454326 | 모델 @v4 그대로 · v11 | 시험 37건 → 릴리스 폴더로 배포(GitLab 이미지 아님) → 파드 안·도메인 확인 | 비-200 0/21 |
 | **v11 (CI 이미지)** — 같은 커밋을 GitLab 이미지로 다시 배포 | b1ad585 | 모델 @v4 그대로 · v11 | 2026-12-23 09:33 GitLab deploy → 파드 교체 확인. GitLab 경로로 운영에 닿은 첫 배포 | 재지 않음 |
 | **v12** — NC 이름 «천진한 어린이» 통일 · GitLab CI 전체 경로 | ff2cdc2 · 파이프라인 #475 | 모델 @v4 그대로 · v12 | 시험 37건 → test·ct·approve·build → 2026-12-23 09:47 deploy → 도메인 `/api/health` v12·DB·모델 ok 확인 | 배포 중에는 재지 않음(배포 뒤 200 5/5) |
-| 현재 | ff2cdc2 | 모델 ta-life-games@v4(NB) · v12 | 운영 | manifest 없음(`deploy/manifest.py` 는 릴리스 폴더 판만 읽는다). 이미지 api `sha256:a2ea0f815ed0` · web `sha256:13acb6691a6d` |
+| **v13** — gate.yaml·params.yaml 분리, B0·학습시간·시험셋 해시 검사 | 2523f14 · 파이프라인 #485 | 모델 @v4 그대로 · v13 | 시험 37건 + 파이프라인 시험 8건 → test·ct·approve·build → 2026-12-23 10:14 deploy → `make verify` 6항목 ✔ | 배포 중에는 재지 않음 |
+| 현재 | 2523f14 | 모델 ta-life-games@v4(NB) · v13 | 운영 | manifest 없음(릴리스 폴더 판만 만든다). 이미지 api `sha256:8eb5f1348bae`(280MB) |
 
 ## 게이트 변경 기록
 

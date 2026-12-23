@@ -3,6 +3,7 @@
 #   make approve V=<판> BY=<승인자> NOTE='<근거>'   사람의 운영 승인 → champion·models/ 갱신·승인 기록(manifests/approvals)
 #   make rollback-model V=<판> BY=<이름>           champion 을 옛 판으로(기록 남김)
 #   make champion-file                            지금 champion 모델 파일만 models/ 로(코드만 바뀐 판)
+#   make image-model   (이미지 빌드 안에서만) 학습한 모델이 승인된 champion 과 같은지 보고 models/ 로 내보냄
 #   make baseline   기준선 B0·누수 점검(읽기만)      make test-ml   게이트·데이터 규칙 시험
 #   make verify     운영 확인: 판·모델·데이터 해시·DB(읽기만)
 #   make deploy V=<판>    러너가 지은 이미지로 api·web 교체(평소에는 GitLab deploy ▶ 를 쓴다)
@@ -17,7 +18,7 @@ MLFLOW_HOME ?= $(HOME)/ta-life-games-mlflow
 NS ?= pioneer7
 URL ?= https://p7.axcamp.com
 
-.PHONY: baseline test-ml verify deploy rollback
+.PHONY: image-model baseline test-ml verify deploy rollback
 .PHONY: pipeline prepare select train evaluate register approve rollback-model champion-file mlflow
 pipeline: prepare select train evaluate register
 
@@ -29,6 +30,8 @@ evaluate:
 	cd ml && $(PY) evaluate.py
 select:
 	cd ml && $(PY) choose.py
+image-model:
+	cd ml && $(PY) bake.py
 register:
 	cd ml && $(PY) register.py
 approve:

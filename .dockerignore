@@ -6,7 +6,8 @@
 !.env.example
 logs
 data
-# 학습 데이터 스냅샷만은 넣는다(→ 이미지 /data). raw·out 은 빼고 나눈 결과와 해시 기록만
+# 학습 데이터 스냅샷만은 넣는다(→ 이미지 /data). 원천(raw)은 빌드의 학습 단계가 쓴다. out·review 는 뺀다
+!data/raw
 !data/DATA.json
 !data/train.csv
 !data/val.csv
@@ -15,6 +16,7 @@ data
 .git
 .claude
 .abc
+!.abc/deploy.yaml
 design
 tests/e2e/shots
 *.tar.gz

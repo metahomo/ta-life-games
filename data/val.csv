@@ -7,13 +7,22 @@ text,label,source
 예산이 얼마나 남았는지 확인했어?,A,raw/ego_utterances.csv
 이 대화가 도움이 되고 있는지 한번 점검해 보자.,A,raw/ego_utterances_d2.csv
 일정표를 다시 맞춰 보자.,A,raw/ego_utterances.csv
+네 말씀하신 대로 내일까지 준비해 두겠습니다.,AC,raw/ego_utterances_d2.csv
+네 맡겨 주시면 성실하게 하겠습니다.,AC,raw/ego_utterances.csv
+네 선생님. 다음 시간까지 해 올게요.,AC,raw/ego_utterances.csv
+네 정해진 시간에 맞춰 갈게요.,AC,raw/ego_utterances.csv
 네… 제가 할게요. 어차피 저밖에 없죠.,AC,raw/ego_utterances.csv
 말 안 할게요. 그냥 시키는 대로 할게요.,AC,raw/ego_utterances.csv
+말씀하신 순서대로 차근차근 할게요.,AC,raw/ego_utterances.csv
+순서를 기다릴게요. 먼저 하세요.,AC,raw/ego_utterances.csv
 싫은 소리 들을까 봐 그냥 넘어갔어요.,AC,raw/ego_utterances.csv
+알려 주신 대로 공손하게 부탁드려 볼게요.,AC,raw/ego_utterances_d2.csv
 저 때문에 기분 나쁘셨죠… 미안해요.,AC,raw/ego_utterances.csv
+저는 그냥 따라갈게요. 제 생각은 됐어요.,AC,raw/ego_utterances_d2.csv
 정말 죄송합니다… 다시는 안 그러겠습니다.,AC,scene/now_i_got_you_d1
 제가 다 망친 것 같아요.,AC,raw/ego_utterances.csv
 제가 또 일을 크게 만들었네요.,AC,raw/ego_utterances.csv
+지적해 주셔서 고맙습니다. 고쳐 볼게요.,AC,raw/ego_utterances.csv
 혼날까 봐 말을 못 했어요.,AC,raw/ego_utterances.csv
 그건 네가 알아서 해야지. 언제까지 이럴 거야?,CP,scene/kick_me_d1
 그러니까 내가 미리 하라고 했잖아.,CP,raw/ego_utterances.csv
@@ -30,20 +39,17 @@ text,label,source
 팀장님도 지난번 기한을 바꾸셨잖아요.,CP,scene/now_i_got_you_d1
 같이 춤추자!,FC,raw/ego_utterances.csv
 배고파! 맛있는 거 먹고 싶어!,FC,raw/ego_utterances.csv
-비 맞으면서 뛰니까 재밌다!,FC,raw/ego_utterances.csv
+베개 싸움 하자!,FC,raw/ego_utterances_d3.csv
 아이스크림 두 개 먹을 거야! 신난다!,FC,raw/ego_utterances_d2.csv
 와 신난다! 빨리 가 보자!,FC,raw/ego_utterances.csv
+우리 저 언덕까지 누가 먼저 가나 해 볼까?,FC,raw/ego_utterances_d3.csv
 이 노래 나오면 춤 안 출 수가 없어!,FC,raw/ego_utterances_d2.csv
 이 케이크 한 조각만 더!,FC,raw/ego_utterances.csv
-이거 완전 신기해! 어떻게 한 거야?,FC,raw/ego_utterances.csv
-네 말씀하신 대로 내일까지 준비해 두겠습니다.,NC,raw/ego_utterances_d2.csv
-네 맡겨 주시면 성실하게 하겠습니다.,NC,raw/ego_utterances.csv
-네 선생님. 다음 시간까지 해 올게요.,NC,raw/ego_utterances.csv
-네 정해진 시간에 맞춰 갈게요.,NC,raw/ego_utterances.csv
-말씀하신 순서대로 차근차근 할게요.,NC,raw/ego_utterances.csv
-순서를 기다릴게요. 먼저 하세요.,NC,raw/ego_utterances.csv
-알려 주신 대로 공손하게 부탁드려 볼게요.,NC,raw/ego_utterances_d2.csv
-지적해 주셔서 고맙습니다. 고쳐 볼게요.,NC,raw/ego_utterances.csv
+한 번만 더 타고 싶어요!,FC,raw/ego_utterances_d3.csv
+복숭아 향기 정말 달콤하다.,NC,raw/ego_utterances_d3.csv
+비 맞으면서 뛰니까 재밌다!,NC,raw/ego_utterances.csv
+이거 완전 신기해! 어떻게 한 거야?,NC,raw/ego_utterances.csv
+저 별은 이름이 뭐예요? 궁금해요.,NC,raw/ego_utterances_d3.csv
 감기 조심하고 따뜻하게 입어.,NP,raw/ego_utterances.csv
 괜찮아. 누구나 그럴 수 있어.,NP,raw/ego_utterances.csv
 그 짐 무겁지? 내가 들어 줄게.,NP,raw/ego_utterances.csv

@@ -1,55 +1,52 @@
 {
   "train": {
-    "n": 329,
+    "n": 387,
     "labels": {
       "A": 59,
-      "AC": 50,
-      "CP": 44,
-      "FC": 45,
-      "NC": 41,
-      "NP": 49,
-      "RC": 41
+      "AC": 94,
+      "CP": 46,
+      "FC": 43,
+      "NC": 51,
+      "NP": 50,
+      "RC": 44
     },
-    "sha8": "b47edfa4"
+    "sha8": "b739dcfb"
   },
   "val": {
-    "n": 66,
+    "n": 72,
     "labels": {
       "A": 8,
-      "AC": 8,
+      "AC": 17,
       "CP": 13,
-      "FC": 8,
-      "NC": 8,
+      "FC": 9,
+      "NC": 4,
       "NP": 10,
       "RC": 11
     },
-    "sha8": "a3d9f9f6"
+    "sha8": "81f14c3c"
   },
   "test": {
     "n": 81,
     "labels": {
       "A": 14,
-      "AC": 12,
+      "AC": 22,
       "CP": 12,
-      "FC": 10,
-      "NC": 10,
-      "NP": 12,
-      "RC": 11
+      "NC": 4,
+      "FC": 5,
+      "RC": 12,
+      "NP": 12
     },
-    "sha8": "a13d948b",
+    "sha8": "4ddaeebb",
     "frozen": true
   },
   "recent": {
-    "n": 10,
+    "n": 11,
     "labels": {
-      "AC": 1,
-      "CP": 2,
-      "NC": 3,
-      "NP": 1,
-      "RC": 3
+      "FC": 3,
+      "NC": 8
     },
-    "sha8": "9012527f",
-    "source": "raw/ego_utterances_d2.csv"
+    "sha8": "fed99d50",
+    "source": "raw/ego_utterances_d3.csv"
   },
   "seed": 2612,
   "ratios": {
@@ -59,12 +56,13 @@
   },
   "duplicates_removed": 8,
   "sources": {
-    "raw": 433,
+    "raw": 498,
     "scene": 53
   },
   "raw_files": {
-    "ego_utterances.csv": "ea724a47",
-    "ego_utterances_d2.csv": "a057405b"
+    "ego_utterances.csv": "47a64e00",
+    "ego_utterances_d2.csv": "5b08b4d5",
+    "ego_utterances_d3.csv": "bd63dba5"
   },
-  "data_hash": "24808a19"
+  "data_hash": "8c63a8eb"
 }
