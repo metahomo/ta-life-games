@@ -5,7 +5,7 @@
   "scripts": {
     "start": "tsx src/server.ts",
     "migrate": "tsx src/storage/migrate-cli.ts",
-    "seed": "tsx ../../db/seed/seed.ts",
+    "seed": "tsx ../db/seed/seed.ts",
     "test": "vitest run"
   },
   "dependencies": {
